@@ -214,7 +214,8 @@
         </div>
         <div class="text-center space-y-2 px-6">
             <h2 class="text-base font-bold tracking-wider">Loading StudyForge AI Database...</h2>
-            <p class="text-sm text-slate-400 italic">"Just because it's <strong>hard</strong> doesn't mean you <strong>can't</strong>"</p>
+            <p id="startupVerse" class="text-sm text-slate-300 italic">"I can do all this through him who gives me strength."</p>
+            <p id="startupVerseRef" class="text-xs font-bold text-brand-500 tracking-wide">Philippians 4:13</p>
         </div>
         <div class="w-48 h-1 bg-slate-800 rounded-full overflow-hidden">
             <div class="h-full bg-brand-500 animate-pulse w-3/4"></div>
@@ -318,6 +319,9 @@
             <button onclick="switchTabMobile('mindmap')" class="w-full px-4 py-3 rounded-xl font-semibold text-xs transition-all text-slate-600 dark:text-slate-300 hover:bg-white/40 dark:hover:bg-slate-800/40 flex items-center space-x-3">
                 <i class="fa-solid fa-project-diagram w-5 text-center text-sm"></i><span>Mind Map</span>
             </button>
+            <button onclick="switchTabMobile('exam')" class="w-full px-4 py-3 rounded-xl font-semibold text-xs transition-all text-slate-600 dark:text-slate-300 hover:bg-white/40 dark:hover:bg-slate-800/40 flex items-center space-x-3">
+                <i class="fa-solid fa-file-pen w-5 text-center text-sm"></i><span>Exam Maker</span>
+            </button>
             <button onclick="switchTabMobile('quests')" class="w-full px-4 py-3 rounded-xl font-semibold text-xs transition-all text-slate-600 dark:text-slate-300 hover:bg-white/40 dark:hover:bg-slate-800/40 flex items-center space-x-3">
                 <i class="fa-solid fa-flag w-5 text-center text-sm"></i><span>Quest & Mission</span>
             </button>
@@ -351,7 +355,7 @@
                 </div>
                 <div class="hidden sm:flex flex-col">
                     <span class="font-extrabold text-base tracking-wide"><span class="text-white">Study</span><span class="text-brand-500">Forge</span></span>
-                    <span class="text-[10px] font-semibold text-slate-400 -mt-0.5">V. 1.04</span>
+                    <span class="text-[10px] font-semibold text-slate-400 -mt-0.5">V. 1.05</span>
                 </div>
             </div>
             <div class="flex items-center space-x-2 sm:space-x-3">
@@ -415,6 +419,9 @@
                 </button>
                 <button onclick="switchTab('mindmap')" id="sidebar-mindmap" class="w-full px-4 py-3 rounded-xl font-semibold text-xs transition-all text-slate-600 dark:text-slate-300 hover:bg-white/40 dark:hover:bg-slate-800/40 flex items-center space-x-3">
                     <i class="fa-solid fa-project-diagram w-5 text-center text-sm"></i><span>Mind Map</span>
+                </button>
+                <button onclick="switchTab('exam')" id="sidebar-exam" class="w-full px-4 py-3 rounded-xl font-semibold text-xs transition-all text-slate-600 dark:text-slate-300 hover:bg-white/40 dark:hover:bg-slate-800/40 flex items-center space-x-3">
+                    <i class="fa-solid fa-file-pen w-5 text-center text-sm"></i><span>Exam Maker</span>
                 </button>
                 <button onclick="switchTab('quests')" id="sidebar-quests" class="w-full px-4 py-3 rounded-xl font-semibold text-xs transition-all text-slate-600 dark:text-slate-300 hover:bg-white/40 dark:hover:bg-slate-800/40 flex items-center space-x-3 relative">
                     <i class="fa-solid fa-flag w-5 text-center text-sm"></i><span>Quest & Mission</span>
@@ -515,7 +522,7 @@
                         <label class="border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-brand-500 rounded-3xl p-6 sm:p-8 flex flex-col items-center justify-center cursor-pointer transition-all bg-slate-50/50 dark:bg-slate-900/50 text-center">
                             <div class="w-12 h-12 rounded-2xl bg-brand-500/10 text-brand-500 flex items-center justify-center text-lg mb-3 shadow-inner"><i class="fa-solid fa-cloud-arrow-up"></i></div>
                             <span class="font-bold text-xs mb-1">Click to upload files (.docx, .txt, .pdf, .pptx, images)</span>
-                            <span class="text-[10px] text-slate-400">Supports DOCX, TXT, PDF, PPTX + Image OCR + Audio/Video Transcript via Gemini</span>
+                            <span class="text-[10px] text-slate-400">Supports DOCX, TXT, PDF, PPTX + Image OCR + Audio/Video Transcript</span>
                             <input type="file" multiple accept=".docx,.txt,.pdf,.pptx,.xlsx,.mp3,.wav,.mp4,.mov,image/*" onchange="handleGeneralMaterialUpload(event)" class="hidden">
                         </label>
 
@@ -702,7 +709,7 @@
                             </div>
                         </div>
 
-                        <div class="grid grid-cols-2 gap-3">
+                        <div class="grid grid-cols-3 gap-3">
                             <button onclick="recordCardReview(false)" class="py-3 bg-red-500/10 hover:bg-red-500/20 text-red-500 font-bold rounded-2xl text-xs transition-all">Still Learning</button>
                             <button onclick="recordCardReview(true)" class="py-3 bg-brand-500 hover:bg-brand-600 text-white font-bold rounded-2xl text-xs shadow-lg shadow-brand-500/20 transition-all">Mastered / Got It</button>
                         </div>
@@ -866,7 +873,7 @@
                             <input type="text" id="mindMapTopic" placeholder="Enter a topic, or leave blank to use uploaded materials..." class="w-full px-4 py-3 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs focus:outline-none focus:border-brand-500">
                             <label class="border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-brand-500 rounded-3xl p-6 flex flex-col items-center justify-center cursor-pointer transition-all bg-slate-50/50 dark:bg-slate-900/50 text-center">
                                 <div class="w-10 h-10 rounded-2xl bg-brand-500/10 text-brand-500 flex items-center justify-center text-lg mb-2"><i class="fa-solid fa-cloud-arrow-up"></i></div>
-                                <span class="font-bold text-xs">Or upload a file (.docx, .txt, image, .mp3, .wav, .mp4, .mov — transcribed by Gemini)</span>
+                                <span class="font-bold text-xs">Or upload a file (.docx, .txt, image, .mp3, .wav, .mp4, .mov)</span>
                                 <input type="file" id="mindMapFileInput" accept=".docx,.txt,.pdf,.pptx,.xlsx,.mp3,.wav,.mp4,.mov,image/*" onchange="handleMindMapUpload(event)" class="hidden">
                             </label>
                             <p id="mindMapFileStatus" class="text-[10px] text-slate-400 text-center hidden"></p>
@@ -1076,7 +1083,7 @@
                             <label class="border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-brand-500 rounded-3xl p-6 sm:p-8 flex flex-col items-center justify-center cursor-pointer transition-all bg-slate-50/50 dark:bg-slate-900/50 text-center">
                                 <div class="w-12 h-12 rounded-2xl bg-brand-500/10 text-brand-500 flex items-center justify-center text-lg mb-3 shadow-inner"><i class="fa-solid fa-cloud-arrow-up"></i></div>
                                 <span class="font-bold text-xs mb-1">Click to upload (.docx, .txt, .pdf, .pptx, images)</span>
-                                <span class="text-[10px] text-slate-400">Supports DOCX, TXT, PDF text, Image OCR, and Audio/Video Transcript via Gemini</span>
+                                <span class="text-[10px] text-slate-400">Supports DOCX, TXT, PDF text, Image OCR, and Audio/Video Transcript</span>
                                 <input type="file" id="noteMakerFileInput" accept=".docx,.txt,.pdf,.pptx,.xlsx,.mp3,.wav,.mp4,.mov,image/*" onchange="handleNoteMakerUpload(event)" class="hidden">
                             </label>
                             <p id="noteMakerFileStatus" class="text-[10px] text-slate-400 text-center hidden"></p>
@@ -1160,6 +1167,88 @@
                     </div>
                 </div>
 
+<!-- TAB: EXAM MAKER -->
+                <div id="content-exam" class="hidden space-y-6">
+                    <div id="examSetupView" class="glass-panel p-6 sm:p-8 rounded-3xl shadow-xl max-w-xl mx-auto space-y-6 text-center">
+                        <div class="w-16 h-16 bg-brand-500/20 text-brand-500 rounded-3xl mx-auto flex items-center justify-center text-2xl"><i class="fa-solid fa-file-pen"></i></div>
+                        <div>
+                            <h3 class="text-xl font-bold">Exam Maker</h3>
+                            <p class="text-xs text-slate-400 mt-1">Generate a full exam from your uploaded materials. Choose a mode to begin.</p>
+                        </div>
+                        <div class="space-y-3 text-left">
+                            <label class="block text-xs font-semibold text-slate-400">Exam Mode</label>
+                            <div class="grid grid-cols-2 gap-3">
+                                <button onclick="setExamMode('normal')" id="examModeBtn-normal" class="py-3 rounded-xl border border-brand-500 bg-brand-500 text-white font-bold text-xs transition-all">Normal</button>
+                                <button onclick="setExamMode('strict')" id="examModeBtn-strict" class="py-3 rounded-xl border border-slate-300 dark:border-slate-700 font-bold text-xs transition-all hover:border-brand-500">Strict</button>
+                                <button onclick="setExamMode('custom')" id="examModeBtn-custom" class="py-3 rounded-xl border border-slate-300 dark:border-slate-700 font-bold text-xs transition-all hover:border-brand-500 col-span-2">Custom</button>
+                            </div>
+                            <p id="examModeDesc" class="text-[11px] text-slate-400">Normal: no timer, no forced fullscreen. You can leave and come back freely.</p>
+                        </div>
+                        <button onclick="startExamFlow()" class="w-full py-3.5 bg-brand-500 hover:bg-brand-600 text-white font-bold rounded-2xl text-xs shadow-lg shadow-brand-500/20 transition-all">Start Exam</button>
+                        <p class="text-[10px] text-slate-400">Uses materials from your Materials page. No upload needed here.</p>
+                    </div>
+
+                    <div id="examLoadingView" class="hidden glass-panel p-8 rounded-3xl shadow-xl max-w-md mx-auto text-center space-y-4">
+                        <div class="animate-spin w-10 h-10 border-4 border-brand-500 border-t-transparent rounded-full mx-auto"></div>
+                        <p class="text-xs font-semibold text-slate-400">Building your exam from materials...</p>
+                    </div>
+
+                    <style>
+  /* Solid backing box behind the whole exam UI, so wallpaper can't wash it out */
+  #examPlayView {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 1.5rem;
+    box-shadow: 0 20px 50px rgba(0,0,0,.35);
+    padding: 1.25rem;
+  }
+  .dark #examPlayView {
+    background: rgba(15,23,42,.97);
+    border-color: rgba(255,255,255,.12);
+  }
+  /* Inner cards were translucent glass too — make them solid so text stays readable */
+  #examPlayView #examNavPanel,
+  #examPlayView #examQuestionContainer {
+    background: #f8fafc;
+    backdrop-filter: none;
+    border: 1px solid #e2e8f0;
+  }
+  .dark #examPlayView #examNavPanel,
+  .dark #examPlayView #examQuestionContainer {
+    background: #1e293b;
+    backdrop-filter: none;
+    border-color: rgba(255,255,255,.10);
+  }
+</style>
+                    <div id="examPlayView" class="hidden space-y-4 max-w-3xl mx-auto">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex items-center gap-2">
+                                <button onclick="prevExamQuestion()" class="px-3 py-1.5 bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 font-bold rounded-xl text-xs">Previous</button>
+                                <button onclick="nextExamQuestion()" class="px-3 py-1.5 bg-brand-500 hover:bg-brand-600 text-white font-bold rounded-xl text-xs">Next</button>
+                                <button onclick="toggleExamNav()" class="px-3 py-1.5 glass-panel font-bold rounded-xl text-xs">Questions</button>
+                                <button onclick="openExamResignModal()" title="Resign exam and score your answers so far" class="px-3 py-1.5 bg-red-500/10 text-red-500 hover:bg-red-500/20 font-bold rounded-xl text-xs">🏳 Resign</button>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <span id="examProgressLabel" class="text-xs font-semibold text-brand-500">Question 1 of 30</span>
+                                <span id="examTimerDisplay" class="hidden text-xs font-bold text-red-500">70:00</span>
+                            </div>
+                        </div>
+                        <div id="examNavPanel" class="hidden glass-panel p-4 rounded-2xl">
+                            <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-2">Jump to question</p>
+                            <div id="examNavGrid" class="flex flex-wrap gap-1.5"></div>
+                        </div>
+                        <div id="examQuestionContainer" class="glass-panel p-6 rounded-3xl space-y-4 min-h-[280px]"></div>
+                        <button id="examFinishBtn" onclick="finishExam()" class="hidden w-full py-3 bg-emerald-500 hover:bg-emerald-600 text-white font-bold rounded-xl text-xs">Finish Exam</button>
+                    </div>
+
+                    <div id="examResultView" class="hidden glass-panel p-8 rounded-3xl shadow-xl max-w-md mx-auto text-center space-y-4">
+                        <div class="w-16 h-16 bg-brand-500/20 text-brand-500 rounded-3xl mx-auto flex items-center justify-center text-2xl"><i class="fa-solid fa-trophy"></i></div>
+                        <h3 id="examResultTitle" class="text-xl font-bold">Exam Complete</h3>
+                        <p id="examScoreText" class="text-2xl font-black text-brand-500">0%</p>
+                        <p id="examScoreDetail" class="text-xs text-slate-400"></p>
+                        <button onclick="resetExam()" class="w-full py-3 bg-brand-500 hover:bg-brand-600 text-white font-bold rounded-2xl text-xs">Take Another Exam</button>
+                    </div>
+                </div>
 <div id="content-leaderboard" class="hidden space-y-6"><div class="glass-panel p-6 sm:p-8 rounded-3xl shadow-xl space-y-4"><h3 class="text-lg font-bold">🏆 Leaderboard</h3><p class="text-xs text-slate-400">Sorting: Grade Level → Average Score → Older Learner. Exception: If Grade 1 avg is >70 more than Grade 2 avg, Grade 1 wins.</p><div class="flex gap-2"><input id="friendSearchInput" type="text" placeholder="Search username to add friend..." class="flex-1 px-3 py-2 rounded-xl border text-xs bg-white dark:bg-slate-900"><button onclick="sendFriendRequestV092()" class="px-4 py-2 rounded-xl bg-brand-500 text-white text-xs font-bold">Send Request</button></div><p id="friendStatus" class="text-[11px] text-slate-400"></p><div class="space-y-2"><h4 class="font-bold text-xs">Friend Requests</h4><div id="friendRequestsList" class="space-y-2"><p class="text-[11px] text-slate-400">No requests.</p></div></div><div class="space-y-2"><h4 class="font-bold text-xs">Friends</h4><div id="friendsListV092" class="space-y-2"></div></div><div id="leaderboardList" class="space-y-2"></div><p class="text-[11px] text-slate-400">Your rank: <b id="myLeaderboardRank">-</b></p></div></div>
 <!-- TAB: PROFILE -->
                 <div id="content-profile" class="hidden space-y-6">
@@ -1311,66 +1400,6 @@
             <div id="adaptiveSecurityQuestionBox" class="text-xs font-semibold p-3 glass-panel rounded-xl text-left">Loading challenge...</div>
             <div id="adaptiveSecurityOptions" class="space-y-2"></div>
             <button onclick="closeAdaptiveSecurityModal()" class="text-xs text-slate-500 hover:text-slate-300">Cancel</button>
-        </div>
-    </div>
-
-    <!-- Weekly Challenge Bottom-Right Floating Widget -->
-    <div id="weeklyChallengePopup" style="display:none !important" class="hidden fixed bottom-16 sm:bottom-6 right-4 left-4 sm:left-auto sm:w-80 glass-panel p-5 sm:p-6 rounded-3xl shadow-2xl border border-brand-500/30 space-y-4 z-50">
-        <div class="flex justify-between items-center">
-            <div class="flex items-center space-x-2">
-                <div class="w-8 h-8 bg-brand-500 rounded-xl flex items-center justify-center text-white text-xs font-bold shadow-md"><i class="fa-solid fa-trophy"></i></div>
-                <h3 class="font-bold text-xs uppercase tracking-wider text-brand-500">Weekly Challenge</h3>
-            </div>
-            <button onclick="dismissWeeklyPopup()" class="text-slate-400 hover:text-slate-100 text-xs"><i class="fa-solid fa-xmark"></i></button>
-        </div>
-
-        <div id="wcStateGrade" class="space-y-3">
-            <p class="text-xs font-semibold">What grade are you in? We will generate 3 stretch questions 1-2 classes higher for your challenge!</p>
-            <select id="wcGradeSelect" disabled title="Grade is determined by app, not manual" class="w-full px-3 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 opacity-70 cursor-not-allowed">
-                <option value="1">Grade 1</option>
-                <option value="2">Grade 2</option>
-                <option value="3">Grade 3</option>
-                <option value="4">Grade 4</option>
-                <option value="5">Grade 5</option>
-                <option value="6">Grade 6</option>
-                <option value="7">Grade 7</option>
-                <option value="8">Grade 8</option>
-                <option value="9" selected>Grade 9</option>
-                <option value="10">Grade 10</option>
-                <option value="11">Grade 11</option>
-                <option value="12">Grade 12</option>
-                <option value="College">College</option>
-            </select>
-            <button onclick="startWeeklyChallenge()" class="w-full py-2.5 bg-brand-500 hover:bg-brand-600 text-white font-bold rounded-xl text-xs shadow-md transition-all">Start Weekly Challenge</button>
-        </div>
-
-        <div id="wcStateLoading" class="hidden py-6 text-center space-y-2">
-            <div class="animate-spin w-8 h-8 border-3 border-brand-500 border-t-transparent rounded-full mx-auto"></div>
-            <p class="text-[10px] text-slate-400 font-semibold">Synthesizing advanced stretch questions...</p>
-        </div>
-
-        <div id="wcStateActive" class="hidden space-y-3">
-            <div class="flex justify-between items-center">
-                <span id="wcQuestionCounter" class="text-[10px] font-bold text-brand-500 uppercase tracking-widest">Question 1 of 3</span>
-                <span class="text-[10px] font-bold text-amber-500">Single Attempt</span>
-            </div>
-            <p id="wcQuestionText" class="text-xs font-bold leading-relaxed"></p>
-            
-            <div class="space-y-2">
-                <input type="text" autocomplete="off" id="wcAnswerInput" placeholder="Type your answer..." class="w-full px-3 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs focus:outline-none focus:border-brand-500 font-semibold">
-                
-                <div class="flex space-x-2">
-                    <button onclick="prevWcQuestion()" id="wcPrevBtn" class="w-1/3 py-2 bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 font-bold rounded-xl text-xs transition-all">Previous</button>
-                    <button onclick="saveAndNextWcQuestion()" id="wcNextBtn" class="w-2/3 py-2 bg-brand-500 hover:bg-brand-600 text-white font-bold rounded-xl text-xs transition-all">Save & Next</button>
-                </div>
-            </div>
-        </div>
-
-        <div id="wcStateCountdown" class="hidden space-y-3 text-center py-2">
-            <div class="w-10 h-10 bg-amber-500/20 text-amber-500 rounded-2xl mx-auto flex items-center justify-center text-lg"><i class="fa-solid fa-clock"></i></div>
-            <h4 class="font-bold text-xs">Weekly Challenge Completed!</h4>
-            <p class="text-[10px] text-slate-400">Next challenge unlocks in:</p>
-            <div id="wcCountdownDisplay" class="text-sm font-black text-amber-500 font-mono">6d 23h 59m 59s</div>
         </div>
     </div>
 
@@ -1593,11 +1622,6 @@
         let wordGameGuessed = [];
         let wordGameAttemptsLeft = 6;
 
-        let wcActiveQuestions = [];
-        let wcUserAnswers = [];
-        let wcCurrentIndex = 0;
-        let wcTimerInterval = null;
-
         let currentResultAudio = null;
 
         const purchaseSfxBase64 = "SUQzBAAAAAADc1RYWFgAAAATAAADbWlub3JfdmVyc2lvbgA1MTIAVFhYWAAAABIAAANtYWpvcl9icmFuZABpc29tAFRYWFgAAAAoAAADY29tcGF0aWJsZV9icmFuZHMAaXNvbWlzbzZpc28yYXZjMW1wNDEAVFhYWAAAAAYAAANIdwAwAFRYWFgAAAF4AAADTHZNZXRhSW5mbwB7ImRhdGEiOnsiYXBwVmVyc2lvbiI6IjE1LjQuMCIsImNoMSI6IlNFTyIsImNoMiI6Imdvb2dsZSIsImRpdFR5cGUiOiJlZGl0IiwiZXhwb3J0VHlwZSI6ImV4cG9ydCIsIm9yaWdpbmFsX2VkaXR0eXBlIjoiZWRpdCIsIm9zIjoid2ViIiwicHJvZHVjdCI6InZpY3V0d2ViIiwidmlkZW9JZCI6ImNoV0J6TENqR3dGYVpMQkJGNzcwOFNDTVVwazdDMzk4MThybEQzNiJ9LCJzb3VyY2VfdHlwZSI6InZpY3V0d2ViIn0AVFhYWAAAABEAAANiaXRyYXRlADYwMDAwMDAAVFhYWAAAABIAAANtYXhyYXRlADYwMDAwMDAwAFRYWFgAAAASAAADdGVfaXNfcmVlbmNvZGUAMQBUU1NFAAAADwAAAExhdmY2MC4xNi4xMDAAAAAAAAAAAAAAAP/7UGAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABYaW5nAAAADwAAAFkAAIYPAAIDAwQFBgYHCAgJCgoLDA0NDg4PEBEREhMUFBQVFhcYGBkaGxsbHB0eHx8gISEnLzc+RkxSV1dbYWVqb3N4fHyBhouPk5ecoKCkqa6ytrq/xMTHzNDV2d7j5+fq7/L3+/7//wAAAABMYXZjNjAuMzEAAAAAAAAAAAAAAAAkBkAAAAAAAACGD9/MpScAAAAAAAAAAAAAAAAAAAAA//sQZAAP8AAAaQAAAAgAAA0gAAABAAABpAAAACAAADSAAAAETEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/+xBkIg/wAABpAAAACAAADSAAAAEAAAGkAAAAIAAANIAAAARVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/7EGRED/AAAGkAAAAIAAANIAAAAQAAAaQAAAAgAAA0gAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//sQZGYP8AAAaQAAAAgAAA0gAAABAAABpAAAACAAADSAAAAEVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/+xBkiA/wAABpAAAACAAADSAAAAEAAAGkAAAAIAAANIAAAARVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/7EGSqD/AAAGkAAAAIAAANIAAAAQAAAaQAAAAgAAA0gAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//sQZMwP8AAAaQAAAAgAAA0gAAABAAABpAAAACAAADSAAAAEVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/+xBk3Y/wAABpAAAACAAADSAAAAEAAAGkAAAAIAAANIAAAARVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/7EGTdj/AAAGkAAAAIAAANIAAAAQAAAaQAAAAgAAA0gAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//sQZN2P8AAAaQAAAAgAAA0gAAABAAABpAAAACAAADSAAAAEVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/+xBk3Y/wAABpAAAACAAADSAAAAEAAAGkAAAAIAAANIAAAARVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/7EGTdj/AAAGkAAAAIAAANIAAAAQAAAaQAAAAgAAA0gAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//sQZN2P8AAAaQAAAAgAAA0gAAABAAABpAAAACAAADSAAAAEVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/+xBk3Y/wAABpAAAACAAADSAAAAEAAAGkAAAAIAAANIAAAARVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV";
@@ -1653,7 +1677,58 @@
             }
         }
 
-        window.onload = async function() {
+        // Loading-screen Bible verse (NIV) — 1 verse shown, reference underneath
+// NO API KEY: pick 1 of exactly 3 hardcoded NIV verses below.
+// HAS API KEY (Gemini or OpenAI saved in Settings): fetch a random NIV verse with that key — nothing hardcoded.
+const _sfBibleVersesFallback = [
+  { text: 'I can do all this through him who gives me strength.', ref: 'Philippians 4:13' },
+  { text: 'For I know the plans I have for you," declares the LORD, "plans to prosper you and not to harm you, plans to give you hope and a future.', ref: 'Jeremiah 29:11' },
+  { text: 'So do not fear, for I am with you; do not be dismayed, for I am your God. I will strengthen you and help you; I will uphold you with my righteous right hand.', ref: 'Isaiah 41:10' }
+];
+function _sfShowVerse(v) {
+  const verseEl = document.getElementById('startupVerse');
+  const refEl = document.getElementById('startupVerseRef');
+  if (verseEl) verseEl.textContent = '"' + v.text + '"';
+  if (refEl) refEl.textContent = v.ref;
+}
+async function showRandomBibleVerse() {
+  // Show 1 of the 3 hardcoded verses instantly, so the loader is never blank.
+  _sfShowVerse(_sfBibleVersesFallback[Math.floor(Math.random() * _sfBibleVersesFallback.length)]);
+  // Has an API key? Read the saved keys (Gemini apiKey / OpenAI openAiKey).
+  let gKey = (typeof apiKey !== 'undefined' ? apiKey : '') || '';
+  let oKey = (typeof openAiKey !== 'undefined' ? openAiKey : '') || '';
+  try { if (typeof db !== 'undefined' && typeof currentUser !== 'undefined' && currentUser) { const doc = await db.settings.get(currentUser); if (doc) { gKey = doc.apiKey || gKey; oKey = doc.openAiKey || oKey; } } } catch (e) {}
+  if (!String(gKey || '').trim() && !String(oKey || '').trim()) return; // no key -> keep the 1-of-3 hardcoded verse
+  // With a key: ask the AI for ONE random NIV verse — not from any hardcoded list.
+  const prompt = 'Return ONLY valid JSON, no markdown, no extra text: {"text":"...","ref":"Book Chapter:Verse"}. Pick ONE random Bible verse in the New International Version (NIV), from any book of the Bible. It must NOT be Philippians 4:13, Jeremiah 29:11, or Isaiah 41:10. Quote the NIV wording exactly.';
+  try {
+    let raw = '';
+    if (String(gKey || '').trim()) {
+      for (const modelName of ['gemini-3.8-flash', 'gemini-3.7-flash', 'gemini-3.6-flash', 'gemini-3.5-flash']) {
+        try {
+          const res = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':generateContent?key=' + gKey, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] }) });
+          const data = await res.json();
+          raw = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+          if (raw) break;
+        } catch (e) {}
+      }
+    }
+    if (!raw && String(oKey || '').trim()) {
+      for (const oaiModel of ['gpt-4o-mini', 'gpt-4o', 'gpt-3.5-turbo']) {
+        try {
+          const res = await fetch('https://api.openai.com/v1/chat/completions', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + oKey }, body: JSON.stringify({ model: oaiModel, messages: [{ role: 'user', content: prompt }] }) });
+          const data = await res.json();
+          raw = data?.choices?.[0]?.message?.content || '';
+          if (raw) break;
+        } catch (e) {}
+      }
+    }
+    const v = JSON.parse(String(raw).replace(/```json|```/g, '').trim());
+    if (v && v.text && v.ref) _sfShowVerse({ text: String(v.text).trim(), ref: String(v.ref).trim() });
+  } catch (e) { /* AI fetch failed -> keep the 1-of-3 hardcoded verse */ }
+}
+window.onload = async function() {
+            showRandomBibleVerse();
             loadSavedTheme();
 
             setTimeout(async () => {
@@ -1735,7 +1810,6 @@
                         customWinAudioName: null,
                         customLoseAudioName: null,
                         quizHistoryRecords: [],
-                        weeklyCompletedTimestamp: null,
                         userGrade: '9',
                         equippedTitle: '🌱 Novice Scholar'
                     });
@@ -1830,7 +1904,6 @@
             checkAndVerifyStreak();
             document.getElementById('authModal').classList.add('hidden');
             showApp();
-            checkWeeklyChallengeStatus();
         }
 
         async function loadAccountData() {
@@ -2408,7 +2481,6 @@
             currentUserPlainPass = '';
             hideFnfBanner();
             document.getElementById('appContainer').classList.add('hidden');
-            document.getElementById('weeklyChallengePopup').classList.add('hidden');
             document.getElementById('authModal').classList.remove('hidden');
             document.getElementById('loginUser').value = '';
             document.getElementById('loginPass').value = '';
@@ -2462,7 +2534,7 @@
             }
             hideFnfBanner();
 
-            ['overview', 'upload', 'homework', 'decks', 'quizzes', 'wordgame', 'notemaker', 'mindmap', 'quests', 'socials', 'shop', 'profile', 'leaderboard'].forEach(t => {
+            ['overview', 'upload', 'homework', 'decks', 'quizzes', 'wordgame', 'notemaker', 'mindmap', 'exam', 'quests', 'socials', 'shop', 'profile', 'leaderboard'].forEach(t => {
                 const btn = document.getElementById(`sidebar-${t}`);
                 const content = document.getElementById(`content-${t}`);
                 if (t === tabId) {
@@ -2700,128 +2772,6 @@
             } else { userProfile.streak = 1; }
             userProfile.lastGameDate = new Date().toISOString();
             updateStats();
-        }
-
-        function checkWeeklyChallengeStatus() {
-            // Weekly Challenge removed — replaced by Quest & Mission
-            const popup = document.getElementById('weeklyChallengePopup');
-            if (popup) popup.classList.add('hidden');
-            return;
-            const stateGrade = document.getElementById('wcStateGrade');
-            const stateCountdown = document.getElementById('wcStateCountdown');
-            if (!popup) return;
-
-            if (!userProfile.weeklyCompletedTimestamp) {
-                popup.classList.remove('hidden');
-                stateGrade.classList.remove('hidden');
-                stateCountdown.classList.add('hidden');
-            } else {
-                const ONE_WEEK_MS = 7 * 24 * 60 * 60 * 1000;
-                const elapsed = Date.now() - userProfile.weeklyCompletedTimestamp;
-
-                if (elapsed >= ONE_WEEK_MS) {
-                    userProfile.weeklyCompletedTimestamp = null;
-                    saveAccountData();
-                    popup.classList.remove('hidden');
-                    stateGrade.classList.remove('hidden');
-                    stateCountdown.classList.add('hidden');
-                } else {
-                    popup.classList.remove('hidden');
-                    stateGrade.classList.add('hidden');
-                    stateCountdown.classList.remove('hidden');
-                    startWcCountdownTimer(ONE_WEEK_MS - elapsed);
-                }
-            }
-        }
-
-        function dismissWeeklyPopup() { document.getElementById('weeklyChallengePopup').classList.add('hidden'); }
-
-        async function startWeeklyChallenge() {
-            const grade = String(getGradeLevelV092()); // APP DETERMINES GRADE
-            userProfile.userGrade = grade;
-            await saveAccountData();
-
-            document.getElementById('wcStateGrade').classList.add('hidden');
-            document.getElementById('wcStateLoading').classList.remove('hidden');
-
-            try {
-                const prompt = `Generate a JSON array of exactly 3 advanced challenge questions for a student in Grade ${grade}. Questions must be 1-2 grade levels higher. Each object must have keys "q" and "ans". Return ONLY valid JSON array without markdown.`;
-                const res = await callGeminiApi(prompt);
-                wcActiveQuestions = parseAiJson(res.text);
-                wcUserAnswers = ["", "", ""];
-                wcCurrentIndex = 0;
-
-                document.getElementById('wcStateLoading').classList.add('hidden');
-                document.getElementById('wcStateActive').classList.remove('hidden');
-                loadWcQuestion();
-            } catch (err) {
-                alert("Failed to load weekly challenge: " + err.message);
-                document.getElementById('wcStateLoading').classList.add('hidden');
-                document.getElementById('wcStateGrade').classList.remove('hidden');
-            }
-        }
-
-        function loadWcQuestion() {
-            const qObj = wcActiveQuestions[wcCurrentIndex];
-            document.getElementById('wcQuestionCounter').textContent = `Question ${wcCurrentIndex + 1} of 3`;
-            document.getElementById('wcQuestionText').textContent = qObj.q;
-            document.getElementById('wcAnswerInput').value = wcUserAnswers[wcCurrentIndex] || '';
-
-            document.getElementById('wcPrevBtn').style.display = wcCurrentIndex === 0 ? 'none' : 'block';
-            document.getElementById('wcNextBtn').textContent = wcCurrentIndex === wcActiveQuestions.length - 1 ? 'Submit Final Answers' : 'Save & Next';
-        }
-
-        function prevWcQuestion() {
-            wcUserAnswers[wcCurrentIndex] = document.getElementById('wcAnswerInput').value.trim();
-            if (wcCurrentIndex > 0) { wcCurrentIndex--; loadWcQuestion(); }
-        }
-
-        async function saveAndNextWcQuestion() {
-            wcUserAnswers[wcCurrentIndex] = document.getElementById('wcAnswerInput').value.trim();
-
-            if (wcCurrentIndex < wcActiveQuestions.length - 1) {
-                wcCurrentIndex++;
-                loadWcQuestion();
-            } else {
-                let correctCount = 0;
-                for (let i = 0; i < wcActiveQuestions.length; i++) {
-                    const userAns = (wcUserAnswers[i] || "").toLowerCase();
-                    const correctAns = wcActiveQuestions[i].ans.toLowerCase();
-                    if (userAns && (userAns.includes(correctAns) || correctAns.includes(userAns))) correctCount++;
-                }
-
-                userProfile.weeklyCompletedTimestamp = Date.now();
-                if (correctCount >= 2) {
-                    userProfile.xp += 200;
-                    userProfile.coins += 150;
-                    await saveAccountData();
-                    updateStats();
-                    playCoinsSfx();
-                    alert(`🏆 Weekly Challenge Passed! You got ${correctCount}/3 correct (+150 Coins & +200 XP)!\n🔒 Single attempt locked.`);
-                } else {
-                    await saveAccountData();
-                    alert(`❌ You got ${correctCount}/3 correct. Challenge locked for the week.`);
-                }
-                document.getElementById('wcStateActive').classList.add('hidden');
-                document.getElementById('wcStateCountdown').classList.remove('hidden');
-                checkWeeklyChallengeStatus();
-            }
-        }
-
-        function startWcCountdownTimer(remainingMs) {
-            if (wcTimerInterval) clearInterval(wcTimerInterval);
-            const display = document.getElementById('wcCountdownDisplay');
-            let timeLeft = remainingMs;
-
-            wcTimerInterval = setInterval(() => {
-                timeLeft -= 1000;
-                if (timeLeft <= 0) { clearInterval(wcTimerInterval); checkWeeklyChallengeStatus(); return; }
-                const days = Math.floor(timeLeft / (1000 * 60 * 60 * 24));
-                const hours = Math.floor((timeLeft % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-                const mins = Math.floor((timeLeft % (1000 * 60 * 60)) / (1000 * 60));
-                const secs = Math.floor((timeLeft % (1000 * 60)) / 1000);
-                display.textContent = `${days}d ${hours}h ${mins}m ${secs}s`;
-            }, 1000);
         }
 
         function setWordMode(mode) {
@@ -6390,7 +6340,6 @@ function determineGradeFromAllMaterialsV092(){
       var prev=parseInt(localStorage.getItem('studyforge_grade_auto')||'',10);
       localStorage.setItem('studyforge_grade_auto', String(best));
       localStorage.setItem('studyforge_grade', String(best));
-      var sel=document.getElementById('wcGradeSelect'); if(sel) sel.value=String(best);
       if(prev!==best){
         showToastV092('App determined your grade: Grade '+best+' from '+pool.length+' material(s).', 'success');
         if(typeof renderLeaderboardV092==='function') renderLeaderboardV092();
@@ -6967,6 +6916,549 @@ async function confirmEditProfile(){const nu=document.getElementById('editProfil
                         <button onclick="createCustomQuestV095()" class="w-full py-3.5 bg-brand-500 hover:bg-brand-600 text-white font-bold rounded-2xl text-sm shadow-lg">Create Quest</button>
                     </div>
                 </div>
+
+
+<script>
+// ===== EXAM MAKER =====
+window._sfExam = {
+  mode: 'normal',
+  questions: [],
+  answers: {},
+  current: 0,
+  timer: null,
+  timeLeft: 70 * 60,
+  strictLock: false,
+  customTypes: null,
+  customTimerEnabled: false,
+  customTimerMinutes: 70
+};
+const _sfExamTypeMeta = [
+  { type: 'mc', label: 'Multiple Choice', count: 10, hint: 'single correct answer' },
+  { type: 'complex', label: 'Complex Multiple Choice', count: 5, hint: 'select all that apply' },
+  { type: 'tf', label: 'True / False', count: 5, hint: '' },
+  { type: 'matching', label: 'Matching', count: 5, hint: '' },
+  { type: 'short', label: 'Short Answer', count: 3, hint: '' },
+  { type: 'essay', label: 'Essay', count: 2, hint: '' }
+];
+function _sfExamSelectedTypes() {
+  if (window._sfExam.mode === 'custom' && Array.isArray(window._sfExam.customTypes) && window._sfExam.customTypes.length) return _sfExamTypeMeta.filter(m => window._sfExam.customTypes.includes(m.type));
+  return _sfExamTypeMeta;
+}
+
+function setExamMode(mode) {
+  window._sfExam.mode = mode;
+  const descs = {
+    normal: 'Normal: no timer, no forced fullscreen. You can leave and come back freely.',
+    strict: 'Strict: 70-minute timer + forced fullscreen. Leaving fullscreen will re-enter it automatically.',
+    custom: 'Custom: you choose the question types, and whether there is a timer and how long it is.'
+  };
+  ['normal', 'strict', 'custom'].forEach(m => {
+    const btn = document.getElementById('examModeBtn-' + m);
+    if (!btn) return;
+    btn.className = ((m === mode) ? 'py-3 rounded-xl border border-brand-500 bg-brand-500 text-white font-bold text-xs transition-all' : 'py-3 rounded-xl border border-slate-300 dark:border-slate-700 font-bold text-xs transition-all hover:border-brand-500') + (m === 'custom' ? ' col-span-2' : '');
+  });
+  const desc = document.getElementById('examModeDesc');
+  if (desc) desc.textContent = descs[mode] || descs.normal;
+}
+
+function startExamFlow(customConfirmed) {
+  const mats = (typeof materials !== 'undefined' && materials.length) ? materials : [];
+  if (!mats.length) { alert('Upload materials first on the Materials page.'); return; }
+  if (!apiKey && !openAiKey) { alert('Configure your API Key in Settings first!'); if (typeof openSettingsModal === 'function') openSettingsModal(); return; }
+  if (window._sfExam.mode === 'custom' && !customConfirmed) { openExamCustomTypesModal(); return; }
+  const modal = document.getElementById('examExplainModal');
+  const box = document.getElementById('examExplainContent');
+  if (!modal || !box) return;
+  const mode = window._sfExam.mode;
+  const selected = _sfExamSelectedTypes();
+  const total = selected.reduce((s, m) => s + m.count, 0);
+  let html = `
+    <p>This exam is generated from your uploaded materials. It contains <b>${total} questions</b>:</p>
+    <ul class="list-disc list-inside space-y-1 text-sm">
+      ${selected.map(m => `<li>${m.count} ${m.label}${m.hint ? ' (' + m.hint + ')' : ''}</li>`).join('')}
+    </ul>
+    <p>Your answers are saved automatically as you select, type, or match them. You can use Previous / Next or the Questions button to jump around.</p>
+    <p>On the last question you will see a <b>Finish</b> button. Your score will be calculated after you finish.</p>
+  `;
+  if (mode === 'strict') {
+    html += `<div class="p-3 rounded-xl bg-red-500/10 border border-red-500/30 text-sm"><b>Strict Mode rules:</b><br>• 70-minute timer starts when you click I Understand.<br>• The exam will go fullscreen. If you exit fullscreen, it will return automatically.<br>• Stay focused until you finish or time runs out.</div>`;
+  } else if (mode === 'custom') {
+    html += window._sfExam.customTimerEnabled ? `<p>Custom timer: <b>${window._sfExam.customTimerMinutes} minutes</b>. When it runs out, the exam finishes and your score is calculated.</p><p>Custom mode has no fullscreen lock. You can navigate freely.</p>` : `<p>Custom mode has no timer and no fullscreen lock. Only the question types you picked will be included.</p>`;
+  } else {
+    html += `<p>Normal mode has no timer and no fullscreen lock. You can navigate freely.</p>`;
+  }
+  box.innerHTML = html;
+  modal.classList.remove('hidden');
+}
+
+function openExamCustomTypesModal() {
+  const list = document.getElementById('examCustomTypesList');
+  const saved = Array.isArray(window._sfExam.customTypes) ? window._sfExam.customTypes : null;
+  if (list) {
+    list.innerHTML = _sfExamTypeMeta.map(m => {
+      const checked = saved ? saved.includes(m.type) : true;
+      return `<label class="flex items-center gap-2 px-4 py-3 rounded-xl border text-xs cursor-pointer ${checked ? 'border-brand-500 bg-brand-500/10' : 'border-slate-200 dark:border-slate-700'}"><input type="checkbox" data-exam-type="${m.type}" ${checked ? 'checked' : ''} onchange="updateExamCustomTotal()"> ${m.label} <span class="ml-auto font-bold text-slate-400">${m.count} Qs</span></label>`;
+    }).join('');
+  }
+  const check = document.getElementById('examCustomTimerCheck');
+  if (check) check.checked = !!window._sfExam.customTimerEnabled;
+  const mins = document.getElementById('examCustomTimerMinutes');
+  if (mins) mins.value = window._sfExam.customTimerMinutes || 70;
+  toggleExamCustomTimer();
+  const warn = document.getElementById('examCustomTypesWarning');
+  if (warn) warn.classList.add('hidden');
+  const twarn = document.getElementById('examCustomTimerWarning');
+  if (twarn) twarn.classList.add('hidden');
+  updateExamCustomTotal();
+  const modal = document.getElementById('examCustomTypesModal');
+  if (modal) modal.classList.remove('hidden');
+}
+function closeExamCustomTypesModal() {
+  const modal = document.getElementById('examCustomTypesModal');
+  if (modal) modal.classList.add('hidden');
+}
+function toggleAllExamCustomTypes(on) {
+  document.querySelectorAll('#examCustomTypesList input[data-exam-type]').forEach(cb => { cb.checked = on; });
+  updateExamCustomTotal();
+}
+function toggleExamCustomTimer() {
+  const check = document.getElementById('examCustomTimerCheck');
+  const mins = document.getElementById('examCustomTimerMinutes');
+  if (mins) { mins.disabled = !(check && check.checked); mins.classList.toggle('opacity-40', !(check && check.checked)); }
+}
+function updateExamCustomTotal() {
+  const picked = Array.from(document.querySelectorAll('#examCustomTypesList input[data-exam-type]:checked')).map(cb => cb.dataset.examType);
+  const total = _sfExamTypeMeta.filter(m => picked.includes(m.type)).reduce((s, m) => s + m.count, 0);
+  const el = document.getElementById('examCustomTotal');
+  if (el) el.textContent = picked.length ? (total + ' questions selected') : 'Nothing selected';
+}
+function confirmExamCustomTypes() {
+  const picked = Array.from(document.querySelectorAll('#examCustomTypesList input[data-exam-type]:checked')).map(cb => cb.dataset.examType);
+  const warn = document.getElementById('examCustomTypesWarning');
+  if (!picked.length) { if (warn) warn.classList.remove('hidden'); return; }
+  const check = document.getElementById('examCustomTimerCheck');
+  const minsEl = document.getElementById('examCustomTimerMinutes');
+  const mins = minsEl ? parseInt(minsEl.value, 10) : 70;
+  const twarn = document.getElementById('examCustomTimerWarning');
+  if (check && check.checked && (!mins || mins < 1 || mins > 240)) { if (twarn) twarn.classList.remove('hidden'); return; }
+  window._sfExam.customTypes = picked;
+  window._sfExam.customTimerEnabled = !!(check && check.checked);
+  window._sfExam.customTimerMinutes = mins;
+  closeExamCustomTypesModal();
+  startExamFlow(true);
+}
+function cancelExamExplain() {
+  const modal = document.getElementById('examExplainModal');
+  if (modal) modal.classList.add('hidden');
+  // Do NOT start the exam / enter fullscreen. Leave the setup view visible.
+  const setup = document.getElementById('examSetupView');
+  if (setup) setup.classList.remove('hidden');
+  const loading = document.getElementById('examLoadingView');
+  if (loading) loading.classList.add('hidden');
+}
+document.addEventListener('keydown', function(e){ if(e.key==='Escape'){ const c=document.getElementById('examCustomTypesModal'); if(c && !c.classList.contains('hidden')) { closeExamCustomTypesModal(); return; } const r=document.getElementById('examResignModal'); if(r && !r.classList.contains('hidden')) { closeExamResignModal(); return; } const m=document.getElementById('examExplainModal'); if(m && !m.classList.contains('hidden')) cancelExamExplain(); } });
+async function confirmExamUnderstand() {
+  const modal = document.getElementById('examExplainModal');
+  if (modal) modal.classList.add('hidden');
+
+  // Enter fullscreen for strict
+  if (window._sfExam.mode === 'strict') {
+    try {
+      if (document.documentElement.requestFullscreen) await document.documentElement.requestFullscreen();
+      else if (document.documentElement.webkitRequestFullscreen) await document.documentElement.webkitRequestFullscreen();
+    } catch (e) {}
+    window._sfExam.strictLock = true;
+    document.addEventListener('fullscreenchange', enforceExamFullscreen);
+    document.addEventListener('webkitfullscreenchange', enforceExamFullscreen);
+  }
+
+  // Show loading
+  document.getElementById('examSetupView').classList.add('hidden');
+  document.getElementById('examLoadingView').classList.remove('hidden');
+
+  try {
+    const mats = materials.map(m => (m.content || '').slice(0, 3000)).join('\n\n').slice(0, 12000);
+    const _sel = _sfExamSelectedTypes();
+    const prompt = `Generate a complete exam from the study materials below. Return ONLY valid JSON (no markdown).
+
+The exam must contain EXACTLY these questions in this order:
+The exam must contain EXACTLY these questions in this order, and NO other question types:
+${_sel.map(m => '- ' + m.count + ' ' + m.label.toLowerCase() + ' (type: "' + m.type + '")' + (m.hint ? ' - ' + m.hint : '')).join(String.fromCharCode(10))}
+
+JSON structure:
+{
+  "questions": [
+    {
+      "type": "mc",
+      "question": "...",
+      "options": ["A", "B", "C", "D"],
+      "correct": 0
+    },
+    {
+      "type": "complex",
+      "question": "...",
+      "options": ["A", "B", "C", "D"],
+      "correct": [0, 2]
+    },
+    {
+      "type": "tf",
+      "question": "...",
+      "options": ["True", "False"],
+      "correct": 0
+    },
+    {
+      "type": "matching",
+      "question": "Match the items",
+      "left": ["Term1", "Term2", "Term3"],
+      "right": ["Def1", "Def2", "Def3"],
+      "correct": [0, 1, 2]
+    },
+    {
+      "type": "short",
+      "question": "...",
+      "correct": "expected short answer"
+    },
+    {
+      "type": "essay",
+      "question": "...",
+      "correct": "key points expected in a good answer"
+    },
+
+  ]
+}
+
+Rules:
+- Base all questions on the materials.
+- Make them clear and fair.
+- For matching, left and right arrays must be the same length (3–5 items).
+- For complex, correct is an array of indices.
+- Keep language the same as the materials.
+
+Materials:
+${mats}`;
+
+    const res = await callGeminiApi(prompt);
+    const data = parseAiJson(res.text);
+    let qs = Array.isArray(data.questions) ? data.questions : [];
+    if (window._sfExam.mode === 'custom' && Array.isArray(window._sfExam.customTypes)) { qs = qs.filter(q => window._sfExam.customTypes.includes(q.type)); }
+    if (window._sfExam.mode === 'custom' ? !qs.length : qs.length < 20) throw new Error('AI returned too few questions');
+
+    // Enforce question rundown: MC > Complex MC > TF > Matching > Short > Essay (stable sort, keeps order within each type)
+    const _sfTypeOrder = { mc: 0, complex: 1, tf: 2, matching: 3, short: 4, essay: 5 };
+    qs = qs.map((q, _i) => ({ ...q, _sfOrder: _i })).sort((a, b) => ((_sfTypeOrder[a.type] ?? 99) - (_sfTypeOrder[b.type] ?? 99)) || (a._sfOrder - b._sfOrder)).map(({ _sfOrder, ...q }) => q);
+
+    window._sfExam.questions = qs;
+    window._sfExam.answers = {};
+    window._sfExam.current = 0;
+
+    document.getElementById('examLoadingView').classList.add('hidden');
+    document.getElementById('examPlayView').classList.remove('hidden');
+
+    if (window._sfExam.mode === 'strict') startExamTimer(70);
+    else if (window._sfExam.mode === 'custom' && window._sfExam.customTimerEnabled) startExamTimer(window._sfExam.customTimerMinutes);
+    renderExamQuestion();
+    renderExamNav();
+  } catch (err) {
+    console.error(err);
+    alert('Failed to generate exam: ' + (err.message || err));
+    document.getElementById('examLoadingView').classList.add('hidden');
+    document.getElementById('examSetupView').classList.remove('hidden');
+    window._sfExam.strictLock = false;
+  }
+}
+
+function enforceExamFullscreen() {
+  if (!window._sfExam.strictLock) return;
+  if (!document.fullscreenElement && !document.webkitFullscreenElement) {
+    setTimeout(() => {
+      if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(() => {});
+      else if (document.documentElement.webkitRequestFullscreen) document.documentElement.webkitRequestFullscreen();
+    }, 100);
+  }
+}
+
+function startExamTimer(minutes) {
+  window._sfExam.timeLeft = (minutes || 70) * 60;
+  const el = document.getElementById('examTimerDisplay');
+  if (el) el.classList.remove('hidden');
+  if (window._sfExam.timer) clearInterval(window._sfExam.timer);
+  window._sfExam.timer = setInterval(() => {
+    window._sfExam.timeLeft--;
+    if (el) {
+      const m = Math.floor(window._sfExam.timeLeft / 60);
+      const s = window._sfExam.timeLeft % 60;
+      el.textContent = m + ':' + String(s).padStart(2, '0');
+    }
+    if (window._sfExam.timeLeft <= 0) {
+      clearInterval(window._sfExam.timer);
+      finishExam();
+    }
+  }, 1000);
+}
+
+function renderExamNav() {
+  const grid = document.getElementById('examNavGrid');
+  if (!grid) return;
+  const qs = window._sfExam.questions;
+  grid.innerHTML = qs.map((_, i) => {
+    const answered = window._sfExam.answers[i] != null;
+    const active = i === window._sfExam.current;
+    const cls = active ? 'bg-brand-500 text-white' : (answered ? 'bg-emerald-500/20 text-emerald-600' : 'bg-slate-200 dark:bg-slate-800');
+    return `<button onclick="jumpExamQuestion(${i})" class="w-8 h-8 rounded-lg text-[11px] font-bold ${cls}">${i + 1}</button>`;
+  }).join('');
+}
+
+function toggleExamNav() {
+  const p = document.getElementById('examNavPanel');
+  if (p) p.classList.toggle('hidden');
+}
+
+function jumpExamQuestion(i) {
+  window._sfExam.current = i;
+  renderExamQuestion();
+  renderExamNav();
+}
+
+function prevExamQuestion() {
+  if (window._sfExam.current > 0) {
+    window._sfExam.current--;
+    renderExamQuestion();
+    renderExamNav();
+  }
+}
+function nextExamQuestion() {
+  if (window._sfExam.current < window._sfExam.questions.length - 1) {
+    window._sfExam.current++;
+    renderExamQuestion();
+    renderExamNav();
+  }
+}
+
+function saveExamAnswer(idx, value) {
+  window._sfExam.answers[idx] = value;
+  renderExamNav();
+}
+
+function renderExamQuestion() {
+  const idx = window._sfExam.current;
+  const q = window._sfExam.questions[idx];
+  const box = document.getElementById('examQuestionContainer');
+  const label = document.getElementById('examProgressLabel');
+  const finish = document.getElementById('examFinishBtn');
+  if (!q || !box) return;
+  if (label) label.textContent = `Question ${idx + 1} of ${window._sfExam.questions.length}`;
+  if (finish) finish.classList.toggle('hidden', idx !== window._sfExam.questions.length - 1);
+
+  const saved = window._sfExam.answers[idx];
+  let html = `<div class="text-[10px] font-bold text-brand-500 uppercase tracking-widest">${q.type || 'Question'}</div>`;
+  html += `<h4 class="font-bold text-sm leading-relaxed">${escapeHtml(q.question || '')}</h4>`;
+
+  if (q.type === 'mc' || q.type === 'tf') {
+    const opts = q.options || (q.type === 'tf' ? ['True', 'False'] : []);
+    html += `<div class="space-y-2">`;
+    opts.forEach((opt, oi) => {
+      const sel = saved === oi;
+      html += `<button onclick="saveExamAnswer(${idx}, ${oi}); renderExamQuestion();" class="w-full text-left px-4 py-3 rounded-xl border text-xs font-semibold transition-all ${sel ? 'border-brand-500 bg-brand-500/10' : 'border-slate-200 dark:border-slate-700 hover:border-brand-500'}">${escapeHtml(opt)}</button>`;
+    });
+    html += `</div>`;
+  } else if (q.type === 'complex') {
+    const opts = q.options || [];
+    const sel = Array.isArray(saved) ? saved : [];
+    html += `<p class="text-[11px] text-slate-400">Select all that apply.</p><div class="space-y-2">`;
+    opts.forEach((opt, oi) => {
+      const checked = sel.includes(oi);
+      html += `<label class="flex items-center gap-2 px-4 py-3 rounded-xl border text-xs cursor-pointer ${checked ? 'border-brand-500 bg-brand-500/10' : 'border-slate-200 dark:border-slate-700'}">
+        <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleComplexAnswer(${idx}, ${oi})"> ${escapeHtml(opt)}
+      </label>`;
+    });
+    html += `</div>`;
+  } else if (q.type === 'matching') {
+    const left = q.left || [];
+    const right = q.right || [];
+    const matches = saved || {};
+    html += `<div class="space-y-3">`;
+    left.forEach((l, li) => {
+      html += `<div class="flex items-center gap-2 text-xs">
+        <span class="flex-1 font-semibold">${escapeHtml(l)}</span>
+        <select onchange="saveMatch(${idx}, ${li}, this.value)" class="px-3 py-2 rounded-xl border text-xs bg-white dark:bg-slate-900">
+          <option value="">— match —</option>
+          ${right.map((r, ri) => `<option value="${ri}" ${matches[li] == ri ? 'selected' : ''}>${escapeHtml(r)}</option>`).join('')}
+        </select>
+      </div>`;
+    });
+    html += `</div>`;
+  } else if (q.type === 'short' || q.type === 'essay') {
+    const val = saved || '';
+    const rows = q.type === 'essay' ? 5 : 2;
+    html += `<textarea id="examTextInput" rows="${rows}" class="w-full px-4 py-3 rounded-xl border text-xs bg-white dark:bg-slate-900" oninput="saveExamAnswer(${idx}, this.value)" placeholder="Type your answer...">${escapeHtml(val)}</textarea>`;
+  }
+
+  box.innerHTML = html;
+}
+
+function toggleComplexAnswer(idx, oi) {
+  let arr = Array.isArray(window._sfExam.answers[idx]) ? window._sfExam.answers[idx].slice() : [];
+  const pos = arr.indexOf(oi);
+  if (pos >= 0) arr.splice(pos, 1);
+  else arr.push(oi);
+  arr.sort((a, b) => a - b);
+  saveExamAnswer(idx, arr);
+  renderExamQuestion();
+}
+
+function saveMatch(idx, leftIdx, rightVal) {
+  let m = window._sfExam.answers[idx] || {};
+  if (rightVal === '') delete m[leftIdx];
+  else m[leftIdx] = parseInt(rightVal, 10);
+  saveExamAnswer(idx, m);
+}
+
+function scoreExam() {
+  const qs = window._sfExam.questions;
+  const ans = window._sfExam.answers;
+  let correct = 0, total = 0, details = [];
+  qs.forEach((q, i) => {
+    const a = ans[i];
+    let ok = false;
+    if (q.type === 'mc' || q.type === 'tf') {
+      total++;
+      ok = a === q.correct;
+    } else if (q.type === 'complex') {
+      total++;
+      const c = Array.isArray(q.correct) ? q.correct.slice().sort((x, y) => x - y) : [];
+      const u = Array.isArray(a) ? a.slice().sort((x, y) => x - y) : [];
+      ok = JSON.stringify(c) === JSON.stringify(u);
+    } else if (q.type === 'matching') {
+      total++;
+      const c = q.correct || [];
+      const u = a || {};
+      ok = c.every((v, li) => u[li] === v);
+    } else if (q.type === 'short') {
+      total++;
+      const expect = String(q.correct || '').toLowerCase().trim();
+      const got = String(a || '').toLowerCase().trim();
+      ok = got && (got === expect || expect.includes(got) || got.includes(expect));
+    } else if (q.type === 'essay') {
+      total++;
+      // Simple credit if answer is reasonably long
+      ok = String(a || '').trim().length >= 40;
+    }
+    if (ok) correct++;
+    details.push({ i, ok, type: q.type });
+  });
+  const percent = total ? Math.round((correct / total) * 100) : 0;
+  return { correct, total, percent, details };
+}
+
+function openExamResignModal() {
+  const total = (window._sfExam.questions || []).length;
+  const answered = Object.keys(window._sfExam.answers || {}).filter(k => window._sfExam.answers[k] != null && window._sfExam.answers[k] !== '').length;
+  const detail = document.getElementById('examResignDetail');
+  if (detail) detail.textContent = `Are you sure you want to resign? You have answered ${answered} of ${total} questions.`;
+  const modal = document.getElementById('examResignModal');
+  if (modal) modal.classList.remove('hidden');
+}
+function closeExamResignModal() {
+  const modal = document.getElementById('examResignModal');
+  if (modal) modal.classList.add('hidden');
+}
+function confirmExamResign() {
+  closeExamResignModal();
+  window._sfExam.resigned = true;
+  finishExam();
+}
+function finishExam() {
+  if (window._sfExam.timer) clearInterval(window._sfExam.timer);
+  window._sfExam.strictLock = false;
+  try { if (document.exitFullscreen) document.exitFullscreen(); } catch (e) {}
+
+  const result = scoreExam();
+  const titleEl = document.getElementById('examResultTitle');
+  if (titleEl) titleEl.textContent = window._sfExam.resigned ? 'Exam Resigned' : 'Exam Complete';
+  document.getElementById('examPlayView').classList.add('hidden');
+  document.getElementById('examResultView').classList.remove('hidden');
+  const scoreEl = document.getElementById('examScoreText');
+  const detailEl = document.getElementById('examScoreDetail');
+  if (scoreEl) scoreEl.textContent = result.percent + '%';
+  if (detailEl) detailEl.textContent = result.correct + ' / ' + result.total + ' questions correct';
+
+  // Optional: award XP / coins similar to other features
+  try {
+    if (typeof userProfile !== 'undefined') {
+      const xp = Math.round(result.percent * 2);
+      const coins = Math.round(result.percent);
+      userProfile.xp = (userProfile.xp || 0) + xp;
+      userProfile.coins = (userProfile.coins || 0) + coins;
+      if (typeof saveAccountData === 'function') saveAccountData();
+      if (typeof updateStats === 'function') updateStats();
+    }
+  } catch (e) {}
+}
+
+function resetExam() {
+  window._sfExam.questions = [];
+  window._sfExam.answers = {};
+  window._sfExam.current = 0;
+  window._sfExam.resigned = false;
+  window._sfExam.strictLock = false;
+  if (window._sfExam.timer) clearInterval(window._sfExam.timer);
+  document.getElementById('examResultView').classList.add('hidden');
+  document.getElementById('examPlayView').classList.add('hidden');
+  document.getElementById('examSetupView').classList.remove('hidden');
+  const timerEl = document.getElementById('examTimerDisplay');
+  if (timerEl) timerEl.classList.add('hidden');
+}
+</script>
+
+
+<!-- Exam Resign Confirm Modal (direct child of <body> so position:fixed covers full viewport) -->
+<div id="examResignModal" class="hidden fixed inset-0 z-[10000] flex items-center justify-center bg-slate-950/80 backdrop-blur-md p-4" style="position:fixed;inset:0;" onclick="if(event.target===this) closeExamResignModal()">
+    <div class="glass-panel p-6 sm:p-8 rounded-3xl w-full max-w-md flex flex-col shadow-2xl text-center space-y-4">
+        <div class="text-4xl">🏳</div>
+        <h3 class="font-bold text-lg">Resign Exam?</h3>
+        <p id="examResignDetail" class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">Are you sure you want to resign?</p>
+        <p class="text-xs text-slate-400">Your exam will end now. Your answers so far will be scored like a finished exam, including XP / coins. Unanswered questions count as wrong. This cannot be undone.</p>
+        <button onclick="confirmExamResign()" class="w-full py-3 bg-red-500 hover:bg-red-600 text-white font-bold rounded-xl text-sm">Yes, Resign &amp; Score Me</button>
+        <button onclick="closeExamResignModal()" class="w-full py-3 bg-transparent border border-slate-300 dark:border-slate-600 hover:bg-slate-200 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 font-bold rounded-xl text-sm">Cancel — Keep Playing</button>
+    </div>
+</div>
+
+<!-- Exam Custom Types Modal (direct child of <body>) -->
+<div id="examCustomTypesModal" class="hidden fixed inset-0 z-[10000] flex items-center justify-center bg-slate-950/80 backdrop-blur-md p-4" style="position:fixed;inset:0;" onclick="if(event.target===this) closeExamCustomTypesModal()">
+    <div class="glass-panel p-6 sm:p-8 rounded-3xl w-full max-w-md flex flex-col shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
+        <h3 class="font-bold text-lg">Choose Question Types</h3>
+        <p class="text-sm text-slate-600 dark:text-slate-300">Tick the question types you want in this exam. Unchecked types will not appear.</p>
+        <div id="examCustomTypesList" class="space-y-2"></div>
+        <div class="flex items-center justify-between">
+            <button onclick="toggleAllExamCustomTypes(true)" class="text-xs font-bold text-brand-500">Select All</button>
+            <button onclick="toggleAllExamCustomTypes(false)" class="text-xs font-bold text-slate-400">Deselect All</button>
+            <span id="examCustomTotal" class="text-xs font-bold text-slate-500"></span>
+        </div>
+        <div class="p-4 rounded-2xl border border-slate-200 dark:border-slate-700 space-y-3">
+            <label class="flex items-center gap-2 text-sm font-bold cursor-pointer"><input type="checkbox" id="examCustomTimerCheck" onchange="toggleExamCustomTimer()"> Timer</label>
+            <div class="flex items-center gap-2">
+                <span class="text-xs text-slate-500">How long?</span>
+                <input type="number" id="examCustomTimerMinutes" value="70" min="1" max="240" class="w-20 px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-sm font-bold text-center">
+                <span class="text-xs text-slate-500">minutes</span>
+            </div>
+            <p class="text-[11px] text-slate-400">Off = no timer, like Normal. On = exam auto-finishes when time runs out. 1–240 minutes.</p>
+            <p id="examCustomTimerWarning" class="hidden text-xs font-bold text-red-500">Enter a timer between 1 and 240 minutes.</p>
+        </div>
+        <p id="examCustomTypesWarning" class="hidden text-xs font-bold text-red-500">Pick at least one question type to continue.</p>
+        <button onclick="confirmExamCustomTypes()" class="w-full py-3 bg-brand-500 hover:bg-brand-600 text-white font-bold rounded-xl text-sm">Confirm</button>
+        <button onclick="closeExamCustomTypesModal()" class="w-full py-3 bg-transparent border border-slate-300 dark:border-slate-600 hover:bg-slate-200 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 font-bold rounded-xl text-sm">Cancel</button>
+    </div>
+</div>
+
+<!-- Exam Explanation Modal (direct child of <body> so position:fixed covers the full viewport) -->
+<div id="examExplainModal" class="hidden fixed inset-0 z-[9999] flex items-center justify-center bg-slate-950/80 backdrop-blur-md p-4" style="position:fixed;inset:0;" onclick="if(event.target===this) cancelExamExplain()">
+    <div class="glass-panel p-6 sm:p-8 rounded-3xl w-full max-w-2xl max-h-[85vh] flex flex-col shadow-2xl">
+        <h3 class="font-bold text-lg mb-3">Exam Instructions</h3>
+        <div id="examExplainContent" class="flex-1 overflow-y-auto text-sm space-y-3 pr-2 text-slate-700 dark:text-slate-200 leading-relaxed"></div>
+        <button onclick="confirmExamUnderstand()" class="mt-4 w-full py-3 bg-brand-500 hover:bg-brand-600 text-white font-bold rounded-xl text-sm">I Understand</button>
+        <button onclick="cancelExamExplain()" class="mt-2 w-full py-3 bg-transparent border border-slate-300 dark:border-slate-600 hover:bg-slate-200 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 font-bold rounded-xl text-sm">Cancel</button>
+    </div>
+</div>
 
 </body>
 
