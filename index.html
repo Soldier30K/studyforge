@@ -182,35 +182,94 @@
 <script src="https://cdn.sheetjs.com/xlsx-latest/package/dist/xlsx.full.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <style id="v109-sidebar">
-  /* V1.09 Desktop sidebar collapse */
+  /* V1.09 Desktop sidebar slide collapse — hamburger lives INSIDE the sidebar header */
   @media (min-width: 768px) {
+    aside.sticky {
+      position: sticky;
+      transition: width 0.35s ease, min-width 0.35s ease, padding 0.35s ease, margin 0.35s ease;
+      /* Scroll must stay on: this overrides the old overflow:hidden that killed sidebar scrolling */
+      overflow-y: auto !important;
+      overflow-x: hidden !important;
+      /* Hide scrollbar but keep scrolling (same as your original scrollbar rules) */
+      scrollbar-width: none !important;
+    }
+    aside.sticky::-webkit-scrollbar { width: 0 !important; height: 0 !important; }
+    /* Header row: plain, transparent, NOT sticky, NOT a box — it never scrolls */
+    aside.sticky {
+      overflow: hidden !important; /* aside itself never scrolls, only .sidebar-scroll does */
+    }
+    aside.sticky .menu-header-row {
+      position: static !important;
+      top: auto !important;
+      z-index: auto !important;
+      background: transparent !important;
+      box-shadow: none !important;
+      border: none !important;
+      flex-shrink: 0;
+      padding-top: 0;
+      padding-bottom: 0;
+    }
+    /* The ONLY scrolling part of the sidebar */
+    aside.sticky .sidebar-scroll {
+      flex: 1 1 auto !important;
+      min-height: 0 !important;
+      overflow-y: auto !important;
+      overflow-x: hidden !important;
+      scrollbar-width: none !important;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem; /* replaces space-y-2 inside the scroll area */
+    }
+    aside.sticky .sidebar-scroll::-webkit-scrollbar { width: 0 !important; height: 0 !important; }
+    /* Hamburger: normal in-flow button inside the Menu row, NOT fixed / floating */
+    #sidebarReopenBtn {
+      position: static !important;
+      top: auto !important;
+      left: auto !important;
+      z-index: auto !important;
+      width: 32px;
+      height: 32px;
+      flex-shrink: 0;
+      border-radius: 8px;
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+      color: #64748b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: color 0.2s ease, background 0.2s ease;
+    }
+    #sidebarReopenBtn:hover {
+      color: #10b981;
+    }
+    .dark #sidebarReopenBtn {
+      color: #94a3b8;
+    }
+    /* Collapsed: slim 56px strip that keeps ONLY the hamburger visible, so it can reopen */
     aside.sticky.sidebar-collapsed {
       width: 56px !important;
       min-width: 56px !important;
-      height: 56px !important;
-      padding: 8px !important;
-      border-radius: 16px !important;
+      padding: 16px 12px !important;
+      margin: 0 !important;
       overflow: hidden !important;
-      opacity: 1;
-      pointer-events: auto;
-      margin: 8px;
-      align-self: flex-start;
     }
-    aside.sticky.sidebar-collapsed > *:not(.menu-header-row) {
+    /* Collapsed: hide the scroll list, keep only the header row (hamburger) */
+    aside.sticky.sidebar-collapsed .sidebar-scroll {
       display: none !important;
     }
+    /* Hide everything in collapsed sidebar EXCEPT the header row */
+    aside.sticky.sidebar-collapsed > :not(.menu-header-row) {
+      display: none !important;
+    }
+    /* In collapsed header row: hide the "Menu" label, centre the hamburger */
     aside.sticky.sidebar-collapsed .menu-header-row {
-      display: flex !important;
-      justify-content: center;
+      justify-content: center !important;
+      padding-left: 0 !important;
+      padding-right: 0 !important;
     }
     aside.sticky.sidebar-collapsed .menu-header-row > div {
       display: none !important;
-    }
-    aside.sticky.sidebar-collapsed #sidebarReopenBtn {
-      display: flex !important;
-    }
-    aside.sticky {
-      transition: width 0.3s ease, opacity 0.3s ease, min-width 0.3s ease;
     }
   }
 </style>
@@ -403,7 +462,7 @@
                 </div>
                 <div class="hidden sm:flex flex-col">
                     <span class="font-extrabold text-base tracking-wide"><span class="text-white">Study</span><span class="text-brand-500">Forge</span></span>
-                    <span class="text-[10px] font-semibold text-slate-400 -mt-0.5">V. 1.13</span>
+                    <span class="text-[10px] font-semibold text-slate-400 -mt-0.5">V. 1.17</span>
                 </div>
             </div>
             <div class="flex items-center space-x-2 sm:space-x-3">
@@ -441,13 +500,14 @@
         <div class="flex flex-1">
             
             <!-- Desktop Sidebar Navigation -->
-            <aside class="w-64 shrink-0 glass-panel border-r p-4 hidden md:flex flex-col space-y-2 sticky top-[65px] h-[calc(100vh-65px)] overflow-y-auto">
+            <aside class="w-64 shrink-0 glass-panel border-r p-4 hidden md:flex flex-col sticky top-[65px] h-[calc(100vh-65px)] overflow-hidden">
                 <div class="menu-header-row flex items-center justify-between px-3 mb-1">
                     <div class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Menu</div>
-                    <button id="sidebarReopenBtn" onclick="toggleDesktopSidebar()" class="w-7 h-7 rounded-lg glass-panel flex items-center justify-center text-xs hover:bg-slate-200 dark:hover:bg-slate-800 transition-all" title="Toggle Sidebar">
+                    <button id="sidebarReopenBtn" onclick="toggleDesktopSidebar()" class="w-8 h-8 flex items-center justify-center text-sm transition-all rounded-lg hover:bg-slate-200/60 dark:hover:bg-slate-800/60 hover:text-brand-500" title="Toggle Sidebar" style="background:transparent;border:none;box-shadow:none;">
                         <i class="fa-solid fa-bars"></i>
                     </button>
                 </div>
+                <div class="sidebar-scroll">
                 
                 <button onclick="switchTab('overview')" id="sidebar-overview" class="w-full px-4 py-3 rounded-xl font-semibold text-xs transition-all bg-brand-500 text-white shadow-md shadow-brand-500/20 flex items-center space-x-3">
                     <i class="fa-solid fa-house w-5 text-center text-sm"></i><span>Overview</span>
@@ -503,6 +563,8 @@
                 <button onclick="switchTab('report')" id="sidebar-report" class="w-full px-4 py-3 rounded-xl font-semibold text-xs transition-all text-slate-600 dark:text-slate-300 hover:bg-white/40 dark:hover:bg-slate-800/40 flex items-center space-x-3">
                     <i class="fa-solid fa-flag w-5 text-center text-sm"></i><span>Report</span>
                 </button>
+            
+                </div>
             </aside>
 
             <!-- Main Body -->
@@ -1419,8 +1481,6 @@
                     <div id="examPlayView" class="hidden space-y-4 max-w-3xl mx-auto">
                         <div class="flex flex-wrap items-center justify-between gap-2">
                             <div class="flex items-center gap-2">
-                                <button onclick="prevExamQuestion()" class="px-3 py-1.5 bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 font-bold rounded-xl text-xs">Previous</button>
-                                <button onclick="nextExamQuestion()" class="px-3 py-1.5 bg-brand-500 hover:bg-brand-600 text-white font-bold rounded-xl text-xs">Next</button>
                                 <button onclick="toggleExamNav()" class="px-3 py-1.5 glass-panel font-bold rounded-xl text-xs">Questions</button>
                                 <button onclick="openExamResignModal()" title="Resign exam and score your answers so far" class="px-3 py-1.5 bg-red-500/10 text-red-500 hover:bg-red-500/20 font-bold rounded-xl text-xs">🏳 Resign</button>
                             </div>
@@ -1436,6 +1496,10 @@
                             <div id="examNavGrid" class="flex flex-wrap gap-1.5"></div>
                         </div>
                         <div id="examQuestionContainer" class="glass-panel p-6 rounded-3xl space-y-4 min-h-[280px]"></div>
+                        <div class="flex items-center justify-between gap-2 pt-2">
+                            <button onclick="prevExamQuestion()" class="px-4 py-2.5 bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 font-bold rounded-xl text-xs">Previous</button>
+                            <button onclick="nextExamQuestion()" class="px-4 py-2.5 bg-brand-500 hover:bg-brand-600 text-white font-bold rounded-xl text-xs">Next</button>
+                        </div>
                         <button id="examFinishBtn" onclick="finishExam()" class="hidden w-full py-3 bg-emerald-500 hover:bg-emerald-600 text-white font-bold rounded-xl text-xs">Finish Exam</button>
                     </div>
 
@@ -1688,9 +1752,21 @@
                     <label class="block text-xs font-semibold mb-1 text-slate-500 dark:text-slate-400">OpenAI API Key</label>
                     <input type="password" id="settingsOpenAiKey" onchange="saveOpenAiKey(this.value)" placeholder="sk-..." class="w-full px-4 py-3 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs focus:outline-none focus:border-brand-500">
                      <p class="text-[11px] text-slate-400 mt-1">Backup AI. If Gemini fails, the loop tries OpenAI automatically. Saved the same way as your Gemini key.</p>
-                     <div class="flex gap-2 mt-2">
-                       <button type="button" onclick="_sfTestKey('gemini')" class="px-3 py-1.5 rounded-lg bg-slate-200 dark:bg-slate-800 text-[11px] font-bold">Test Gemini key</button>
-                       <button type="button" onclick="_sfTestKey('openai')" class="px-3 py-1.5 rounded-lg bg-brand-500 text-white text-[11px] font-bold">Test OpenAI key</button>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold mb-1 text-slate-500 dark:text-slate-400">Claude API Key (Anthropic)</label>
+                    <input type="password" id="settingsClaudeKey" onchange="saveClaudeKey(this.value)" placeholder="sk-ant-..." class="w-full px-4 py-3 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs focus:outline-none focus:border-brand-500">
+                     <p class="text-[11px] text-slate-400 mt-1">Get it at platform.claude.com, then Settings, then API keys (pay-as-you-go credits). The loop tries Claude models (Haiku, then Sonnet) after the other keys, or first if it is your only key. Requests go straight from your browser to Anthropic. Saved the same way as your other keys.</p>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold mb-1 text-slate-500 dark:text-slate-400">Groq API Key</label>
+                    <input type="password" id="settingsGroqKey" onchange="saveGroqKey(this.value)" placeholder="gsk_..." class="w-full px-4 py-3 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs focus:outline-none focus:border-brand-500">
+                     <p class="text-[11px] text-slate-400 mt-1">Additional fast AI. If previous models fail, the loop tries Groq models. Saved the same way.</p>
+                     <div class="flex gap-2 mt-2 flex-wrap">
+                       <button type="button" onclick="_sfTestKey('gemini')" class="px-3 py-1.5 rounded-lg bg-slate-200 dark:bg-slate-800 text-[11px] font-bold">Test Gemini</button>
+                       <button type="button" onclick="_sfTestKey('openai')" class="px-3 py-1.5 rounded-lg bg-brand-500 text-white text-[11px] font-bold">Test OpenAI</button>
+                       <button type="button" onclick="_sfTestKey('groq')" class="px-3 py-1.5 rounded-lg bg-purple-500 text-white text-[11px] font-bold">Test Groq</button>
+                       <button type="button" onclick="_sfTestKey('claude')" class="px-3 py-1.5 rounded-lg bg-orange-500 text-white text-[11px] font-bold">Test Claude</button>
                        <span id="_sfKeyTestResult" class="text-[11px] font-semibold self-center"></span>
                      </div>
                 </div>
@@ -1818,6 +1894,8 @@
         let decks = [];
         let apiKey = '';
         let openAiKey = '';
+        let groqKey = '';
+        let claudeKey = '';
 
         let activeReviewDeck = null;
         let currentCardIndex = 0;
@@ -1920,8 +1998,9 @@ async function showRandomBibleVerse() {
   // Has an API key? Read the saved keys (Gemini apiKey / OpenAI openAiKey).
   let gKey = (typeof apiKey !== 'undefined' ? apiKey : '') || '';
   let oKey = (typeof openAiKey !== 'undefined' ? openAiKey : '') || '';
-  try { if (typeof db !== 'undefined' && typeof currentUser !== 'undefined' && currentUser) { const doc = await db.settings.get(currentUser); if (doc) { gKey = doc.apiKey || gKey; oKey = doc.openAiKey || oKey; } } } catch (e) {}
-  if (!String(gKey || '').trim() && !String(oKey || '').trim()) return; // no key -> keep the 1-of-3 hardcoded verse
+  let grKey = (typeof groqKey !== 'undefined' ? groqKey : '') || '';
+  try { if (typeof db !== 'undefined' && typeof currentUser !== 'undefined' && currentUser) { const doc = await db.settings.get(currentUser); if (doc) { gKey = doc.apiKey || gKey; oKey = doc.openAiKey || oKey; grKey = doc.groqKey || grKey; } } } catch (e) {}
+  if (!String(gKey || '').trim() && !String(oKey || '').trim() && !String(grKey || '').trim()) return; // no key -> keep the 1-of-3 hardcoded verse
   // With a key: ask the AI for ONE random NIV verse — not from any hardcoded list.
   const prompt = 'Return ONLY valid JSON, no markdown, no extra text: {"text":"...","ref":"Book Chapter:Verse"}. Pick ONE random Bible verse in the New International Version (NIV), from any book of the Bible. It must NOT be Philippians 4:13, Jeremiah 29:11, or Isaiah 41:10. Quote the NIV wording exactly.';
   try {
@@ -1940,6 +2019,16 @@ async function showRandomBibleVerse() {
       for (const oaiModel of ['gpt-4o-mini', 'gpt-4o', 'gpt-3.5-turbo']) {
         try {
           const res = await fetch('https://api.openai.com/v1/chat/completions', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + oKey }, body: JSON.stringify({ model: oaiModel, messages: [{ role: 'user', content: prompt }] }) });
+          const data = await res.json();
+          raw = data?.choices?.[0]?.message?.content || '';
+          if (raw) break;
+        } catch (e) {}
+      }
+    }
+    if (!raw && String(grKey || '').trim()) {
+      for (const groqModel of ['openai/gpt-oss-20b', 'openai/gpt-oss-120b', 'qwen/qwen3.8-27b']) {
+        try {
+          const res = await fetch('https://api.groq.com/openai/v1/chat/completions', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + grKey }, body: JSON.stringify({ model: groqModel, messages: [{ role: 'user', content: prompt }] }) });
           const data = await res.json();
           raw = data?.choices?.[0]?.message?.content || '';
           if (raw) break;
@@ -2143,6 +2232,8 @@ window.onload = async function() {
             const setDoc = await db.settings.get(currentUser);
             apiKey = setDoc ? setDoc.apiKey || '' : '';
             openAiKey = setDoc ? setDoc.openAiKey || '' : '';
+            groqKey = setDoc ? setDoc.groqKey || '' : '';
+            claudeKey = setDoc ? setDoc.claudeKey || '' : '';
              // FIX: fill Gender + Birthday inputs from saved profile, otherwise they show Select/empty and wipe each other on next save
              try{ const _g = (userProfile && userProfile.gender) || localStorage.getItem('studyforge_gender') || ''; const _ge = document.getElementById('profileGender'); if(_ge && _g) _ge.value = _g; }catch(e){}
              try{ const _b = (userProfile && userProfile.birthday) || localStorage.getItem('studyforge_birthday') || ''; const _be = document.getElementById('profileBirthday'); if(_be && _b) _be.value = _b; }catch(e){}
@@ -2152,6 +2243,8 @@ window.onload = async function() {
             if (userProfile.customColor) applyCustomColor(userProfile.customColor, false);
             if (apiKey) document.getElementById('settingsApiKey').value = apiKey;
             if (openAiKey) { var _oai = document.getElementById('settingsOpenAiKey'); if(_oai) _oai.value = openAiKey; }
+            if (groqKey) { var _g = document.getElementById('settingsGroqKey'); if(_g) _g.value = groqKey; }
+            if (claudeKey) { var _cl = document.getElementById('settingsClaudeKey'); if(_cl) _cl.value = claudeKey; }
             applyUserPfp();
             renderSubjectBarChart();
             updateAudioDisplays();
@@ -2176,7 +2269,7 @@ window.onload = async function() {
             if (typeof showAutoSaveIndicatorV092 === 'function') showAutoSaveIndicatorV092();
             try {
                 apiKey = keyVal.trim(); 
-                await db.settings.put({ username: currentUser, apiKey: apiKey, openAiKey: openAiKey }); 
+                await db.settings.put({ username: currentUser, apiKey: apiKey, openAiKey: openAiKey, groqKey: groqKey, claudeKey: claudeKey }); 
                 try{ if(typeof saveUserToServerV092 === 'function') await saveUserToServerV092(); }catch(e){} 
             } finally {
                 if (typeof hideAutoSaveIndicatorV092 === 'function') setTimeout(hideAutoSaveIndicatorV092, 300);
@@ -2187,7 +2280,27 @@ window.onload = async function() {
             if (typeof showAutoSaveIndicatorV092 === 'function') showAutoSaveIndicatorV092();
             try {
                 openAiKey = keyVal.trim();
-                await db.settings.put({ username: currentUser, apiKey: apiKey, openAiKey: openAiKey });
+                await db.settings.put({ username: currentUser, apiKey: apiKey, openAiKey: openAiKey, groqKey: groqKey, claudeKey: claudeKey });
+                try{ if(typeof saveUserToServerV092 === 'function') await saveUserToServerV092(); }catch(e){}
+            } finally {
+                if (typeof hideAutoSaveIndicatorV092 === 'function') setTimeout(hideAutoSaveIndicatorV092, 300);
+            }
+        }
+        async function saveGroqKey(keyVal) {
+            if (typeof showAutoSaveIndicatorV092 === 'function') showAutoSaveIndicatorV092();
+            try {
+                groqKey = keyVal.trim();
+                await db.settings.put({ username: currentUser, apiKey: apiKey, openAiKey: openAiKey, groqKey: groqKey, claudeKey: claudeKey });
+                try{ if(typeof saveUserToServerV092 === 'function') await saveUserToServerV092(); }catch(e){}
+            } finally {
+                if (typeof hideAutoSaveIndicatorV092 === 'function') setTimeout(hideAutoSaveIndicatorV092, 300);
+            }
+        }
+        async function saveClaudeKey(keyVal) {
+            if (typeof showAutoSaveIndicatorV092 === 'function') showAutoSaveIndicatorV092();
+            try {
+                claudeKey = (keyVal || '').trim();
+                await db.settings.put({ username: currentUser, apiKey: apiKey, openAiKey: openAiKey, groqKey: groqKey, claudeKey: claudeKey });
                 try{ if(typeof saveUserToServerV092 === 'function') await saveUserToServerV092(); }catch(e){}
             } finally {
                 if (typeof hideAutoSaveIndicatorV092 === 'function') setTimeout(hideAutoSaveIndicatorV092, 300);
@@ -2587,7 +2700,9 @@ function toggleDesktopSidebar() {
     const aside = document.querySelector('aside.sticky');
     if (!aside) return;
     aside.classList.toggle('sidebar-collapsed');
-    localStorage.setItem('studyforge_sidebar_collapsed', aside.classList.contains('sidebar-collapsed') ? '1' : '0');
+    const collapsed = aside.classList.contains('sidebar-collapsed');
+    document.body.classList.toggle('sidebar-is-collapsed', collapsed);
+    localStorage.setItem('studyforge_sidebar_collapsed', collapsed ? '1' : '0');
 }
 
 function applyMindMapColors() {
@@ -2775,6 +2890,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (localStorage.getItem('studyforge_sidebar_collapsed') === '1') {
         const aside = document.querySelector('aside.sticky');
         if (aside) aside.classList.add('sidebar-collapsed');
+        document.body.classList.add('sidebar-is-collapsed');
     }
 });
 
@@ -3339,8 +3455,8 @@ function updateCustomAudioShopUI() {
         }
 
         async function startWordGame() {
-            if (!apiKey) {
-                alert("Configure your Gemini API Key in Settings first!");
+            if (!(apiKey || openAiKey || groqKey || claudeKey)) {
+                alert("Add an AI API key (Gemini, OpenAI, Groq or Claude) in Settings first!");
                 openSettingsModal();
                 return;
             }
@@ -3371,7 +3487,7 @@ Requirements:
 
 Do not include any other text.`;
 
-                const res = await callGeminiApi(prompt);
+                const res = await callGeminiApi(prompt, null, null, { requireJson: true });
                 let data = parseAiJson(res.text);
                 if (data && (data.notMath === true || (Array.isArray(data) && data[0] && data[0].notMath))) {
                   document.getElementById('hwLoadingSection').classList.add('hidden');
@@ -3496,8 +3612,8 @@ Do not include any other text.`;
             // Dedup: hashes of images already scanned in THIS batch.
             // (Added after success only — if the 1st copy fails, the 2nd copy still gets a chance.)
             window._sfBatchHashes = new Set();
-            if (!openAiKey) console.warn('SF: OpenAI key NOT saved in this file — Gemini-only mode. Re-enter it in Settings in THIS file to enable fallback.');
-            if (!openAiKey) { try { listContainer.innerHTML = `<p class="text-xs text-amber-600 col-span-2 font-semibold">Note: OpenAI key not saved in THIS file — running Gemini-only. Paste it in Settings to enable OpenAI fallback.</p>`; } catch(e){} }
+            if (!openAiKey && !groqKey && !claudeKey) console.warn('SF: No OpenAI, Groq or Claude key saved — Gemini-only mode.');
+            if (!openAiKey && !groqKey && !claudeKey) { try { listContainer.innerHTML = `<p class="text-xs text-amber-600 col-span-2 font-semibold">Note: No backup keys (OpenAI/Groq) saved — running Gemini-only. Paste them in Settings to enable fallback.</p>`; } catch(e){} }
             // Hashes of images already saved in an EARLIER batch (loaded from your saved materials).
             const _sfExistingHashes = new Set((typeof materials !== 'undefined' ? materials : []).map(m => m._sfHash).filter(Boolean));
             const listContainer = document.getElementById('materialListContainer');
@@ -3528,7 +3644,7 @@ Do not include any other text.`;
 
                 try {
                     if (isImage) {
-                        if (!apiKey && !openAiKey) {
+                        if (!apiKey && !openAiKey && !groqKey && !claudeKey) {
                             alert("Image OCR requires an API Key — Gemini or OpenAI. Please set one in Settings first.");
                             openSettingsModal();
                             continue;
@@ -3686,7 +3802,7 @@ Do not include any other text.`;
             // so they can re-upload ONLY those — not all 11 again.
             if (window._sfFailedUploads && window._sfFailedUploads.length) {
                 const _failed = window._sfFailedUploads.splice(0);
-                const _trace = window._sfLastAiTrace ? ('\n\nLast attempt trace — Gemini: ' + window._sfLastAiTrace.gemini + ' | OpenAI: ' + window._sfLastAiTrace.openai) : '';
+                const _trace = window._sfLastAiTrace ? ('\n\nLast attempt trace — Gemini: ' + window._sfLastAiTrace.gemini + ' | OpenAI: ' + window._sfLastAiTrace.openai + ' | Groq: ' + (window._sfLastAiTrace.groq || 'n/a') + ' | Claude: ' + (window._sfLastAiTrace.claude || 'n/a')) : '';
                 const _names = _failed.map(f => '• ' + f.name + ' — ' + f.error).join('\n');
                 const _ok = files.length - _failed.length;
                 listContainer.innerHTML = `<p class="text-xs text-amber-600 col-span-2 font-semibold">Done: ${_ok}/${files.length} saved. Failed: ${_failed.map(f => f.name).join(', ')}. Re-upload just the failed ones — no need to redo the rest.</p>`;
@@ -3759,7 +3875,7 @@ Do not include any other text.`;
         async function handleMathBreakerUpload(event) {
             const file = event.target.files[0];
             if (!file) return;
-            if (!apiKey) { alert("Configure your Gemini API Key in Settings first!"); openSettingsModal(); return; }
+            if (!(apiKey || openAiKey || groqKey || claudeKey)) { alert("Add an AI API key (Gemini, OpenAI, Groq or Claude) in Settings first!"); openSettingsModal(); return; }
 
             document.getElementById('hwUploadSection').classList.add('hidden');
             document.getElementById('hwLoadingSection').classList.remove('hidden');
@@ -3961,7 +4077,7 @@ Rules:
             }
 
             try {
-                const res = await callGeminiApi(prompt);
+                const res = await callGeminiApi(prompt, null, null, { requireJson: true });
                 let data = parseAiJson(res.text);
                 if (!data || !Array.isArray(data.steps) || data.steps.length === 0) {
                     throw new Error("AI did not return valid steps");
@@ -4070,7 +4186,7 @@ Rules:
         }
 
         function openCreateDeckModal() {
-            if (!apiKey) { alert("API Key required!"); openSettingsModal(); return; }
+            if (!(apiKey || openAiKey || groqKey || claudeKey)) { alert("API Key required! Add a Gemini, OpenAI, Groq or Claude key in Settings."); openSettingsModal(); return; }
             triggerPreGenFlow('deck');
         }
 
@@ -4149,8 +4265,9 @@ Rules:
         function confirmQuizModeAndGenerateV092() {
             const mode = window._sfQuizModeChoice;
             if (!mode) { alert("Pick a mode first — Test (No Hints) or Practice (With Hints)."); return; }
+            pendingPreGenType = 'quiz';
             closePreGenModal();
-            if (typeof executeGeneration === 'function') executeGeneration();
+            if (typeof startAiQuiz === 'function') startAiQuiz();
         }
 
 
@@ -4218,21 +4335,40 @@ Rules:
             try {
                 if (which === 'gemini') {
                     if (!apiKey) return say('Gemini: NO KEY saved in this file. Paste it above first.', false);
-                    const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-3.6-flash:generateContent?key=${apiKey}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ contents: [{ parts: [{ text: 'Reply with just the word OK' }] }] }) });
+                    const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key=${apiKey}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ contents: [{ parts: [{ text: 'Reply with just the word OK' }] }] }) });
                     const txt = await r.text();
                     if (!r.ok) return say('Gemini FAILED: HTTP ' + r.status + ' — ' + txt.slice(0, 200), false);
                     return say('Gemini OK — key works.', true);
-                } else {
+                } else if (which === 'openai') {
                     if (!openAiKey) return say('OpenAI: NO KEY saved in this file. Paste it above first.', false);
                     const r = await fetch('https://api.openai.com/v1/chat/completions', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + openAiKey }, body: JSON.stringify({ model: 'gpt-4o-mini', messages: [{ role: 'user', content: 'Reply with just the word OK' }], max_tokens: 5 }) });
                     const txt = await r.text();
                     if (!r.ok) return say('OpenAI FAILED: HTTP ' + r.status + ' — ' + txt.slice(0, 250), false);
                     return say('OpenAI OK — key works, credits available.', true);
+                } else if (which === 'groq') {
+                    if (!groqKey) return say('Groq: NO KEY saved in this file. Paste it above first.', false);
+                    const r = await fetch('https://api.groq.com/openai/v1/chat/completions', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + groqKey }, body: JSON.stringify({ model: 'openai/gpt-oss-20b', messages: [{ role: 'user', content: 'Reply with just the word OK' }], max_tokens: 5 }) });
+                    const txt = await r.text();
+                    if (!r.ok) return say('Groq FAILED: HTTP ' + r.status + ' — ' + txt.slice(0, 250), false);
+                    return say('Groq OK — key works.', true);
+                } else if (which === 'claude') {
+                    if (!claudeKey) return say('Claude: NO KEY saved in this file. Paste it above first.', false);
+                    const r = await fetch('https://api.anthropic.com/v1/messages', { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-api-key': claudeKey, 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true' }, body: JSON.stringify({ model: 'claude-haiku-5-5', max_tokens: 16, messages: [{ role: 'user', content: 'Reply with just the word OK' }] }) });
+                    const txt = await r.text();
+                    if (!r.ok) return say('Claude FAILED: HTTP ' + r.status + ' — ' + txt.slice(0, 250), false);
+                    return say('Claude OK — key works, credits available.', true);
+                } else {
+                    return say('Unknown test target.', false);
                 }
             } catch (e) { return say(which + ' FAILED TO FETCH — network / browser blocked the request: ' + (e.message || e), false); }
         }
-        async function callGeminiApi(promptText, imageBase64 = null, mimeType = null, options = {}) {
-            if (!apiKey && !openAiKey) throw new Error("API Key is missing.");
+        function _sfIsValidJson(text) { try { const _e = (typeof extractJson === 'function') ? extractJson(text) : text; JSON.parse(_e); return true; } catch (e) { return false; } }
+function _sfJsonCheck(text, provider, model) {
+  if (!_sfIsValidJson(text)) { window._sfLastAiTrace[provider] = 'FILTERED ' + model + ': replied but NOT valid JSON, trying next AI'; return false; }
+  window._sfLastAiTrace[provider] = 'OK ' + model + ' (valid JSON)'; return true;
+}
+async function callGeminiApi(promptText, imageBase64 = null, mimeType = null, options = {}) {
+            if (!apiKey && !openAiKey && !groqKey && !claudeKey) throw new Error("API Key is missing.");
             const timeoutMs = options.timeoutMs || 45000;
             const maxAttempts = options.maxAttempts || 2;
             // Prefer current fast model first, then one stable backup
@@ -4244,7 +4380,7 @@ Rules:
             }
 
             let lastError = null;
-            window._sfLastAiTrace = { gemini: apiKey ? 'not tried' : 'no key', openai: openAiKey ? 'not tried' : 'NO KEY SAVED IN THIS FILE', at: new Date().toISOString() };
+            window._sfLastAiTrace = { gemini: apiKey ? 'not tried' : 'no key', openai: openAiKey ? 'not tried' : 'NO KEY SAVED IN THIS FILE', groq: groqKey ? 'not tried' : 'NO KEY SAVED IN THIS FILE', claude: claudeKey ? 'not tried' : 'NO KEY SAVED IN THIS FILE', at: new Date().toISOString() };
 
             async function fetchWithTimeout(url, init) {
                 const controller = new AbortController();
@@ -4283,16 +4419,16 @@ Rules:
                         const data = await res.json();
                         window._sfLastAiTrace.gemini = 'OK ' + modelName;
                         const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-                        if (text) return { text };
+                        if (text) { if (options.requireJson && !_sfJsonCheck(text, 'gemini', modelName)) continue; return { text }; }
                         throw new Error(`Gemini ${modelName}: empty response`);
                     } catch (err) {
                         lastError = err;
                         window._sfLastAiTrace.gemini = 'FAIL ' + modelName + ': ' + String(err.message || err).slice(0,120);
                         console.warn(modelName + ' failed', err.message || err);
-                        // 429 LEAK FIX: do NOT try the next model on rate-limit.
-                        // Each extra model try counts against the same quota, so
-                        // 1 image used to burn 2 requests. Break = 1 image, 1 request.
-                        if (String(err.message || '').includes('429')) break;
+                        // LOOP RESTORED: keep trying the next Gemini model even on 429.
+                        // 3.8 and 3.6 can have separate quota pools, so a 429 on
+                        // one does NOT mean the other is also out. No break here —
+                        // the for-loop moves to the next model on its own.
                     }
                 }
 
@@ -4310,7 +4446,7 @@ Rules:
                             const oaiRes = await fetchWithTimeout("https://api.openai.com/v1/chat/completions", {
                                 method: "POST",
                                 headers: { "Content-Type": "application/json", "Authorization": "Bearer " + openAiKey },
-                                body: JSON.stringify({ model: oaiModel, messages: [{ role: "user", content: oaiContent }] })
+                                body: JSON.stringify({ model: oaiModel, response_format: { type: "json_object" }, messages: [{ role: "system", content: "You are a JSON-only API. Respond with exactly one valid JSON object. No markdown, no code fences, no explanations, no text before or after the JSON." }, { role: "user", content: oaiContent }] })
                             });
                             if (!oaiRes.ok) {
                                 const errText = await oaiRes.text().catch(() => '');
@@ -4324,7 +4460,7 @@ Rules:
                             const oaiData = await oaiRes.json();
                             window._sfLastAiTrace.openai = 'OK ' + oaiModel;
                             const text = oaiData?.choices?.[0]?.message?.content;
-                            if (text) return { text };
+                            if (text) { if (options.requireJson && !_sfJsonCheck(text, 'openai', oaiModel)) continue; return { text }; }
                         } catch (err) {
                             lastError = err;
                             window._sfLastAiTrace.openai = 'FAIL ' + oaiModel + ': ' + String(err.message || err).slice(0,160);
@@ -4333,10 +4469,90 @@ Rules:
                     }
                 }
 
+                // Groq fallback (OpenAI-compatible API, very fast)
+                if (groqKey) {
+                    // Use vision model for image/OCR, currently supported text models otherwise
+                    const groqModels = imageBase64
+                        ? ["qwen/qwen3.8-27b"]
+                        : ["openai/gpt-oss-120b", "openai/gpt-oss-20b", "qwen/qwen3.8-27b"];
+                    for (const groqModel of groqModels) {
+                        try {
+                            const groqContent = [{ type: "text", text: promptText }];
+                            if (imageBase64) groqContent.push({ type: "image_url", image_url: { url: imageBase64 } });
+                            const groqRes = await fetchWithTimeout("https://api.groq.com/openai/v1/chat/completions", {
+                                method: "POST",
+                                headers: { "Content-Type": "application/json", "Authorization": "Bearer " + groqKey },
+                                body: JSON.stringify({ model: groqModel, response_format: { type: "json_object" }, messages: [{ role: "system", content: "You are a JSON-only API. Respond with exactly one valid JSON object. No markdown, no code fences, no explanations, no text before or after the JSON." }, { role: "user", content: groqContent }] })
+                            });
+                            if (!groqRes.ok) {
+                                const errText = await groqRes.text().catch(() => '');
+                                const status = groqRes.status;
+                                window._sfLastAiTrace.groq = 'FAIL ' + groqModel + ' HTTP ' + status + ': ' + errText.slice(0,120);
+                                if (status === 401 || status === 403) {
+                                    throw new Error(`API key error (HTTP ${status}): ${errText.slice(0, 200)}`);
+                                }
+                                throw new Error(`Groq ${groqModel} HTTP ${status}: ${errText.slice(0, 280)}`);
+                            }
+                            const groqData = await groqRes.json();
+                            window._sfLastAiTrace.groq = 'OK ' + groqModel;
+                            const text = groqData?.choices?.[0]?.message?.content;
+                            if (text) { if (options.requireJson && !_sfJsonCheck(text, 'groq', groqModel)) continue; return { text }; }
+                        } catch (err) {
+                            lastError = err;
+                            window._sfLastAiTrace.groq = 'FAIL ' + groqModel + ': ' + String(err.message || err).slice(0,160);
+                            console.warn(groqModel + " failed", err.message || err);
+                        }
+                    }
+                }
+
+                // Claude fallback (Anthropic Messages API, called straight from the browser - BYOK)
+                // Claude accepts jpeg/png/gif/webp images only, so other image types skip this provider.
+                if (claudeKey && (!imageBase64 || /^image\/(jpeg|png|gif|webp)$/i.test(mimeType || ''))) {
+                    const claudeModels = ["claude-haiku-5-5", "claude-sonnet-5-5"];
+                    for (const claudeModel of claudeModels) {
+                        try {
+                            const claudeContent = [];
+                            if (imageBase64 && mimeType) {
+                                const rawClaudeB64 = imageBase64.includes(',') ? imageBase64.split(',')[1] : imageBase64;
+                                claudeContent.push({ type: "image", source: { type: "base64", media_type: mimeType, data: rawClaudeB64 } });
+                            }
+                            claudeContent.push({ type: "text", text: promptText });
+                            const claudeRes = await fetchWithTimeout("https://api.anthropic.com/v1/messages", {
+                                method: "POST",
+                                headers: {
+                                    "Content-Type": "application/json",
+                                    "x-api-key": claudeKey,
+                                    "anthropic-version": "2023-06-01",
+                                    "anthropic-dangerous-direct-browser-access": "true"
+                                },
+                                body: JSON.stringify({ model: claudeModel, max_tokens: 8192, messages: [{ role: "user", content: claudeContent }] })
+                            });
+                            if (!claudeRes.ok) {
+                                const errText = await claudeRes.text().catch(() => '');
+                                const status = claudeRes.status;
+                                window._sfLastAiTrace.claude = 'FAIL ' + claudeModel + ' HTTP ' + status + ': ' + errText.slice(0,120);
+                                if (status === 401 || status === 403) {
+                                    throw new Error(`API key error (HTTP ${status}): ${errText.slice(0, 200)}`);
+                                }
+                                throw new Error(`Claude ${claudeModel} HTTP ${status}: ${errText.slice(0, 280)}`);
+                            }
+                            const claudeData = await claudeRes.json();
+                            window._sfLastAiTrace.claude = 'OK ' + claudeModel;
+                            const text = (claudeData?.content || []).filter(b => b && b.type === 'text').map(b => b.text).join('');
+                            if (text) { if (options.requireJson && !_sfJsonCheck(text, 'claude', claudeModel)) continue; return { text }; }
+                            throw new Error(`Claude ${claudeModel}: empty response`);
+                        } catch (err) {
+                            lastError = err;
+                            window._sfLastAiTrace.claude = 'FAIL ' + claudeModel + ': ' + String(err.message || err).slice(0,160);
+                            console.warn(claudeModel + " failed", err.message || err);
+                        }
+                    }
+                }
+
                 // If Gemini was 429 AND OpenAI didn't save it, fail fast so the
                 // batch loop can back off (15s/30s/60s) instead of looping.
-                if (String(lastError && lastError.message || '').includes('429') && !openAiKey) {
-                    throw lastError;
+                if (String(lastError && lastError.message || '').includes('429') && !openAiKey && !claudeKey) {
+                    throw new Error('Gemini quota exhausted (429) and no OpenAI key saved in THIS file, so there was no fallback. Wait for Gemini reset, or paste an OpenAI key with credits in Settings in THIS file.');
                 }
                 if (attempt < maxAttempts - 1) {
                     const status = document.getElementById('deckGenStatusText');
@@ -4384,8 +4600,33 @@ async function extractTextFromImage(file) {
     const prompt = "Transcribe ALL visible text exactly as written. Preserve equations, labels, line breaks, and readable handwriting. Return only the transcription.";
     // maxAttempts:1 — callGeminiApi still tries its model fallback list once; the
     // outer batch loop owns all retries so one image can never fire 10+ requests.
-    const res = await callGeminiApi(prompt, dataUrl, mimeType, { maxAttempts: 1, timeoutMs: 30000 });
-    return (res.text || '').trim();
+    // API first (Gemini -> OpenAI). If BOTH fail (Gemini 429 + OpenAI no credits),
+    // fall back to FREE offline OCR in your browser (Tesseract) so you're not blocked.
+    // It's weaker on handwriting/equations than AI, but fine for printed notes.
+    try {
+        const res = await callGeminiApi(prompt, dataUrl, mimeType, { maxAttempts: 1, timeoutMs: 30000 });
+        const txt = (res.text || '').trim();
+        if (txt.length >= 2) return txt;
+        throw new Error('No readable text found');
+    } catch (apiErr) {
+        try {
+            if (typeof Tesseract === 'undefined') {
+                await new Promise((resolve, reject) => {
+                    const s = document.createElement('script');
+                    s.src = 'https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';
+                    s.onload = resolve; s.onerror = () => reject(new Error('Could not load offline OCR'));
+                    document.head.appendChild(s);
+                });
+            }
+            const { data } = await Tesseract.recognize(dataUrl, 'eng+ind', { logger: () => {} });
+            const offTxt = (data && data.text ? data.text : '').trim();
+            if (offTxt.length >= 2) {
+                try { const lc = document.getElementById('materialListContainer'); if (lc) lc.innerHTML = `<p class="text-xs text-emerald-600 col-span-2 font-semibold">AI quota/credits out — used FREE offline OCR for "${file.name}". Printed text should be good; handwriting/equations may be rougher.</p>`; } catch (e) {}
+                return offTxt;
+            }
+        } catch (offErr) { /* offline OCR also failed — fall through to the real API error */ }
+        throw apiErr;
+    }
 }
 async function extractTextFromAudioVideo(file) {
   // NEW: Audio / Video -> Transcript material that Gemini can read
@@ -4512,7 +4753,7 @@ function isAudioVideoFileV092(file) {
                 setDeckGenProgress(15, 'Collecting study materials...');
                 await new Promise(r => setTimeout(r, 200));
 
-                let materialContext = materials.map(m => `File: ${m.name}\nContent:\n${m.content}`).join("\n\n");
+                let materialContext = materials.map(m => `File: ${m.name}\nContent:\n${(m.content || '').slice(0, 3000)}`).join("\n\n").slice(0, 12000);
 
                 let promptText;
                 if (materialContext.trim().length > 0) {
@@ -4675,7 +4916,7 @@ alert("✨ Flashcard deck generated successfully!");
             }
         }
 
-        function recordCardReview(mastered) { if (!activeReviewDeck) return; if (mastered) { cardMasteredCount++; } else { try { if (!window._sfFlashV092.failedList) window._sfFlashV092.failedList = []; window._sfFlashV092.failedList.push(activeReviewDeck.cards[currentCardIndex]); } catch(e){} }
+        function recordCardReview(mastered) { if (!activeReviewDeck) return; try { sfSticker(!!mastered, 'flash', currentCardIndex); } catch(e){} if (mastered) { cardMasteredCount++; } else { try { if (!window._sfFlashV092.failedList) window._sfFlashV092.failedList = []; window._sfFlashV092.failedList.push(activeReviewDeck.cards[currentCardIndex]); } catch(e){} }
             const inner = document.getElementById('flashcardInner');
             isCardFlipped = false;
             inner.style.transform = 'rotateY(0deg)';
@@ -4804,12 +5045,20 @@ updateStats();
                 
                 let promptText;
                 if (materialContext.trim().length > 0) {
-                    promptText = `Based on the following study materials, generate a JSON array. IMPORTANT (V0.92 Better Prompt): First reuse questions that appear in the materials file (Kisi-Kisi / Latihan Soal / Essay). If the user has already used all questions from the file (used questions list is provided), then generate NEW AI questions from the same materials with the same topics. Do NOT repeat used questions. Generate a JSON array of ${qty} multiple-choice questions. 
+                    promptText = `Based on the following study materials, generate a JSON array. IMPORTANT (V0.92 Better Prompt): First reuse questions that appear in the materials file (Kisi-Kisi / Latihan Soal / Essay). If the user has already used all questions from the file (used questions list is provided), then generate NEW AI questions from the same materials with the same topics. Do NOT repeat used questions. Generate a JSON array of ${qty} multiple-choice questions.
+
+READ THIS FIRST - the materials are often OCR text from photos of handwritten notebooks, so they can contain misspelled words, broken sentences, random letters, stray numbers, page numbers, and doodle noise. Follow these steps:
+1. Silently work out what the materials are REALLY about. Find the real subject and the key concepts (for example, "Globalisasi" means Globalization), using the words you can recognise plus your own knowledge of that subject. Fix misspellings in your head.
+2. Write questions about the CONCEPTS and FACTS of that subject, the way a good teacher would test a student on the topic. Do NOT write questions about the exact wording of the messy text.
+3. NEVER copy garbled, misspelled, or nonsense text into a question, an option, or an explanation. NEVER quote a fragment you do not fully understand. If a part of the notes is unreadable, skip that part and use the parts that make sense.
+4. Do NOT write phrases like "according to the excerpt", "in the passage", or "in the materials" unless the readingText field is filled in for that question.
+5. If the whole text is too messy to understand, pick the clearest keywords or the title/topic you can recognise and ask accurate general-knowledge questions about that topic. Do NOT invent random facts, and do not produce questions that make no sense.
+6. Every question must be factually correct and have exactly ONE clearly correct option, plus 3 plausible but wrong options. Write in the same language as the materials (for example Indonesian notes get Indonesian questions). Mix easy and harder questions, and cover different parts of the topic.
 Keys required for each object:
 - "q": The main question string.
 - "options": An array of 4 multiple choice options.
 - "correct": Index (0-3) of the correct option.
-- "readingText": (Optional string) If answering the question requires reading a specific text, paragraph, narrative, or reading passage from the materials, extract and include that reading text snippet here. If no text reading is necessary, set this field to null or empty string.
+- "readingText": (Optional string) ONLY for questions that truly need a reading passage (e.g. a reading-comprehension or essay-style question). Include it only if that passage is clean, correctly spelled, and fully readable. Never include garbled or messy OCR text here; if the passage is unclear, set this to null. For almost all questions, set it to null.
 
 Study Materials:
 ${materialContext}`;
@@ -4828,9 +5077,15 @@ ${materialContext}`;
                 document.getElementById('quizLoadingContainer').classList.add('hidden');
                 document.getElementById('quizActiveContainer').classList.remove('hidden');
                 loadQuizQuestion();
-            } catch (e) { 
-                alert("Quiz generation failed: " + e.message); 
-                resetQuiz(); 
+            } catch (e) {
+                const msg = "Quiz generation failed: " + (e.message || e) + (window._sfLastAiTrace ? " | Gemini: " + window._sfLastAiTrace.gemini + " | OpenAI: " + window._sfLastAiTrace.openai + " | Groq: " + (window._sfLastAiTrace.groq || "n/a") + " | Claude: " + (window._sfLastAiTrace.claude || "n/a") : "");
+                alert(msg);
+                try {
+                    const sc = document.getElementById('quizStartContainer');
+                    if (sc) { let err = document.getElementById('_sfQuizError'); if (!err) { err = document.createElement('p'); err.id = '_sfQuizError'; err.className = 'text-xs font-bold text-red-500'; sc.prepend(err); } err.textContent = msg; }
+                } catch (_) {}
+                resetQuiz();
+                if (!apiKey && !openAiKey && !groqKey && !claudeKey && typeof openSettingsModal === 'function') openSettingsModal();
             }
         }
 
@@ -4892,6 +5147,7 @@ ${materialContext}`;
 
             // Only score the first time this question is answered
             if (!alreadyAnswered) {
+                try { sfSticker(isCorrect, 'quiz', currentQuizQuestionIndex); } catch(e){}
                 if (isCorrect) {
                     quizScore++;
                     if (typeof recordCorrectAnswer === 'function') recordCorrectAnswer();
@@ -5134,7 +5390,7 @@ ${materialContext}`;
             try {
                 let extracted = "";
                 if (isImage) {
-                    if (!apiKey && !openAiKey) {
+                    if (!apiKey && !openAiKey && !groqKey && !claudeKey) {
                         alert("Image OCR requires an API Key — Gemini or OpenAI. Please set one in Settings first.");
                         openSettingsModal();
                         if (status) status.textContent = "Upload cancelled — API key required for images.";
@@ -5201,8 +5457,8 @@ ${materialContext}`;
                 alert("Please enter a topic, upload a file, or add materials first.");
                 return;
             }
-            if (!apiKey) {
-                alert("Configure your Gemini API Key in Settings first!");
+            if (!(apiKey || openAiKey || groqKey || claudeKey)) {
+                alert("Add an AI API key (Gemini, OpenAI, Groq or Claude) in Settings first!");
                 openSettingsModal();
                 return;
             }
@@ -5691,7 +5947,7 @@ ${content.slice(0, 12000)}`;
             try {
                 let extracted = "";
                 if (isImage) {
-                    if (!apiKey && !openAiKey) {
+                    if (!apiKey && !openAiKey && !groqKey && !claudeKey) {
                         alert("Image OCR requires an API Key — Gemini or OpenAI. Please set one in Settings first.");
                         openSettingsModal();
                         if (status) status.textContent = "Upload cancelled — API key required for images.";
@@ -5764,8 +6020,8 @@ ${content.slice(0, 12000)}`;
                 alert("Please upload a study file first.");
                 return;
             }
-            if (!apiKey) {
-                alert("Configure your Gemini API Key in Settings first!");
+            if (!(apiKey || openAiKey || groqKey || claudeKey)) {
+                alert("Add an AI API key (Gemini, OpenAI, Groq or Claude) in Settings first!");
                 openSettingsModal();
                 return;
             }
@@ -6086,8 +6342,9 @@ ${content}`;
       if(data.materials && Array.isArray(data.materials)){ try{ if(window.materials) { data.materials.forEach(m=>{ if(!window.materials.find(x=>x.name===m.name)) window.materials.push(m); }); } }catch(_){} }
       
        // Also restore API key from transfer file (it is in settings / apiKey)
-       try{ const tfKey = (data.settings && data.settings.apiKey) || data.apiKey || ''; if(tfKey){ apiKey = tfKey; try{ if(typeof db !== 'undefined' && typeof currentUser !== 'undefined' && currentUser) await db.settings.put({ username: currentUser, apiKey: tfKey, openAiKey: openAiKey }); }catch(e){} const tfInp = document.getElementById('settingsApiKey'); if(tfInp) tfInp.value = tfKey; } }catch(e){}
-      try{ const tfOai = (data.settings && data.settings.openAiKey) || data.openAiKey || ''; if(tfOai){ openAiKey = tfOai; try{ if(typeof db !== 'undefined' && typeof currentUser !== 'undefined' && currentUser) await db.settings.put({ username: currentUser, apiKey: apiKey, openAiKey: tfOai }); }catch(e){} const tfOaiInp = document.getElementById('settingsOpenAiKey'); if(tfOaiInp) tfOaiInp.value = tfOai; } }catch(e){}localStorage.setItem('studyforge_transfer_gmail', fileGmail);
+       try{ const tfKey = (data.settings && data.settings.apiKey) || data.apiKey || ''; if(tfKey){ apiKey = tfKey; try{ if(typeof db !== 'undefined' && typeof currentUser !== 'undefined' && currentUser) await db.settings.put({ username: currentUser, apiKey: tfKey, openAiKey: openAiKey, groqKey: groqKey, claudeKey: claudeKey }); }catch(e){} const tfInp = document.getElementById('settingsApiKey'); if(tfInp) tfInp.value = tfKey; } }catch(e){}
+      try{ const tfOai = (data.settings && data.settings.openAiKey) || data.openAiKey || ''; if(tfOai){ openAiKey = tfOai; try{ if(typeof db !== 'undefined' && typeof currentUser !== 'undefined' && currentUser) await db.settings.put({ username: currentUser, apiKey: apiKey, openAiKey: tfOai, groqKey: groqKey, claudeKey: claudeKey }); }catch(e){} const tfOaiInp = document.getElementById('settingsOpenAiKey'); if(tfOaiInp) tfOaiInp.value = tfOai; } }catch(e){}
+      try{ const tfClaude = (data.settings && data.settings.claudeKey) || data.claudeKey || ''; if(tfClaude){ claudeKey = tfClaude; try{ if(typeof db !== 'undefined' && typeof currentUser !== 'undefined' && currentUser) await db.settings.put({ username: currentUser, apiKey: apiKey, openAiKey: openAiKey, groqKey: groqKey, claudeKey: tfClaude }); }catch(e){} const tfClaudeInp = document.getElementById('settingsClaudeKey'); if(tfClaudeInp) tfClaudeInp.value = tfClaude; } }catch(e){}localStorage.setItem('studyforge_transfer_gmail', fileGmail);
       localStorage.setItem('studyforge_google_linked', fileGmail);
       document.getElementById('transferStatus').textContent="Transfer complete for "+fileGmail+".";
       if(typeof window.saveAccountData==='function') try{ window.saveAccountData(); }catch(_){}
@@ -6895,12 +7152,12 @@ window.addEventListener('beforeunload', function(e){
 });
 function startAutoSaveV092(){ if(_sfAutoSaveTimer) clearInterval(_sfAutoSaveTimer); _sfAutoSaveTimer=setInterval(()=>{ autoSaveV092(); }, 30000); }
 try{ if(document.readyState==='loading'){ document.addEventListener('DOMContentLoaded', startAutoSaveV092); } else { startAutoSaveV092(); } }catch(e){}
-async function syncBeforeCloseV092(){ try{ if(typeof saveAccountData==='function'){ const p=saveAccountData(); if(p&&p.catch) p.catch(()=>{}); } }catch(e){} try{ const auth=window._sfAuth; if(auth?.currentUser){ const uid=auth.currentUser.uid; const localStorageData={}; try{ for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); if(k&&k.startsWith('studyforge_')) localStorageData[k]=localStorage.getItem(k); } }catch(e){} const payload={profile:(typeof userProfile!=='undefined'?userProfile:{}), materials:(typeof materials!=='undefined'?materials:[]), decks:(typeof decks!=='undefined'?decks:[]), localStorageData, gmail:(localStorage.getItem('studyforge_local_gmail')||''), settings:{username: currentUser, apiKey: apiKey, openAiKey: openAiKey}, apiKey: apiKey, openAiKey: openAiKey, lastUpdated:Date.now()}; try{ payload.checksum=await computeChecksumV092(payload); }catch(e){} const url="https://studyforge-d79bc-default-rtdb.asia-southeast1.firebasedatabase.app/users/"+uid+".json"; try{ const blob=new Blob([JSON.stringify(payload)], {type:'application/json'}); if(navigator.sendBeacon) navigator.sendBeacon(url, blob); }catch(e){} try{ fetch(url, {method:'PUT', body:JSON.stringify(payload), headers:{'Content-Type':'application/json'}, keepalive:true}).catch(()=>{}); }catch(e){} } }catch(e){} }
+async function syncBeforeCloseV092(){ try{ if(typeof saveAccountData==='function'){ const p=saveAccountData(); if(p&&p.catch) p.catch(()=>{}); } }catch(e){} try{ const auth=window._sfAuth; if(auth?.currentUser){ const uid=auth.currentUser.uid; const localStorageData={}; try{ for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); if(k&&k.startsWith('studyforge_')) localStorageData[k]=localStorage.getItem(k); } }catch(e){} const payload={profile:(typeof userProfile!=='undefined'?userProfile:{}), materials:(typeof materials!=='undefined'?materials:[]), decks:(typeof decks!=='undefined'?decks:[]), localStorageData, gmail:(localStorage.getItem('studyforge_local_gmail')||''), settings:{username: currentUser, apiKey: apiKey, openAiKey: openAiKey, groqKey: groqKey, claudeKey: claudeKey}, apiKey: apiKey, openAiKey: openAiKey, groqKey: groqKey, claudeKey: claudeKey, lastUpdated:Date.now()}; try{ payload.checksum=await computeChecksumV092(payload); }catch(e){} const url="https://studyforge-d79bc-default-rtdb.asia-southeast1.firebasedatabase.app/users/"+uid+".json"; try{ const blob=new Blob([JSON.stringify(payload)], {type:'application/json'}); if(navigator.sendBeacon) navigator.sendBeacon(url, blob); }catch(e){} try{ fetch(url, {method:'PUT', body:JSON.stringify(payload), headers:{'Content-Type':'application/json'}, keepalive:true}).catch(()=>{}); }catch(e){} } }catch(e){} }
 window.addEventListener('beforeunload', function(){ try{ showAutoSaveIndicatorV092(); setTimeout(function(){ try{ hideAutoSaveIndicatorV092(); }catch(e){} }, 1200); }catch(e){} syncBeforeCloseV092(); });
 window.addEventListener('pagehide', function(){ syncBeforeCloseV092(); });
 document.addEventListener('visibilitychange', function(){ if(document.visibilityState==='hidden') syncBeforeCloseV092(); });
 setInterval(()=>{ try{ updateGeminiChatVisibilityV092(window._sfCurrentTabV092||'overview'); }catch(e){} }, 2000);
-async function saveUserToServerV092(){ try{ const db=window._sfDB; const auth=window._sfAuth; if(!db||!auth?.currentUser) return false; const uid=auth.currentUser.uid; const {set, ref}=await import("https://www.gstatic.com/firebasejs/13.2.0/firebase-database.js"); const localStorageData={}; try{ for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); if(k&&k.startsWith('studyforge_')) localStorageData[k]=localStorage.getItem(k); } }catch(e){} const payload={profile:userProfile||{}, materials:(typeof materials!=='undefined'?materials:[]), decks:(typeof decks!=='undefined'?decks:[]), localStorageData, gmail:(localStorage.getItem('studyforge_local_gmail')||'')||(userProfile?.googleEmail||''), settings:{username: currentUser, apiKey: apiKey, openAiKey: openAiKey}, apiKey: apiKey, openAiKey: openAiKey, lastUpdated:Date.now()}; try{ payload.checksum=await computeChecksumV092(payload); }catch(e){} await set(ref(db, "users/"+uid), payload); return true; }catch(e){ return false; } }
+async function saveUserToServerV092(){ try{ const db=window._sfDB; const auth=window._sfAuth; if(!db||!auth?.currentUser) return false; const uid=auth.currentUser.uid; const {set, ref}=await import("https://www.gstatic.com/firebasejs/13.2.0/firebase-database.js"); const localStorageData={}; try{ for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); if(k&&k.startsWith('studyforge_')) localStorageData[k]=localStorage.getItem(k); } }catch(e){} const payload={profile:userProfile||{}, materials:(typeof materials!=='undefined'?materials:[]), decks:(typeof decks!=='undefined'?decks:[]), localStorageData, gmail:(localStorage.getItem('studyforge_local_gmail')||'')||(userProfile?.googleEmail||''), settings:{username: currentUser, apiKey: apiKey, openAiKey: openAiKey, groqKey: groqKey, claudeKey: claudeKey}, apiKey: apiKey, openAiKey: openAiKey, groqKey: groqKey, claudeKey: claudeKey, lastUpdated:Date.now()}; try{ payload.checksum=await computeChecksumV092(payload); }catch(e){} await set(ref(db, "users/"+uid), payload); return true; }catch(e){ return false; } }
 async function applyCloudDataV092(val){
   if(!val) return false;
   try{
@@ -6919,9 +7176,11 @@ async function applyCloudDataV092(val){
     }
     if(val.gmail) localStorage.setItem('studyforge_local_gmail', val.gmail.toLowerCase());
      // API key is account data too — restore it from Google cloud (settings + apiKey)
-     try{ const cloudKey = (val.settings && val.settings.apiKey) || val.apiKey || ''; if(cloudKey){ apiKey = cloudKey; try{ if(typeof db !== 'undefined' && currentUser) await db.settings.put({ username: currentUser, apiKey: cloudKey, openAiKey: openAiKey }); }catch(e){} const inp = document.getElementById('settingsApiKey'); if(inp) inp.value = cloudKey; } }catch(e){}
+     try{ const cloudKey = (val.settings && val.settings.apiKey) || val.apiKey || ''; if(cloudKey){ apiKey = cloudKey; try{ if(typeof db !== 'undefined' && currentUser) await db.settings.put({ username: currentUser, apiKey: cloudKey, openAiKey: openAiKey, groqKey: groqKey, claudeKey: claudeKey }); }catch(e){} const inp = document.getElementById('settingsApiKey'); if(inp) inp.value = cloudKey; } }catch(e){}
       // V115: Restore OpenAI key from Gmail cloud too
-      try{ const cloudOai = (val.settings && val.settings.openAiKey) || val.openAiKey || ''; if(cloudOai){ openAiKey = cloudOai; try{ if(typeof db !== 'undefined' && currentUser) await db.settings.put({ username: currentUser, apiKey: apiKey, openAiKey: cloudOai }); }catch(e){} const oaiInp = document.getElementById('settingsOpenAiKey'); if(oaiInp) oaiInp.value = cloudOai; } }catch(e){}
+      try{ const cloudOai = (val.settings && val.settings.openAiKey) || val.openAiKey || ''; if(cloudOai){ openAiKey = cloudOai; try{ if(typeof db !== 'undefined' && currentUser) await db.settings.put({ username: currentUser, apiKey: apiKey, openAiKey: cloudOai, groqKey: groqKey, claudeKey: claudeKey }); }catch(e){} const oaiInp = document.getElementById('settingsOpenAiKey'); if(oaiInp) oaiInp.value = cloudOai; } }catch(e){}
+      try{ const cloudGroq = (val.settings && val.settings.groqKey) || val.groqKey || ''; if(cloudGroq){ groqKey = cloudGroq; try{ if(typeof db !== 'undefined' && currentUser) await db.settings.put({ username: currentUser, apiKey: apiKey, openAiKey: openAiKey, groqKey: cloudGroq, claudeKey: claudeKey }); }catch(e){} const groqInp = document.getElementById('settingsGroqKey'); if(groqInp) groqInp.value = cloudGroq; } }catch(e){}
+      try{ const cloudClaude = (val.settings && val.settings.claudeKey) || val.claudeKey || ''; if(cloudClaude){ claudeKey = cloudClaude; try{ if(typeof db !== 'undefined' && currentUser) await db.settings.put({ username: currentUser, apiKey: apiKey, openAiKey: openAiKey, groqKey: groqKey, claudeKey: cloudClaude }); }catch(e){} const claudeInp = document.getElementById('settingsClaudeKey'); if(claudeInp) claudeInp.value = cloudClaude; } }catch(e){}
     // Refresh UI
     try{ if(typeof updateStats === 'function') updateStats(); }catch(e){}
     try{ if(typeof renderMaterialList === 'function') renderMaterialList(); }catch(e){}
@@ -6944,7 +7203,7 @@ async function loadUserFromServerV092(){ try{ const db=window._sfDB; const auth=
 (function(){
   const _origTrigger = window.triggerPreGenFlow;
   window.triggerPreGenFlow = function(type){
-    if(type==='quiz'){ window._sfQuizModeChoice = null; const deckSec = document.getElementById('preGenDeckSection'); const quizSec = document.getElementById('preGenQuizSection'); if(deckSec) deckSec.classList.add('hidden'); if(quizSec) quizSec.classList.remove('hidden'); const explain = document.getElementById('quizModeExplainV092'); if(explain) explain.textContent = 'Pick a mode above to see how it works.'; ['test','practice'].forEach(function(m){ const b = document.getElementById('quizModeBtn-' + m); if(b){ b.style.outline='none'; b.style.boxShadow='none'; } }); document.getElementById('preGenModal')?.classList.remove('hidden'); return; }
+    if(type==='quiz'){ pendingPreGenType = 'quiz'; window._sfQuizModeChoice = null; const deckSec = document.getElementById('preGenDeckSection'); const quizSec = document.getElementById('preGenQuizSection'); if(deckSec) deckSec.classList.add('hidden'); if(quizSec) quizSec.classList.remove('hidden'); const explain = document.getElementById('quizModeExplainV092'); if(explain) explain.textContent = 'Pick a mode above to see how it works.'; ['test','practice'].forEach(function(m){ const b = document.getElementById('quizModeBtn-' + m); if(b){ b.style.outline='none'; b.style.boxShadow='none'; } }); document.getElementById('preGenModal')?.classList.remove('hidden'); return; }
     if(_origTrigger) return _origTrigger(type);
     document.getElementById('preGenModal')?.classList.remove('hidden');
   };
@@ -7662,7 +7921,7 @@ let _editProfilePendingPfp=null;
 function openEditProfileModal(){const m=document.getElementById('editProfileModal');if(m)m.classList.remove('hidden');document.getElementById('editProfileUsername').value=currentUser||'';document.getElementById('editProfileAbout').value=userProfile.about||'';document.getElementById('editProfileWebsite').value=userProfile.website||'';document.getElementById('editProfilePassword').value='';const p=document.getElementById('editProfilePfpPreview');if(userProfile.pfp){p.style.backgroundImage=`url(${userProfile.pfp})`;p.innerHTML='';}else{p.style.backgroundImage='';p.innerHTML='<i class="fa-solid fa-user"></i>';}_editProfilePendingPfp=null;const last=parseInt(localStorage.getItem('studyforge_password_last_change')||'0',10)||0;const now=Date.now();const T=3*86400000;const st=document.getElementById('editProfilePasswordStatus');const pe=document.getElementById('editProfilePassword');if(last&&(now-last)<T){const left=Math.ceil((T-(now-last))/86400000);st.textContent=`Password change available in ~${left} day(s).`;pe.disabled=true;}else{st.textContent='You can change password now (once / 3 days).';pe.disabled=false;}}
 function closeEditProfileModal(){document.getElementById('editProfileModal').classList.add('hidden');_editProfilePendingPfp=null;}
 function previewEditProfilePfp(e){const f=e.target.files[0];if(!f)return;const gif=f.type==='image/gif'||f.name.toLowerCase().endsWith('.gif');if(gif&&(!userProfile.unlockedItems||!userProfile.unlockedItems.gif)){alert('GIF PFP needs shop unlock');e.target.value='';return;}const r=new FileReader();r.onload=ev=>{_editProfilePendingPfp=ev.target.result;const p=document.getElementById('editProfilePfpPreview');p.style.backgroundImage=`url(${_editProfilePendingPfp})`;p.innerHTML='';};r.readAsDataURL(f);}
-async function confirmEditProfile(){const nu=document.getElementById('editProfileUsername').value.trim();const na=document.getElementById('editProfileAbout').value.trim();const nw=document.getElementById('editProfileWebsite').value.trim();const np=document.getElementById('editProfilePassword').value.trim();if(!nu){alert('Username required');return;}if(nu!==currentUser){currentUser=nu;localStorage.setItem('studyforge_session',currentUser);const d=document.getElementById('profileUsernameDisplay');if(d)d.textContent=currentUser;}userProfile.about=na;userProfile.website=nw;if(_editProfilePendingPfp)userProfile.pfp=_editProfilePendingPfp;if(np){const last=parseInt(localStorage.getItem('studyforge_password_last_change')||'0',10)||0;const now=Date.now();const T=3*86400000;if(last&&(now-last)<T){alert('Password only once every 3 days');}else{currentUserPlainPass=np;localStorage.setItem('studyforge_plain_pass',currentUserPlainPass);localStorage.setItem('studyforge_password_last_change',String(now));}}try{await saveAccountData();}catch(e){}try{if(typeof saveUserToServerV092==='function')await saveUserToServerV092();}catch(e){}try{applyUserPfp();}catch(e){}try{if(typeof updateStats==='function')updateStats();}catch(e){}// Floppy disk shows save progresscloseEditProfileModal();}
+async function confirmEditProfile(){const nu=document.getElementById('editProfileUsername').value.trim();const na=document.getElementById('editProfileAbout').value.trim();const nw=document.getElementById('editProfileWebsite').value.trim();const np=document.getElementById('editProfilePassword').value.trim();if(!nu){alert('Username required');return;}if(nu!==currentUser){currentUser=nu;localStorage.setItem('studyforge_session',currentUser);const d=document.getElementById('profileUsernameDisplay');if(d)d.textContent=currentUser;}userProfile.about=na;userProfile.website=nw;if(_editProfilePendingPfp)userProfile.pfp=_editProfilePendingPfp;if(np){const last=parseInt(localStorage.getItem('studyforge_password_last_change')||'0',10)||0;const now=Date.now();const T=3*86400000;if(last&&(now-last)<T){alert('Password only once every 3 days');}else{currentUserPlainPass=np;localStorage.setItem('studyforge_plain_pass',currentUserPlainPass);localStorage.setItem('studyforge_password_last_change',String(now));}}try{await saveAccountData();}catch(e){}try{if(typeof saveUserToServerV092==='function')await saveUserToServerV092();}catch(e){}try{applyUserPfp();}catch(e){}try{if(typeof updateStats==='function')updateStats();}catch(e){}/* Floppy disk shows save progress */closeEditProfileModal();}
 </script>
 
 
@@ -7721,7 +7980,7 @@ window._sfExam = {
   timer: null,
   timeLeft: 70 * 60,
   strictLock: false,
-  customTypes: null,
+  customTypes: null, customCounts: null, customExact: true,
   customTimerEnabled: false,
   customTimerMinutes: 70
 };
@@ -7734,7 +7993,7 @@ const _sfExamTypeMeta = [
   { type: 'essay', label: 'Essay', count: 2, hint: '' }
 ];
 function _sfExamSelectedTypes() {
-  if (window._sfExam.mode === 'custom' && Array.isArray(window._sfExam.customTypes) && window._sfExam.customTypes.length) return _sfExamTypeMeta.filter(m => window._sfExam.customTypes.includes(m.type));
+  if (window._sfExam.mode === 'custom' && Array.isArray(window._sfExam.customTypes) && window._sfExam.customTypes.length) return _sfExamTypeMeta.filter(m => window._sfExam.customTypes.includes(m.type)).map(m => ({ ...m, count: (window._sfExam.customCounts && Number.isFinite(window._sfExam.customCounts[m.type])) ? Math.max(0, Math.min(50, Math.floor(window._sfExam.customCounts[m.type]))) : m.count }));
   return _sfExamTypeMeta;
 }
 
@@ -7757,7 +8016,7 @@ function setExamMode(mode) {
 function startExamFlow(customConfirmed) {
   const mats = (typeof materials !== 'undefined' && materials.length) ? materials : [];
   if (!mats.length) { alert('Upload materials first on the Materials page.'); return; }
-  if (!apiKey && !openAiKey) { alert('Configure your API Key in Settings first!'); if (typeof openSettingsModal === 'function') openSettingsModal(); return; }
+  if (!apiKey && !openAiKey && !groqKey && !claudeKey) { alert('Configure your API Key in Settings first!'); if (typeof openSettingsModal === 'function') openSettingsModal(); return; }
   if (window._sfExam.mode === 'custom' && !customConfirmed) { openExamCustomTypesModal(); return; }
   const modal = document.getElementById('examExplainModal');
   const box = document.getElementById('examExplainContent');
@@ -7766,7 +8025,7 @@ function startExamFlow(customConfirmed) {
   const selected = _sfExamSelectedTypes();
   const total = selected.reduce((s, m) => s + m.count, 0);
   let html = `
-    <p>This exam is generated from your uploaded materials. It contains <b>${total} questions</b>:</p>
+    <p>This exam ${window._sfExam.customExact ? 'uses your file\'s questions exactly as written (no AI rewrite)' : 'is generated from your uploaded materials'}. It contains <b>${total} questions</b>:</p>
     <ul class="list-disc list-inside space-y-1 text-sm">
       ${selected.map(m => `<li>${m.count} ${m.label}${m.hint ? ' (' + m.hint + ')' : ''}</li>`).join('')}
     </ul>
@@ -7790,9 +8049,12 @@ function openExamCustomTypesModal() {
   if (list) {
     list.innerHTML = _sfExamTypeMeta.map(m => {
       const checked = saved ? saved.includes(m.type) : true;
-      return `<label class="flex items-center gap-2 px-4 py-3 rounded-xl border text-xs cursor-pointer ${checked ? 'border-brand-500 bg-brand-500/10' : 'border-slate-200 dark:border-slate-700'}"><input type="checkbox" data-exam-type="${m.type}" ${checked ? 'checked' : ''} onchange="updateExamCustomTotal()"> ${m.label} <span class="ml-auto font-bold text-slate-400">${m.count} Qs</span></label>`;
+      const _n = (window._sfExam.customCounts && Number.isFinite(window._sfExam.customCounts[m.type])) ? Math.max(0, Math.min(50, Math.floor(window._sfExam.customCounts[m.type]))) : m.count;
+      return `<label class="flex items-center gap-2 px-4 py-3 rounded-xl border text-xs cursor-pointer ${checked ? 'border-brand-500 bg-brand-500/10' : 'border-slate-200 dark:border-slate-700'}"><input type="checkbox" data-exam-type="${m.type}" ${checked ? 'checked' : ''} onchange="updateExamCustomTotal()"> <span class="flex-1">${m.label}</span> <input type="number" data-exam-count="${m.type}" value="${_n}" min="0" max="50" step="1" onclick="event.stopPropagation()" oninput="updateExamCustomTotal()" onkeydown="event.stopPropagation()" class="w-16 px-2 py-1.5 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-sm font-bold text-center" title="How many ${m.label} questions"> <span class="font-bold text-slate-400 w-6 text-right">Qs</span></label>`;
     }).join('');
   }
+  const _exact = document.getElementById('examCustomExactCheck');
+  if (_exact) _exact.checked = window._sfExam.customExact !== false;
   const check = document.getElementById('examCustomTimerCheck');
   if (check) check.checked = !!window._sfExam.customTimerEnabled;
   const mins = document.getElementById('examCustomTimerMinutes');
@@ -7820,21 +8082,22 @@ function toggleExamCustomTimer() {
   if (mins) { mins.disabled = !(check && check.checked); mins.classList.toggle('opacity-40', !(check && check.checked)); }
 }
 function updateExamCustomTotal() {
-  const picked = Array.from(document.querySelectorAll('#examCustomTypesList input[data-exam-type]:checked')).map(cb => cb.dataset.examType);
-  const total = _sfExamTypeMeta.filter(m => picked.includes(m.type)).reduce((s, m) => s + m.count, 0);
+  let total = 0, picked = 0;
+  document.querySelectorAll('#examCustomTypesList input[data-exam-type]').forEach(cb => { if (!cb.checked) return; picked++; const inp = document.querySelector('#examCustomTypesList input[data-exam-count="' + cb.dataset.examType + '"]'); const n = inp ? parseInt(inp.value, 10) : 0; total += Number.isFinite(n) ? Math.max(0, Math.min(50, n)) : 0; });
   const el = document.getElementById('examCustomTotal');
-  if (el) el.textContent = picked.length ? (total + ' questions selected') : 'Nothing selected';
+  if (el) el.textContent = picked ? (total + ' questions selected') : 'Nothing selected';
 }
 function confirmExamCustomTypes() {
-  const picked = Array.from(document.querySelectorAll('#examCustomTypesList input[data-exam-type]:checked')).map(cb => cb.dataset.examType);
+  const counts = {}; let picked = [];
+  document.querySelectorAll('#examCustomTypesList input[data-exam-type]').forEach(cb => { if (!cb.checked) return; const inp = document.querySelector('#examCustomTypesList input[data-exam-count="' + cb.dataset.examType + '"]'); let n = inp ? parseInt(inp.value, 10) : 0; if (!Number.isFinite(n)) n = 0; n = Math.max(0, Math.min(50, n)); if (inp) inp.value = n; if (n > 0) { picked.push(cb.dataset.examType); counts[cb.dataset.examType] = n; } });
   const warn = document.getElementById('examCustomTypesWarning');
-  if (!picked.length) { if (warn) warn.classList.remove('hidden'); return; }
+  if (!picked.length) { if (warn) { warn.textContent = 'Pick at least one question type and set it to at least 1 question.'; warn.classList.remove('hidden'); } return; }
   const check = document.getElementById('examCustomTimerCheck');
   const minsEl = document.getElementById('examCustomTimerMinutes');
   const mins = minsEl ? parseInt(minsEl.value, 10) : 70;
   const twarn = document.getElementById('examCustomTimerWarning');
   if (check && check.checked && (!mins || mins < 1 || mins > 240)) { if (twarn) twarn.classList.remove('hidden'); return; }
-  window._sfExam.customTypes = picked;
+  window._sfExam.customTypes = picked; window._sfExam.customCounts = counts; const _ex = document.getElementById('examCustomExactCheck'); window._sfExam.customExact = !!(_ex && _ex.checked);
   window._sfExam.customTimerEnabled = !!(check && check.checked);
   window._sfExam.customTimerMinutes = mins;
   closeExamCustomTypesModal();
@@ -7850,6 +8113,95 @@ function cancelExamExplain() {
   if (loading) loading.classList.add('hidden');
 }
 document.addEventListener('keydown', function(e){ if(e.key==='Escape'){ const c=document.getElementById('examCustomTypesModal'); if(c && !c.classList.contains('hidden')) { closeExamCustomTypesModal(); return; } const r=document.getElementById('examResignModal'); if(r && !r.classList.contains('hidden')) { closeExamResignModal(); return; } const m=document.getElementById('examExplainModal'); if(m && !m.classList.contains('hidden')) cancelExamExplain(); } });
+
+/* V1.17.5 Exact mode: parse questions verbatim out of uploaded materials. No AI. */
+function _sfParseExactExamQuestions(fullText) {
+  let _raw = String(fullText || '');
+  // V1.17.10: PDFs often flatten to one long paragraph with almost no line breaks.
+  // If so, re-split on question numbers, option letters, and headings before parsing.
+  const _lines0 = _raw.split(/\r?\n/).filter(l => l.trim());
+  // V1.17.12: ALWAYS re-split, even if there are many lines. A PDF can have the MC
+  // section nicely line-broken but the essay section flattened into one paragraph.
+  // If we only split when the whole file is flat, the essay section stays as 1 block.
+  if (true) {
+    _raw = _raw.replace(/\s+(KUNCI JAWABAN DAN PEMBAHASAN|KUNCI JAWABAN|ANSWER KEY|SOAL PILIHAN GANDA|SOAL ESSAY|SOAL ESAI|SOAL URAIAN|B\.\s*SOAL ESSAY|B\.\s*SOAL ESAI)/gi, '\n$1\n');
+    _raw = _raw.replace(/\s+(?=\d{1,3}[\.\)]\s+[A-Z\(])/g, '\n');
+    _raw = _raw.replace(/\s+(?=[A-Ea-e][\.\\)]\s+[^\s])/g, '\n');
+  }
+  const lines = _raw.split(/\r?\n/);
+  const keyMap = {}; // qNum -> letter index
+  const keyRe = /(\d{1,3})\s*[\.\)\:\-]\s*([A-Ea-e])/g;
+  let inKey = false, section = 'mc', _stoppedAtKey = false;
+  const blocks = []; // {num, section, textLines, options:[{letter,text}], optLines}
+  let cur = null;
+  function flush() { if (cur) blocks.push(cur); cur = null; }
+  function clean(s) { return String(s || '').replace(/\s+/g, ' ').trim(); }
+  for (let raw of lines) {
+    const line = raw.trim();
+    if (!line) continue;
+    const low = line.toLowerCase();
+    // V1.17.11 - THIS FILE: stop completely at KUNCI JAWABAN DAN PEMBAHASAN.
+    // Everything after it is answer explanations, NOT questions. If we keep parsing,
+    // its numbered sub-points ("1. Dampak...", "2. Dampak...") overwrite the real key.
+    if (/^\d+\.\s*jawaban:|^pembahasan:|^\d+\.\s*pedoman jawaban|pedoman jawaban/.test(low)) { flush(); inKey = false; _stoppedAtKey = true; continue; }
+    if (_stoppedAtKey) continue;
+    // Headings with a letter prefix, e.g. "A. SOAL PILIHAN GANDA", "B. SOAL URAIAN (ESAI)", "A. Kunci Jawaban..."
+    // These are NOT option A and NOT a question - handle them before option parsing.
+    if (/^[a-z]\.\s+(soal|kunci|pedoman|pembahasan)\b/.test(low)) {
+      if (/kunci/.test(low)) inKey = true;
+      if (/soal uraian|soal esai|\(esai\)|\(uraian\)/.test(low)) section = 'essay';
+      else if (/soal pilihan ganda|pilihan ganda/.test(low)) section = 'mc';
+      flush(); continue;
+    }
+    // Answer key section
+    if (/^kunci\b/.test(low) || /^(jawaban|answer\s*key|answers?)\b\s*[:\-]|^jawaban\s+dan\b/.test(low)) {
+      inKey = true; flush();
+      let m; while ((m = keyRe.exec(line)) !== null) { const _n = parseInt(m[1], 10); if (!( _n in keyMap)) keyMap[_n] = 'ABCDE'.indexOf(m[2].toUpperCase()); }
+      continue;
+    }
+    if (inKey) {
+      let m; let found = false;
+      while ((m = keyRe.exec(line)) !== null) { const _n2 = parseInt(m[1], 10); if (!(_n2 in keyMap)) keyMap[_n2] = 'ABCDE'.indexOf(m[2].toUpperCase()); found = true; }
+      if (found) continue;
+      if (/^(soal|essay|esai|uraian|bagian|part|section)\b/.test(low)) inKey = false; else continue;
+    }
+    // Section headings
+    if (/soal uraian|soal esai|\(esai\)|\(uraian\)|^(soal\s*)?(essay|esai|uraian)\b/.test(low) || /^bagian.*(essay|esai|uraian)/.test(low)) { section = 'essay'; flush(); continue; }
+    if (/pilihan\s*ganda|multiple\s*choice|soal\s*pg\b/.test(low)) { section = 'mc'; flush(); continue; }
+    if (/^(true|false|benar|salah)\b/.test(low) && low.length < 40) { section = 'tf'; flush(); continue; }
+    // Option line: A. text / A) text / A: text  (also "A. text B. text" on one line -> split)
+    const optSplit = line.match(/^([A-Ea-e])[\.\)\:\-]\s+(.+)$/);
+    const inlineOpts = line.match(/([A-E])[\.\)]\s+[^A-E]+?(?=\s+[A-E][\.\)]\s+|$)/g);
+    if (cur && cur.section !== 'essay' && inlineOpts && inlineOpts.length >= 2 && !/^\d+[\.\)]/.test(line)) {
+      inlineOpts.forEach(o => { const mm = o.match(/^([A-E])[\.\)]\s+(.+)$/); if (mm) cur.options.push({ letter: mm[1], text: clean(mm[2]) }); });
+      continue;
+    }
+    if (cur && optSplit && !/^\d+[\.\)]/.test(line)) { cur.options.push({ letter: optSplit[1].toUpperCase(), text: clean(optSplit[2]) }); continue; }
+    // New numbered question
+    const qm = line.match(/^(?:soal|no\.?|nomor|question)\s*(\d{1,3})[\.\\)\:\-]\s+(.+)$/i) || line.match(/^(\d{1,3})[\.\\)\:\-]\s+(.+)$/);
+    if (qm) { const _qn = qm[1] || qm[3]; const _qt = qm[2] || qm[4]; if (_qn && _qt && clean(_qt).length >= 3) { flush(); cur = { num: parseInt(_qn, 10), section: section, textLines: [clean(_qt)], options: [] }; continue; } }
+    // Continuation: after options started, a wrapped line belongs to the last option (e.g. option D wrapped over 2 lines), not to the question stem.
+    if (cur) { if (cur.options.length) cur.options[cur.options.length - 1].text = clean(cur.options[cur.options.length - 1].text + ' ' + line); else cur.textLines.push(line); }
+  }
+  flush();
+  const out = [];
+  blocks.forEach(b => {
+    const qtext = clean(b.textLines.join(' '));
+    if (qtext.length < 8) return;
+    if (b.options.length >= 2) {
+      const opts = b.options.map(o => o.text);
+      let correct = keyMap[b.num];
+      if (!Number.isFinite(correct)) correct = 0; // no key found: default A, user can still see it is from file
+      out.push({ type: 'mc', question: qtext, options: opts, correct: correct, _exactNoKey: !Number.isFinite(keyMap[b.num]) });
+    } else if (b.section === 'essay') {
+      out.push({ type: 'essay', question: qtext, correct: '' });
+    } else if (b.section === 'tf') {
+      const isTrue = /^(benar|true)\b/i.test(qtext) || /kunci.*benar/i.test(qtext);
+      out.push({ type: 'tf', question: qtext, options: ['True', 'False'], correct: isTrue ? 0 : 1 });
+    }
+  });
+  return out;
+}
 async function confirmExamUnderstand() {
   const modal = document.getElementById('examExplainModal');
   if (modal) modal.classList.add('hidden');
@@ -7870,9 +8222,51 @@ async function confirmExamUnderstand() {
   document.getElementById('examLoadingView').classList.remove('hidden');
 
   try {
-    const mats = materials.map(m => (m.content || '').slice(0, 3000)).join('\n\n').slice(0, 12000);
     const _sel = _sfExamSelectedTypes();
-    const prompt = `Generate a complete exam from the study materials below. Return ONLY valid JSON (no markdown).
+    // V1.17.5 Exact mode: no AI call at all.
+    if (window._sfExam.mode === 'custom' && window._sfExam.customExact) {
+      const full = (typeof materials !== 'undefined' ? materials : []).map(m => (m.content || '')).join('\n\n');
+      const parsed = _sfParseExactExamQuestions(full);
+      const need = {}; _sel.forEach(m => { need[m.type] = m.count; });
+      const have = {}; parsed.forEach(q => { have[q.type] = (have[q.type] || 0) + 1; });
+      const missing = _sel.filter(m => (have[m.type] || 0) < m.count).map(m => m.label + ': found ' + (have[m.type] || 0) + ', you asked for ' + m.count).join(' | ');
+      if (missing) {
+        // V1.17.9: direct reading found too few — let the AI convert YOUR file into JSON.
+        // The teacher never writes JSON. The AI reads the normal questions and returns them verbatim as JSON.
+        try {
+          const _needAll = {}; _sel.forEach(m => { _needAll[m.type] = m.count; });
+          const _normType = (t) => { const s = String(t || '').toLowerCase().replace(/[^a-z]/g, ''); if (['mc','multiplechoice','pilihanganda','soalpilihanganda','multiplechoicequestion'].includes(s)) return 'mc'; if (['essay','esai','uraian','soalessay','soalesai','soaluraian'].includes(s)) return 'essay'; if (['tf','truefalse','benarsalah'].includes(s)) return 'tf'; if (s.includes('match')) return 'matching'; if (s.includes('short')) return 'short'; if (s.includes('complex')) return 'complex'; return s || 'mc'; };
+          const _normQs = (arr) => (arr || []).map(q => { if (!q || !q.question) return null; const type = _normType(q.type); let correct = q.correct; if (typeof correct === 'string' && /^[A-Ea-e]$/.test(correct.trim())) correct = 'ABCDE'.indexOf(correct.trim().toUpperCase()); if (typeof correct === 'string' && Array.isArray(q.options)) { const _ix = q.options.findIndex(o => String(o).trim().toLowerCase() === correct.trim().toLowerCase()); if (_ix >= 0) correct = _ix; } if (!Number.isFinite(correct) && Array.isArray(correct)) correct = correct[0]; if (!Number.isFinite(correct)) correct = (type === 'mc' || type === 'tf') ? 0 : ''; return { type, question: String(q.question).trim(), options: q.options || (type === 'tf' ? ['True','False'] : undefined), left: q.left, right: q.right, correct }; }).filter(Boolean);
+          // Chunk 1: MC (25 is too long to bundle with essays in one AI reply - it gets cut off)
+          let _allAi = [];
+          const _chunks = [];
+          if (_needAll.mc) _chunks.push({ type: 'mc', count: _needAll.mc, shape: '{"type":"mc","question":"...exact...","options":["...","...","...","..."],"correct":0}' });
+          if (_needAll.essay) _chunks.push({ type: 'essay', count: _needAll.essay, shape: '{"type":"essay","question":"...exact...","correct":""}' });
+          if (!_chunks.length) _chunks.push({ type: 'mc', count: 10, shape: '{"type":"mc","question":"...exact...","options":["...","...","...","..."],"correct":0}' });
+          for (const _ch of _chunks) {
+            const _extractPrompt = 'Copy ONLY the ' + _ch.type.toUpperCase() + ' questions EXACTLY as written in the materials below. Do NOT reword, do NOT invent new questions, do NOT change options. Keep the teacher\'s exact wording, exact options, exact order. If a question has an answer key in the materials, use that exact answer as "correct". If there is no key, use your best answer. YOUR ENTIRE RESPONSE MUST BE EXACTLY ONE VALID JSON OBJECT. No markdown, no code fences, no explanation, no text before { and none after }. Start with { and end with }.\n\nReturn this shape: {"questions":[' + _ch.shape + ']}\n\nYou must return EXACTLY ' + _ch.count + ' ' + _ch.type + ' questions. For "mc", correct is the index (0=A, 1=B, 2=C, 3=D). For "essay", correct is "" unless the file gives an answer.\n\nMaterials (teacher\'s file, normal questions, NOT JSON):\n' + full.slice(0, 12000);
+            const _res = await callGeminiApi(_extractPrompt, null, null, { requireJson: true });
+            let _data = null; try { _data = parseAiJson(_res.text); } catch (_) { _data = null; }
+            let _part = (_data && Array.isArray(_data.questions)) ? _data.questions : [];
+            if (!_part.length && _res.text) { _part = _sfParseExactExamQuestions(_res.text); }
+            _allAi = _allAi.concat(_normQs(_part));
+          }
+          let _aiQs = _allAi.filter(q => q && q.question && String(q.question).trim().length >= 5);
+        } catch (_aiErr) { console.warn('AI extract failed', _aiErr); }
+        const _preview = String(full || '').replace(/\s+/g, ' ').trim().slice(0, 600);
+        throw new Error('Exact mode found too few questions in your file — ' + missing + '. What the app could actually read from your file starts like this: "' + (_preview || '(EMPTY — the file may be a scanned image / photo, or its text did not upload. Try a text Word/PDF, or use Materials > OCR.)') + '". Tip: number every question (1. 2. 3.), put each MC option on its own line starting A. B. C. D., and add a Kunci Jawaban section like "1. B  2. A". Essay questions need an Essay / Esai / Uraian heading.');
+      }
+      const _take = {}; let qs = parsed.filter(q => { _take[q.type] = (_take[q.type] || 0) + 1; return _take[q.type] <= (need[q.type] || 0); });
+      const _order = { mc: 0, complex: 1, tf: 2, matching: 3, short: 4, essay: 5 };
+      qs = qs.map((q, _i) => ({ ...q, _sfOrder: _i })).sort((a, b) => ((_order[a.type] ?? 99) - (_order[b.type] ?? 99)) || (a._sfOrder - b._sfOrder)).map(({ _sfOrder, ...q }) => q);
+      window._sfExam.questions = qs; window._sfExam.answers = {}; window._sfExam.current = 0;
+      document.getElementById('examLoadingView').classList.add('hidden');
+      document.getElementById('examPlayView').classList.remove('hidden');
+      if (window._sfExam.customTimerEnabled) startExamTimer(window._sfExam.customTimerMinutes);
+      renderExamQuestion(); renderExamNav(); return;
+    }
+    const mats = materials.map(m => (m.content || '').slice(0, 3000)).join('\n\n').slice(0, 12000);
+    const prompt = `First, carefully read the study materials and identify the main subject/topic (e.g. Social Studies, Biology, Math). Then generate a complete exam based ONLY on that content. YOUR ENTIRE RESPONSE MUST BE EXACTLY ONE VALID JSON OBJECT. No markdown, no code fences, no explanation, no text before the { and no text after the }. Do not say 'Here is your exam'. Start with { and end with }.
 
 The exam must contain EXACTLY these questions in this order:
 The exam must contain EXACTLY these questions in this order, and NO other question types:
@@ -7921,9 +8315,10 @@ JSON structure:
 }
 
 Rules:
-- Base all questions on the materials.
-- Make them clear and fair.
-- For matching, left and right arrays must be the same length (3–5 items).
+- Base all questions strictly on the materials. First understand what the materials are about.
+- Make them clear, fair, and relevant. Skip or do not generate any question that looks nonsense, garbled, off-topic, or does not make sense from the materials.
+- Every question and every option must be meaningful and based on the text.
+- For matching: left and right arrays must be the same length (3–5 items). The "right" array order does not have to match the left order — the "correct" array maps left index to right index.
 - For complex, correct is an array of indices.
 - Keep language the same as the materials.
 - If a question or answer would benefit from a visual (diagram, photo, chart), add an optional "imageQuery" string with a short descriptive search term (e.g. "photosynthesis diagram", "triangle area formula"). Do NOT generate images yourself; just the query. Prefer real educational images.
@@ -7934,8 +8329,43 @@ ${mats}`;
     const res = await callGeminiApi(prompt);
     const data = parseAiJson(res.text);
     let qs = Array.isArray(data.questions) ? data.questions : [];
-    if (window._sfExam.mode === 'custom' && Array.isArray(window._sfExam.customTypes)) { qs = qs.filter(q => window._sfExam.customTypes.includes(q.type)); }
-    if (window._sfExam.mode === 'custom' ? !qs.length : qs.length < 20) throw new Error('AI returned too few questions');
+    if (window._sfExam.mode === 'custom' && Array.isArray(window._sfExam.customTypes)) { qs = qs.filter(q => window._sfExam.customTypes.includes(q.type)); const _limits = {}; _sfExamSelectedTypes().forEach(m => { _limits[m.type] = m.count; }); const _seen = {}; qs = qs.filter(q => { _seen[q.type] = (_seen[q.type] || 0) + 1; return _seen[q.type] <= (_limits[q.type] ?? 50); }); }
+
+    // Filter out nonsense / empty questions
+    qs = qs.filter(q => {
+      if (!q || !q.question || String(q.question).trim().length < 8) return false;
+      if (q.type === 'mc' || q.type === 'complex' || q.type === 'tf') {
+        const opts = q.options || [];
+        if (opts.length < 2) return false;
+        if (opts.some(o => !o || String(o).trim().length < 1)) return false;
+      }
+      if (q.type === 'matching') {
+        const L = q.left || [], R = q.right || [];
+        if (L.length < 2 || L.length !== R.length) return false;
+      }
+      return true;
+    });
+
+    // Shuffle matching right-side options so correct answers are not aligned
+    qs.forEach(q => {
+      if (q.type !== 'matching') return;
+      const right = q.right || [];
+      const correct = q.correct || [];
+      const indices = right.map((_, i) => i);
+      // Fisher-Yates shuffle
+      for (let i = indices.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [indices[i], indices[j]] = [indices[j], indices[i]];
+      }
+      const newRight = indices.map(i => right[i]);
+      const map = {};
+      indices.forEach((oldIdx, newIdx) => { map[oldIdx] = newIdx; });
+      const newCorrect = correct.map(oldIdx => map[oldIdx] !== undefined ? map[oldIdx] : oldIdx);
+      q.right = newRight;
+      q.correct = newCorrect;
+    });
+
+    if (window._sfExam.mode === 'custom' ? !qs.length : qs.length < 10) throw new Error('AI returned too few valid questions after filtering');
 
     // Enforce question rundown: MC > Complex MC > TF > Matching > Short > Essay (stable sort, keeps order within each type)
     const _sfTypeOrder = { mc: 0, complex: 1, tf: 2, matching: 3, short: 4, essay: 5 };
@@ -7954,7 +8384,31 @@ ${mats}`;
     renderExamNav();
   } catch (err) {
     console.error(err);
-    alert('Failed to generate exam: ' + (err.message || err));
+    // V1.17.8: AI failed (e.g. bad JSON) — do NOT blame the teacher's file.
+    // A teacher's file is normal questions, never JSON. Fall back to reading
+    // those questions directly out of the file, same as Exact mode.
+    try {
+      const _sel2 = _sfExamSelectedTypes();
+      const _full2 = (typeof materials !== 'undefined' ? materials : []).map(m => (m.content || '')).join('\n\n');
+      const _parsed2 = _sfParseExactExamQuestions(_full2);
+      const _need2 = {}; _sel2.forEach(m => { _need2[m.type] = m.count; });
+      const _have2 = {}; _parsed2.forEach(q => { _have2[q.type] = (_have2[q.type] || 0) + 1; });
+      const _ok2 = _sel2.length && _sel2.every(m => (_have2[m.type] || 0) >= m.count);
+      if (_ok2) {
+        const _take2 = {}; let _qs2 = _parsed2.filter(q => { _take2[q.type] = (_take2[q.type] || 0) + 1; return _take2[q.type] <= (_need2[q.type] || 0); });
+        window._sfExam.questions = _qs2; window._sfExam.answers = {}; window._sfExam.current = 0;
+        document.getElementById('examLoadingView').classList.add('hidden');
+        document.getElementById('examPlayView').classList.remove('hidden');
+        if (window._sfExam.mode === 'strict') startExamTimer(70);
+        else if (window._sfExam.mode === 'custom' && window._sfExam.customTimerEnabled) startExamTimer(window._sfExam.customTimerMinutes);
+        renderExamQuestion(); renderExamNav();
+        if (typeof showToastV092 === 'function') showToastV092('AI could not return clean JSON, so I used your file\'s questions directly instead.', 'info');
+        return;
+      }
+    } catch (_) {}
+    const _emsg = 'Failed to generate exam: ' + (err.message || err) + (window._sfLastAiTrace ? ' | Gemini: ' + window._sfLastAiTrace.gemini + ' | OpenAI: ' + window._sfLastAiTrace.openai + ' | Groq: ' + (window._sfLastAiTrace.groq || 'n/a') + ' | Groq: ' + (window._sfLastAiTrace.groq || 'n/a') + ' | Claude: ' + (window._sfLastAiTrace.claude || 'n/a') : '');
+    alert(_emsg);
+    try { const sv = document.getElementById('examSetupView'); if (sv) { let e2 = document.getElementById('_sfExamError'); if (!e2) { e2 = document.createElement('p'); e2.id = '_sfExamError'; e2.className = 'text-xs font-bold text-red-500 p-3'; sv.prepend(e2); } e2.textContent = _emsg; } } catch (_) {}
     document.getElementById('examLoadingView').classList.add('hidden');
     document.getElementById('examSetupView').classList.remove('hidden');
     window._sfExam.strictLock = false;
@@ -8039,6 +8493,7 @@ function changeExamTextSize(delta) {
     examTextSize = Math.max(10, Math.min(24, examTextSize + delta));
     const box = document.getElementById('examQuestionContainer');
     if (box) box.style.fontSize = examTextSize + 'px';
+    if (typeof renderExamQuestion === 'function' && window._sfExam && window._sfExam.questions && window._sfExam.questions.length) renderExamQuestion();
     localStorage.setItem('studyforge_exam_text_size', examTextSize);
 }
 // Restore
@@ -8070,19 +8525,20 @@ function renderExamQuestion() {
   const label = document.getElementById('examProgressLabel');
   const finish = document.getElementById('examFinishBtn');
   if (!q || !box) return;
+  if (typeof examTextSize === 'number') box.style.fontSize = examTextSize + 'px';
   if (label) label.textContent = `Question ${idx + 1} of ${window._sfExam.questions.length}`;
   if (finish) finish.classList.toggle('hidden', idx !== window._sfExam.questions.length - 1);
 
   const saved = window._sfExam.answers[idx];
-  let html = `<div class="text-[10px] font-bold text-brand-500 uppercase tracking-widest">${q.type || 'Question'}</div>`;
-  html += `<h4 class="font-bold text-sm leading-relaxed">${escapeHtml(q.question || '')}</h4>`;
+  let html = `<div class="text-[0.75em] font-bold text-brand-500 uppercase tracking-widest">${q.type || 'Question'}</div>`;
+  html += `<h4 class="font-bold text-[1.15em] leading-relaxed">${escapeHtml(q.question || '')}</h4>`;
   if (q.imageQuery) {
     const imgUrl = 'https://picsum.photos/seed/' + encodeURIComponent(q.imageQuery.replace(/\s+/g,'-')) + '/400/300';
     html += `<div class="relative my-2 inline-block">
       <img id="examImg-${idx}" src="${imgUrl}" alt="${escapeHtml(q.imageQuery)}" class="max-w-full rounded-xl border max-h-64 object-contain" onerror="this.style.display='none'">
       <div class="absolute top-2 right-2 flex gap-1">
-        <button onclick="zoomExamImage('examImg-${idx}', 1.2)" class="w-7 h-7 rounded-full bg-black/60 text-white text-xs font-bold flex items-center justify-center" title="Zoom in"><i class="fa-solid fa-magnifying-glass-plus"></i></button>
-        <button onclick="zoomExamImage('examImg-${idx}', 0.8)" class="w-7 h-7 rounded-full bg-black/60 text-white text-xs font-bold flex items-center justify-center" title="Zoom out"><i class="fa-solid fa-magnifying-glass-minus"></i></button>
+        <button onclick="zoomExamImage('examImg-${idx}', 1.2)" class="w-7 h-7 rounded-full bg-black/60 text-white text-[1em] font-bold flex items-center justify-center" title="Zoom in"><i class="fa-solid fa-magnifying-glass-plus"></i></button>
+        <button onclick="zoomExamImage('examImg-${idx}', 0.8)" class="w-7 h-7 rounded-full bg-black/60 text-white text-[1em] font-bold flex items-center justify-center" title="Zoom out"><i class="fa-solid fa-magnifying-glass-minus"></i></button>
       </div>
     </div>`;
   }
@@ -8092,16 +8548,16 @@ function renderExamQuestion() {
     html += `<div class="space-y-2">`;
     opts.forEach((opt, oi) => {
       const sel = saved === oi;
-      html += `<button onclick="saveExamAnswer(${idx}, ${oi}); renderExamQuestion();" class="w-full text-left px-4 py-3 rounded-xl border text-xs font-semibold transition-all ${sel ? 'border-brand-500 bg-brand-500/10' : 'border-slate-200 dark:border-slate-700 hover:border-brand-500'}">${escapeHtml(opt)}</button>`;
+      html += `<button onclick="saveExamAnswer(${idx}, ${oi}); renderExamQuestion();" class="w-full text-left px-4 py-3 rounded-xl border text-[1em] font-semibold transition-all ${sel ? 'border-brand-500 bg-brand-500/10' : 'border-slate-200 dark:border-slate-700 hover:border-brand-500'}">${escapeHtml(opt)}</button>`;
     });
     html += `</div>`;
   } else if (q.type === 'complex') {
     const opts = q.options || [];
     const sel = Array.isArray(saved) ? saved : [];
-    html += `<p class="text-[11px] text-slate-400">Select all that apply.</p><div class="space-y-2">`;
+    html += `<p class="text-[0.8em] text-slate-400">Select all that apply.</p><div class="space-y-2">`;
     opts.forEach((opt, oi) => {
       const checked = sel.includes(oi);
-      html += `<label class="flex items-center gap-2 px-4 py-3 rounded-xl border text-xs cursor-pointer ${checked ? 'border-brand-500 bg-brand-500/10' : 'border-slate-200 dark:border-slate-700'}">
+      html += `<label class="flex items-center gap-2 px-4 py-3 rounded-xl border text-[1em] cursor-pointer ${checked ? 'border-brand-500 bg-brand-500/10' : 'border-slate-200 dark:border-slate-700'}">
         <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleComplexAnswer(${idx}, ${oi})"> ${escapeHtml(opt)}
       </label>`;
     });
@@ -8112,9 +8568,9 @@ function renderExamQuestion() {
     const matches = saved || {};
     html += `<div class="space-y-3">`;
     left.forEach((l, li) => {
-      html += `<div class="flex items-center gap-2 text-xs">
+      html += `<div class="flex items-center gap-2 text-[1em]">
         <span class="flex-1 font-semibold">${escapeHtml(l)}</span>
-        <select onchange="saveMatch(${idx}, ${li}, this.value)" class="px-3 py-2 rounded-xl border text-xs bg-white dark:bg-slate-900">
+        <select onchange="saveMatch(${idx}, ${li}, this.value)" class="px-3 py-2 rounded-xl border text-[1em] bg-white dark:bg-slate-900">
           <option value="">— match —</option>
           ${right.map((r, ri) => `<option value="${ri}" ${matches[li] == ri ? 'selected' : ''}>${escapeHtml(r)}</option>`).join('')}
         </select>
@@ -8124,7 +8580,7 @@ function renderExamQuestion() {
   } else if (q.type === 'short' || q.type === 'essay') {
     const val = saved || '';
     const rows = q.type === 'essay' ? 5 : 2;
-    html += `<textarea id="examTextInput" rows="${rows}" class="w-full px-4 py-3 rounded-xl border text-xs bg-white dark:bg-slate-900" oninput="saveExamAnswer(${idx}, this.value)" placeholder="Type your answer...">${escapeHtml(val)}</textarea>`;
+    html += `<textarea id="examTextInput" rows="${rows}" class="w-full px-4 py-3 rounded-xl border text-[1em] bg-white dark:bg-slate-900" oninput="saveExamAnswer(${idx}, this.value)" placeholder="Type your answer...">${escapeHtml(val)}</textarea>`;
   }
 
   box.innerHTML = html;
@@ -8175,8 +8631,7 @@ function scoreExam() {
       ok = got && (got === expect || expect.includes(got) || got.includes(expect));
     } else if (q.type === 'essay') {
       total++;
-      // Simple credit if answer is reasonably long
-      ok = String(a || '').trim().length >= 40;
+      ok = q._aiOk !== undefined ? !!q._aiOk : (String(a || '').trim().length >= 40);
     }
     if (ok) correct++;
     details.push({ i, ok, type: q.type });
@@ -8202,10 +8657,29 @@ function confirmExamResign() {
   window._sfExam.resigned = true;
   finishExam();
 }
-function finishExam() {
+async function finishExam() {
   if (window._sfExam.timer) clearInterval(window._sfExam.timer);
   window._sfExam.strictLock = false;
   try { if (document.exitFullscreen) document.exitFullscreen(); } catch (e) {}
+
+  // AI-score essay questions
+  const qs = window._sfExam.questions || [];
+  const ans = window._sfExam.answers || {};
+  for (let i = 0; i < qs.length; i++) {
+    const q = qs[i];
+    if (q.type !== 'essay') continue;
+    const userAns = String(ans[i] || '').trim();
+    if (!userAns) { q._aiOk = false; continue; }
+    try {
+      const prompt = `You are scoring a student essay answer. Materials context is not available, so judge only whether the answer addresses the question well and covers the expected key points.\n\nQuestion: ${q.question}\nExpected key points: ${q.correct || 'relevant and clear answer'}\nStudent answer: ${userAns}\n\nReturn ONLY valid JSON: {"ok": true or false, "reason": "short reason"}. Set ok=true only if the answer is reasonably correct and covers the main points.`;
+      const res = await callGeminiApi(prompt);
+      const data = parseAiJson(res.text);
+      q._aiOk = !!(data && data.ok);
+    } catch (e) {
+      // Fallback if AI fails
+      q._aiOk = userAns.length >= 40;
+    }
+  }
 
   const result = scoreExam();
   const titleEl = document.getElementById('examResultTitle');
@@ -8262,12 +8736,17 @@ function resetExam() {
 <div id="examCustomTypesModal" class="hidden fixed inset-0 z-[10000] flex items-center justify-center bg-slate-950/80 backdrop-blur-md p-4" style="position:fixed;inset:0;" onclick="if(event.target===this) closeExamCustomTypesModal()">
     <div class="glass-panel p-6 sm:p-8 rounded-3xl w-full max-w-md flex flex-col shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
         <h3 class="font-bold text-lg">Choose Question Types</h3>
-        <p class="text-sm text-slate-600 dark:text-slate-300">Tick the question types you want in this exam. Unchecked types will not appear.</p>
+        <p class="text-sm text-slate-600 dark:text-slate-300">Tick the question types you want, then set how many of each (0-50). Example: 25 Multiple Choice + 5 Essay = set MC to 25, Essay to 5, others to 0.</p>
         <div id="examCustomTypesList" class="space-y-2"></div>
         <div class="flex items-center justify-between">
             <button onclick="toggleAllExamCustomTypes(true)" class="text-xs font-bold text-brand-500">Select All</button>
             <button onclick="toggleAllExamCustomTypes(false)" class="text-xs font-bold text-slate-400">Deselect All</button>
             <span id="examCustomTotal" class="text-xs font-bold text-slate-500"></span>
+        </div>
+        <div class="p-4 rounded-2xl border border-brand-500/40 bg-brand-500/5 space-y-2">
+            <label class="flex items-start gap-2 text-sm font-bold cursor-pointer"><input type="checkbox" id="examCustomExactCheck" class="mt-0.5"> Use my file's questions exactly <span class="text-brand-500">(no AI rewrite — recommended)</span></label>
+            <p class="text-[11px] text-slate-400">ON = Exam Maker reads the questions straight out of your uploaded file. If direct reading can't understand your layout, it automatically asks the AI to convert your file into JSON — you still never write JSON. Your file NEVER needs to be JSON — just normal teacher questions (1. ... A. B. C. D. + Kunci Jawaban). JSON is only the app's internal format for talking to the AI, you never have to write it. — same wording, same options, same answer key. No AI generation, so no AI errors. Needs your file to have numbered questions + options, e.g.<br><b>1. What is...?<br>A. ... &nbsp; B. ... &nbsp; C. ... &nbsp; D. ...</b><br>and an answer key like <b>Kunci Jawaban: 1. B &nbsp; 2. A</b> (or Jawaban / Answer Key). Essay questions go under an <b>Essay / Esai / Uraian</b> heading. If it can't find enough questions in that format, it will tell you exactly how many it found.</p>
+            <p id="examCustomExactNote" class="hidden text-[11px] font-bold text-amber-500"></p>
         </div>
         <div class="p-4 rounded-2xl border border-slate-200 dark:border-slate-700 space-y-3">
             <label class="flex items-center gap-2 text-sm font-bold cursor-pointer"><input type="checkbox" id="examCustomTimerCheck" onchange="toggleExamCustomTimer()"> Timer</label>
@@ -8295,6 +8774,86 @@ function resetExam() {
     </div>
 </div>
 
+
+<style id="sf-stickers">
+  #sfStickerLayer{position:fixed;left:0;top:65px;right:0;bottom:0;pointer-events:none;overflow:hidden;z-index:40;display:flex;align-items:center;justify-content:center}
+  .sf-sticker{position:absolute;width:clamp(110px,22vw,200px);height:auto;opacity:0;will-change:transform,opacity;
+    animation:sfRiseFade .9s ease-out forwards;filter:drop-shadow(0 8px 14px rgba(0,0,0,.35))}
+  .sf-sticker-fallback{font-size:72px;line-height:1}
+  @keyframes sfRiseFade{
+    0%{opacity:0;transform:translateY(40px) scale(.7)}
+    20%{opacity:1;transform:translateY(10px) scale(1.05)}
+    100%{opacity:0;transform:translateY(-110px) scale(1)}
+  }
+</style>
+
+<script id="sf-stickers-js">
+/* Answer stickers: NICE -> NICE -> SICK on correct streak, OOF -> BAD on wrong streak.
+   Put NICE.png, SICK.png, OOF.png, BAD.png in the same folder as this HTML file. */
+(function(){
+  const streak = { quiz:{good:0,bad:0}, flash:{good:0,bad:0} };
+  const FALLBACK = { 'NICE.png':'👍', 'SICK.png':'🔥', 'OOF.png':'😬', 'BAD.png':'💀' };
+  let layer = null, live = 0, raf = 0;
+
+  function getLayer(){
+    if (!layer){ layer = document.createElement('div'); layer.id = 'sfStickerLayer'; document.body.appendChild(layer); }
+    return layer;
+  }
+  // Keep the layer glued to the content box: right of the sidebar, under the header.
+  function syncLayer(){
+    const l = getLayer();
+    const aside = document.querySelector('aside.sticky');
+    const header = document.querySelector('header');
+    let left = 0;
+    if (aside){
+      const r = aside.getBoundingClientRect();
+      if (r.width > 0 && getComputedStyle(aside).display !== 'none') left = Math.max(0, r.right);
+    }
+    const top = header ? Math.max(0, header.getBoundingClientRect().bottom) : 65;
+    l.style.left = left + 'px';
+    l.style.top = top + 'px';
+  }
+  function loop(){
+    syncLayer();
+    raf = live > 0 ? requestAnimationFrame(loop) : 0;
+  }
+  window.addEventListener('resize', syncLayer);
+
+  function spawn(file){
+    syncLayer();
+    const l = getLayer();
+    const el = document.createElement('img');
+    el.className = 'sf-sticker';
+    el.alt = '';
+    el.src = file;
+    el.onerror = function(){
+      const sp = document.createElement('div');
+      sp.className = 'sf-sticker sf-sticker-fallback';
+      sp.textContent = FALLBACK[file] || '';
+      el.replaceWith(sp);
+      setTimeout(()=>sp.remove(), 900);
+    };
+    l.appendChild(el);
+    live++;
+    if (!raf) raf = requestAnimationFrame(loop);
+    setTimeout(()=>{ el.remove(); live = Math.max(0, live-1); }, 900); // under 1 second
+  }
+
+  window.sfSticker = function(correct, mode, index){
+    const s = streak[mode] || (streak[mode] = {good:0,bad:0});
+    if (index === 0){ s.good = 0; s.bad = 0; }   // new quiz / deck starts fresh
+    let file;
+    if (correct){
+      s.good++; s.bad = 0;
+      file = s.good >= 3 ? 'SICK.png' : 'NICE.png';
+    } else {
+      s.bad++; s.good = 0;
+      file = s.bad >= 2 ? 'BAD.png' : 'OOF.png';
+    }
+    spawn(file);
+  };
+})();
+</script>
 </body>
 
 </html>
