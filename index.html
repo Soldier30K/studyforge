@@ -2,7 +2,7 @@
 <html lang="en" id="htmlRoot" class="dark">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover">
     <title>StudyForge</title>
     <link rel="icon" type="image/png" href="StudyForge_Icon.png">
     <!-- Tailwind CSS CDN -->
@@ -140,24 +140,28 @@
     width: 100%;
     min-height: 100vh;
   }
-  /* Mobile-only overflow guard — does NOT touch desktop sticky */
+  /* V1.17.13 Mobile layout fix: make everything FIT instead of clipping it.
+     - viewport meta pins minimum-scale=1, so the page can no longer be zoomed out into an off-center, too-wide layout
+     - overflow is CLIPPED (not hidden): no hidden scroll containers, sticky header keeps working
+     - the top bar is compacted so Coins / Streak / Theme / Bell / Settings / Logout all fit */
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   @media (max-width: 767px) {
-    html, body {
-      overflow-x: hidden !important;
-      max-width: 100vw;
-      width: 100%;
-    }
-    #appContainer,
-    header,
-    nav,
-    main,
-    .glass-panel {
-      max-width: 100vw;
-      overflow-x: hidden;
-    }
-    .flex, .grid {
-      max-width: 100%;
-    }
+    html, body { width: 100%; max-width: 100%; overflow-x: hidden !important; }
+    @supports (overflow: clip) { html, body { overflow-x: clip !important; } }
+    #appContainer, header, nav, main, .glass-panel { max-width: 100%; overflow-x: clip; }
+    .flex, .grid { max-width: 100%; }
+  }
+  @media (max-width: 639px) {
+    #appContainer > header { padding-left: 10px !important; padding-right: 10px !important; gap: 6px; }
+    #appContainer > header > div:first-child { flex: 0 0 auto; min-width: 0; gap: 6px; }
+    #appContainer > header > div:first-child > * { margin-left: 0 !important; }
+    #appContainer > header > div:last-child { flex: 1 1 auto; min-width: 0; justify-content: flex-end; flex-wrap: wrap; gap: 4px; row-gap: 4px; }
+    #appContainer > header > div:last-child > * { margin-left: 0 !important; margin-right: 0 !important; flex-shrink: 0; }
+    #appContainer > header > div:last-child > button { width: 32px !important; height: 32px !important; }
+    #appContainer > header > div:last-child > div { padding: 5px 7px !important; font-size: 10px !important; gap: 4px; white-space: nowrap; }
+  }
+  @media (max-width: 399px) {
+    #appContainer > header > div:first-child > div.bg-brand-500 { display: none; }
   }
   @media (min-width: 768px) {
     /* Keep layout as flex row; sidebar sticky and full height, flush with content */
@@ -276,6 +280,119 @@
 
 </head>
 <body id="bodyRoot" class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 min-h-screen font-sans pb-20 md:pb-0 relative">
+<!-- Cloud Save Indicator V093 — fading floppy disk, no green box / no text -->
+<style>
+  #autoSaveIndicatorV092{
+    position:fixed; right:16px; bottom:88px; z-index:9999;
+    width:44px; height:44px; border-radius:14px;
+    display:flex; align-items:center; justify-content:center;
+    font-size:22px; line-height:1;
+    background:rgba(15,23,42,.85); color:#fff;
+    box-shadow:0 8px 24px rgba(0,0,0,.35);
+    backdrop-filter:blur(6px);
+    opacity:0; pointer-events:none;
+    transition:opacity .45s ease;
+  }
+  #autoSaveIndicatorV092.show{ opacity:1; }
+  #autoSaveIndicatorV092 .floppy{ display:inline-block; animation:sfFloppyPulse 1s ease-in-out infinite; }
+  #autoSaveIndicatorV092.done .floppy{ animation:none; }
+  @keyframes sfFloppyPulse{ 0%,100%{ opacity:.35; transform:scale(.92);} 50%{ opacity:1; transform:scale(1.08);} }
+  #autoSaveIndicatorV092.hide{ opacity:0; }
+  @media (min-width:768px){ #autoSaveIndicatorV092{ bottom:20px; } }
+</style>
+<div id="autoSaveIndicatorV092" aria-hidden="true"><span class="floppy">💾</span></div>
+
+
+    <!-- FNF Style Animated Side Vertical Stacked Text Overlay (Behind Navbar: z-30) -->
+    <div id="fnfSideBanner" class="hidden fixed right-0 top-0 bottom-0 z-30 pointer-events-none flex flex-col items-end justify-start overflow-hidden w-16 sm:w-20 opacity-95 select-none">
+        <div id="fnfBannerContent" class="fnf-scroll-text font-extrabold text-3xl sm:text-5xl text-white tracking-tight leading-none flex flex-col items-end">
+            <!-- Dynamic continuous vertical stacked letters inject here without spacing -->
+        </div>
+    </div>
+
+    <!-- Startup Loading Splash with Custom Quote -->
+    <div id="startupLoader" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-slate-950 text-white space-y-6 transition-opacity duration-700">
+        <div class="w-12 h-12 bg-brand-500 rounded-2xl flex items-center justify-center text-white text-xl font-bold shadow-lg shadow-brand-500/30 animate-bounce">
+            <i class="fa-solid fa-graduation-cap"></i>
+        </div>
+        <div class="text-center space-y-2 px-6">
+            <h2 class="text-base font-bold tracking-wider">Loading StudyForge AI Database...</h2>
+            <p id="startupVerse" class="text-sm text-slate-300 italic">"I can do all this through him who gives me strength."</p>
+            <p id="startupVerseRef" class="text-xs font-bold text-brand-500 tracking-wide">Philippians 4:13</p>
+        </div>
+        <div class="w-48 h-1 bg-slate-800 rounded-full overflow-hidden">
+            <div class="h-full bg-brand-500 animate-pulse w-3/4"></div>
+        </div>
+    </div>
+
+    <!-- Auth Modal with Login, Signup, and Import Account Tabs -->
+    <div id="authModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 backdrop-blur-md p-4">
+        <div class="glass-panel p-6 sm:p-8 rounded-3xl w-full max-w-md shadow-2xl space-y-6">
+            <div class="text-center space-y-2">
+                <div class="w-12 h-12 bg-brand-500 rounded-2xl mx-auto flex items-center justify-center text-white text-xl font-bold shadow-lg shadow-brand-500/30">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                </div>
+                <h2 class="text-xl font-bold">Welcome to StudyForge</h2>
+                <p class="text-xs text-slate-400">Secure SHA-256 password authentication & IndexedDB profile storage.</p>
+            </div>
+
+            <!-- 3-Way Auth Tabs -->
+            <div class="grid grid-cols-3 gap-1.5 bg-slate-200/50 dark:bg-slate-900/50 p-1.5 rounded-2xl border border-slate-300 dark:border-slate-800">
+                <button type="button" onclick="setAuthMode('login')" id="authTabLogin" class="py-2.5 rounded-xl text-xs font-bold transition-all bg-brand-500 text-white shadow-md">Login</button>
+                <button type="button" onclick="setAuthMode('signup')" id="authTabSignup" class="py-2.5 rounded-xl text-xs font-bold transition-all text-slate-500 hover:text-slate-200">Sign Up</button>
+                <button type="button" onclick="setAuthMode('import')" id="authTabImport" class="py-2.5 rounded-xl text-xs font-bold transition-all text-slate-500 hover:text-slate-200">Import</button>
+            </div>
+
+            <!-- Login / Signup Form Container -->
+            <form id="authCredentialsForm" onsubmit="handleAuthSubmit(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold mb-1 text-slate-500 dark:text-slate-400">Username</label>
+                    <input type="text" autocomplete="off" id="loginUser" required class="w-full px-4 py-3 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-sm focus:outline-none focus:border-brand-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold mb-1 text-slate-500 dark:text-slate-400">Password</label>
+                    <div class="relative">
+                        <input type="password" id="loginPass" required class="w-full px-4 py-3 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-sm focus:outline-none focus:border-brand-500 pr-10">
+                        <button type="button" onclick="togglePasswordVisibility()" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-200 text-xs">
+                            <i id="passwordEyeIcon" class="fa-solid fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+                <button type="submit" id="authSubmitBtn" class="w-full py-3 bg-brand-500 hover:bg-brand-600 text-white font-bold rounded-xl text-sm shadow-lg shadow-brand-500/20 transition-all">Login to Dashboard</button>
+            </form>
+            <div class="space-y-2">
+                <div class="flex items-center gap-3"><div class="flex-1 h-px bg-slate-200 dark:bg-slate-800"></div><span class="text-[11px] text-slate-400 font-bold">OR</span><div class="flex-1 h-px bg-slate-200 dark:bg-slate-800"></div></div>
+                <button type="button" onclick="signInWithGoogleAuthModalV092()" class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 text-slate-700 text-sm font-bold flex items-center justify-center gap-2 hover:bg-slate-50">
+                    <span class="w-6 h-6 rounded-full bg-white border flex items-center justify-center text-sm font-black text-slate-700">G</span>
+                    <span id="authGoogleBtnText">Continue with Google</span>
+                </button>
+                <p id="authGoogleStatus" class="text-[11px] text-slate-400 text-center">Use Google for Login or Sign Up — same button.</p>
+            </div>
+
+            <!-- Import Account Container (Hidden by default) -->
+            <div id="authImportContainer" class="hidden space-y-4 text-center py-2">
+                <div class="w-12 h-12 bg-blue-500/20 text-blue-500 rounded-2xl mx-auto flex items-center justify-center text-lg"><i class="fa-solid fa-file-import"></i></div>
+                <p class="text-xs text-slate-400 leading-relaxed">import your account data here and you will automatically log in to that account</p>
+                <label class="w-full py-3 bg-brand-500 hover:bg-brand-600 text-white font-bold rounded-xl text-xs shadow-lg shadow-brand-500/20 transition-all flex items-center justify-center space-x-2 cursor-pointer">
+                    <i class="fa-solid fa-upload"></i>
+                    <span>Select Backup JSON File</span>
+                    <input type="file" accept=".json" onchange="handleAccountImport(event)" class="hidden">
+                </label>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mobile Slide-out Menu Drawer -->
+    <div id="mobileDrawer" class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md hidden transition-opacity">
+        <div class="absolute left-0 top-0 bottom-0 w-72 glass-panel p-6 flex flex-col space-y-4 shadow-2xl overflow-y-auto">
+            <div class="flex items-center justify-between pb-2 border-b border-slate-200 dark:border-slate-800">
+                <div class="flex items-center space-x-3">
+                    <div class="w-8 h-8 bg-brand-500 rounded-xl flex items-center justify-center text-white font-bold shadow-md">
+                        <i class="fa-solid fa-graduation-cap text-xs"></i>
+                    </div>
+                    <span class="font-extrabold text-sm tracking-wide">Menu</span>
+                </div>
+ ark:bg-slate-950 text-slate-800 dark:text-slate-100 min-h-screen font-sans pb-20 md:pb-0 relative">
 <!-- Cloud Save Indicator V093 — fading floppy disk, no green box / no text -->
 <style>
   #autoSaveIndicatorV092{
