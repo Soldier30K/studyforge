@@ -406,280 +406,6 @@
                 </button>
             </div>
 
-            <div one !important;
-      box-shadow: none !important;
-      color: #64748b;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: color 0.2s ease, background 0.2s ease;
-    }
-    #sidebarReopenBtn:hover {
-      color: #10b981;
-    }
-    .dark #sidebarReopenBtn {
-      color: #94a3b8;
-    }
-    /* Collapsed: slim 56px strip that keeps ONLY the hamburger visible, so it can reopen */
-    aside.sticky.sidebar-collapsed {
-      width: 56px !important;
-      min-width: 56px !important;
-      padding: 16px 12px !important;
-      margin: 0 !important;
-      overflow: hidden !important;
-    }
-    /* Collapsed: hide the scroll list, keep only the header row (hamburger) */
-    aside.sticky.sidebar-collapsed .sidebar-scroll {
-      display: none !important;
-    }
-    /* Hide everything in collapsed sidebar EXCEPT the header row */
-    aside.sticky.sidebar-collapsed > :not(.menu-header-row) {
-      display: none !important;
-    }
-    /* In collapsed header row: hide the "Menu" label, centre the hamburger */
-    aside.sticky.sidebar-collapsed .menu-header-row {
-      justify-content: center !important;
-      padding-left: 0 !important;
-      padding-right: 0 !important;
-    }
-    aside.sticky.sidebar-collapsed .menu-header-row > div {
-      display: none !important;
-    }
-  }
-</style>
-
-</head>
-<body id="bodyRoot" class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 min-h-screen font-sans pb-20 md:pb-0 relative">
-<!-- Cloud Save Indicator V093 — fading floppy disk, no green box / no text -->
-<style>
-  #autoSaveIndicatorV092{
-    position:fixed; right:16px; bottom:88px; z-index:9999;
-    width:44px; height:44px; border-radius:14px;
-    display:flex; align-items:center; justify-content:center;
-    font-size:22px; line-height:1;
-    background:rgba(15,23,42,.85); color:#fff;
-    box-shadow:0 8px 24px rgba(0,0,0,.35);
-    backdrop-filter:blur(6px);
-    opacity:0; pointer-events:none;
-    transition:opacity .45s ease;
-  }
-  #autoSaveIndicatorV092.show{ opacity:1; }
-  #autoSaveIndicatorV092 .floppy{ display:inline-block; animation:sfFloppyPulse 1s ease-in-out infinite; }
-  #autoSaveIndicatorV092.done .floppy{ animation:none; }
-  @keyframes sfFloppyPulse{ 0%,100%{ opacity:.35; transform:scale(.92);} 50%{ opacity:1; transform:scale(1.08);} }
-  #autoSaveIndicatorV092.hide{ opacity:0; }
-  @media (min-width:768px){ #autoSaveIndicatorV092{ bottom:20px; } }
-</style>
-<div id="autoSaveIndicatorV092" aria-hidden="true"><span class="floppy">💾</span></div>
-
-
-    <!-- FNF Style Animated Side Vertical Stacked Text Overlay (Behind Navbar: z-30) -->
-    <div id="fnfSideBanner" class="hidden fixed right-0 top-0 bottom-0 z-30 pointer-events-none flex flex-col items-end justify-start overflow-hidden w-16 sm:w-20 opacity-95 select-none">
-        <div id="fnfBannerContent" class="fnf-scroll-text font-extrabold text-3xl sm:text-5xl text-white tracking-tight leading-none flex flex-col items-end">
-            <!-- Dynamic continuous vertical stacked letters inject here without spacing -->
-        </div>
-    </div>
-
-    <!-- Startup Loading Splash with Custom Quote -->
-    <div id="startupLoader" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-slate-950 text-white space-y-6 transition-opacity duration-700">
-        <div class="w-12 h-12 bg-brand-500 rounded-2xl flex items-center justify-center text-white text-xl font-bold shadow-lg shadow-brand-500/30 animate-bounce">
-            <i class="fa-solid fa-graduation-cap"></i>
-        </div>
-        <div class="text-center space-y-2 px-6">
-            <h2 class="text-base font-bold tracking-wider">Loading StudyForge AI Database...</h2>
-            <p id="startupVerse" class="text-sm text-slate-300 italic">"I can do all this through him who gives me strength."</p>
-            <p id="startupVerseRef" class="text-xs font-bold text-brand-500 tracking-wide">Philippians 4:13</p>
-        </div>
-        <div class="w-48 h-1 bg-slate-800 rounded-full overflow-hidden">
-            <div class="h-full bg-brand-500 animate-pulse w-3/4"></div>
-        </div>
-    </div>
-
-    <!-- Auth Modal with Login, Signup, and Import Account Tabs -->
-    <div id="authModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 backdrop-blur-md p-4">
-        <div class="glass-panel p-6 sm:p-8 rounded-3xl w-full max-w-md shadow-2xl space-y-6">
-            <div class="text-center space-y-2">
-                <div class="w-12 h-12 bg-brand-500 rounded-2xl mx-auto flex items-center justify-center text-white text-xl font-bold shadow-lg shadow-brand-500/30">
-                    <i class="fa-solid fa-graduation-cap"></i>
-                </div>
-                <h2 class="text-xl font-bold">Welcome to StudyForge</h2>
-                <p class="text-xs text-slate-400">Secure SHA-256 password authentication & IndexedDB profile storage.</p>
-            </div>
-
-            <!-- 3-Way Auth Tabs -->
-            <div class="grid grid-cols-3 gap-1.5 bg-slate-200/50 dark:bg-slate-900/50 p-1.5 rounded-2xl border border-slate-300 dark:border-slate-800">
-                <button type="button" onclick="setAuthMode('login')" id="authTabLogin" class="py-2.5 rounded-xl text-xs font-bold transition-all bg-brand-500 text-white shadow-md">Login</button>
-                <button type="button" onclick="setAuthMode('signup')" id="authTabSignup" class="py-2.5 rounded-xl text-xs font-bold transition-all text-slate-500 hover:text-slate-200">Sign Up</button>
-                <button type="button" onclick="setAuthMode('import')" id="authTabImport" class="py-2.5 rounded-xl text-xs font-bold transition-all text-slate-500 hover:text-slate-200">Import</button>
-            </div>
-
-            <!-- Login / Signup Form Container -->
-            <form id="authCredentialsForm" onsubmit="handleAuthSubmit(event)" class="space-y-4">
-                <div>
-                    <label class="block text-xs font-semibold mb-1 text-slate-500 dark:text-slate-400">Username</label>
-                    <input type="text" autocomplete="off" id="loginUser" required class="w-full px-4 py-3 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-sm focus:outline-none focus:border-brand-500">
-                </div>
-                <div>
-                    <label class="block text-xs font-semibold mb-1 text-slate-500 dark:text-slate-400">Password</label>
-                    <div class="relative">
-                        <input type="password" id="loginPass" required class="w-full px-4 py-3 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-sm focus:outline-none focus:border-brand-500 pr-10">
-                        <button type="button" onclick="togglePasswordVisibility()" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-200 text-xs">
-                            <i id="passwordEyeIcon" class="fa-solid fa-eye"></i>
-                        </button>
-                    </div>
-                </div>
-                <button type="submit" id="authSubmitBtn" class="w-full py-3 bg-brand-500 hover:bg-brand-600 text-white font-bold rounded-xl text-sm shadow-lg shadow-brand-500/20 transition-all">Login to Dashboard</button>
-            </form>
-            <div class="space-y-2">
-                <div class="flex items-center gap-3"><div class="flex-1 h-px bg-slate-200 dark:bg-slate-800"></div><span class="text-[11px] text-slate-400 font-bold">OR</span><div class="flex-1 h-px bg-slate-200 dark:bg-slate-800"></div></div>
-                <button type="button" onclick="signInWithGoogleAuthModalV092()" class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 text-slate-700 text-sm font-bold flex items-center justify-center gap-2 hover:bg-slate-50">
-                    <span class="w-6 h-6 rounded-full bg-white border flex items-center justify-center text-sm font-black text-slate-700">G</span>
-                    <span id="authGoogleBtnText">Continue with Google</span>
-                </button>
-                <p id="authGoogleStatus" class="text-[11px] text-slate-400 text-center">Use Google for Login or Sign Up — same button.</p>
-            </div>
-
-            <!-- Import Account Container (Hidden by default) -->
-            <div id="authImportContainer" class="hidden space-y-4 text-center py-2">
-                <div class="w-12 h-12 bg-blue-500/20 text-blue-500 rounded-2xl mx-auto flex items-center justify-center text-lg"><i class="fa-solid fa-file-import"></i></div>
-                <p class="text-xs text-slate-400 leading-relaxed">import your account data here and you will automatically log in to that account</p>
-                <label class="w-full py-3 bg-brand-500 hover:bg-brand-600 text-white font-bold rounded-xl text-xs shadow-lg shadow-brand-500/20 transition-all flex items-center justify-center space-x-2 cursor-pointer">
-                    <i class="fa-solid fa-upload"></i>
-                    <span>Select Backup JSON File</span>
-                    <input type="file" accept=".json" onchange="handleAccountImport(event)" class="hidden">
-                </label>
-            </div>
-        </div>
-    </div>
-
-    <!-- Mobile Slide-out Menu Drawer -->
-    <div id="mobileDrawer" class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md hidden transition-opacity">
-        <div class="absolute left-0 top-0 bottom-0 w-72 glass-panel p-6 flex flex-col space-y-4 shadow-2xl overflow-y-auto">
-            <div class="flex items-center justify-between pb-2 border-b border-slate-200 dark:border-slate-800">
-                <div class="flex items-center space-x-3">
-                    <div class="w-8 h-8 bg-brand-500 rounded-xl flex items-center justify-center text-white font-bold shadow-md">
-                        <i class="fa-solid fa-graduation-cap text-xs"></i>
-                    </div>
-                    <span class="font-extrabold text-sm tracking-wide">Menu</span>
-                </div>
- ark:bg-slate-950 text-slate-800 dark:text-slate-100 min-h-screen font-sans pb-20 md:pb-0 relative">
-<!-- Cloud Save Indicator V093 — fading floppy disk, no green box / no text -->
-<style>
-  #autoSaveIndicatorV092{
-    position:fixed; right:16px; bottom:88px; z-index:9999;
-    width:44px; height:44px; border-radius:14px;
-    display:flex; align-items:center; justify-content:center;
-    font-size:22px; line-height:1;
-    background:rgba(15,23,42,.85); color:#fff;
-    box-shadow:0 8px 24px rgba(0,0,0,.35);
-    backdrop-filter:blur(6px);
-    opacity:0; pointer-events:none;
-    transition:opacity .45s ease;
-  }
-  #autoSaveIndicatorV092.show{ opacity:1; }
-  #autoSaveIndicatorV092 .floppy{ display:inline-block; animation:sfFloppyPulse 1s ease-in-out infinite; }
-  #autoSaveIndicatorV092.done .floppy{ animation:none; }
-  @keyframes sfFloppyPulse{ 0%,100%{ opacity:.35; transform:scale(.92);} 50%{ opacity:1; transform:scale(1.08);} }
-  #autoSaveIndicatorV092.hide{ opacity:0; }
-  @media (min-width:768px){ #autoSaveIndicatorV092{ bottom:20px; } }
-</style>
-<div id="autoSaveIndicatorV092" aria-hidden="true"><span class="floppy">💾</span></div>
-
-
-    <!-- FNF Style Animated Side Vertical Stacked Text Overlay (Behind Navbar: z-30) -->
-    <div id="fnfSideBanner" class="hidden fixed right-0 top-0 bottom-0 z-30 pointer-events-none flex flex-col items-end justify-start overflow-hidden w-16 sm:w-20 opacity-95 select-none">
-        <div id="fnfBannerContent" class="fnf-scroll-text font-extrabold text-3xl sm:text-5xl text-white tracking-tight leading-none flex flex-col items-end">
-            <!-- Dynamic continuous vertical stacked letters inject here without spacing -->
-        </div>
-    </div>
-
-    <!-- Startup Loading Splash with Custom Quote -->
-    <div id="startupLoader" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-slate-950 text-white space-y-6 transition-opacity duration-700">
-        <div class="w-12 h-12 bg-brand-500 rounded-2xl flex items-center justify-center text-white text-xl font-bold shadow-lg shadow-brand-500/30 animate-bounce">
-            <i class="fa-solid fa-graduation-cap"></i>
-        </div>
-        <div class="text-center space-y-2 px-6">
-            <h2 class="text-base font-bold tracking-wider">Loading StudyForge AI Database...</h2>
-            <p id="startupVerse" class="text-sm text-slate-300 italic">"I can do all this through him who gives me strength."</p>
-            <p id="startupVerseRef" class="text-xs font-bold text-brand-500 tracking-wide">Philippians 4:13</p>
-        </div>
-        <div class="w-48 h-1 bg-slate-800 rounded-full overflow-hidden">
-            <div class="h-full bg-brand-500 animate-pulse w-3/4"></div>
-        </div>
-    </div>
-
-    <!-- Auth Modal with Login, Signup, and Import Account Tabs -->
-    <div id="authModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 backdrop-blur-md p-4">
-        <div class="glass-panel p-6 sm:p-8 rounded-3xl w-full max-w-md shadow-2xl space-y-6">
-            <div class="text-center space-y-2">
-                <div class="w-12 h-12 bg-brand-500 rounded-2xl mx-auto flex items-center justify-center text-white text-xl font-bold shadow-lg shadow-brand-500/30">
-                    <i class="fa-solid fa-graduation-cap"></i>
-                </div>
-                <h2 class="text-xl font-bold">Welcome to StudyForge</h2>
-                <p class="text-xs text-slate-400">Secure SHA-256 password authentication & IndexedDB profile storage.</p>
-            </div>
-
-            <!-- 3-Way Auth Tabs -->
-            <div class="grid grid-cols-3 gap-1.5 bg-slate-200/50 dark:bg-slate-900/50 p-1.5 rounded-2xl border border-slate-300 dark:border-slate-800">
-                <button type="button" onclick="setAuthMode('login')" id="authTabLogin" class="py-2.5 rounded-xl text-xs font-bold transition-all bg-brand-500 text-white shadow-md">Login</button>
-                <button type="button" onclick="setAuthMode('signup')" id="authTabSignup" class="py-2.5 rounded-xl text-xs font-bold transition-all text-slate-500 hover:text-slate-200">Sign Up</button>
-                <button type="button" onclick="setAuthMode('import')" id="authTabImport" class="py-2.5 rounded-xl text-xs font-bold transition-all text-slate-500 hover:text-slate-200">Import</button>
-            </div>
-
-            <!-- Login / Signup Form Container -->
-            <form id="authCredentialsForm" onsubmit="handleAuthSubmit(event)" class="space-y-4">
-                <div>
-                    <label class="block text-xs font-semibold mb-1 text-slate-500 dark:text-slate-400">Username</label>
-                    <input type="text" autocomplete="off" id="loginUser" required class="w-full px-4 py-3 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-sm focus:outline-none focus:border-brand-500">
-                </div>
-                <div>
-                    <label class="block text-xs font-semibold mb-1 text-slate-500 dark:text-slate-400">Password</label>
-                    <div class="relative">
-                        <input type="password" id="loginPass" required class="w-full px-4 py-3 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-sm focus:outline-none focus:border-brand-500 pr-10">
-                        <button type="button" onclick="togglePasswordVisibility()" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-200 text-xs">
-                            <i id="passwordEyeIcon" class="fa-solid fa-eye"></i>
-                        </button>
-                    </div>
-                </div>
-                <button type="submit" id="authSubmitBtn" class="w-full py-3 bg-brand-500 hover:bg-brand-600 text-white font-bold rounded-xl text-sm shadow-lg shadow-brand-500/20 transition-all">Login to Dashboard</button>
-            </form>
-            <div class="space-y-2">
-                <div class="flex items-center gap-3"><div class="flex-1 h-px bg-slate-200 dark:bg-slate-800"></div><span class="text-[11px] text-slate-400 font-bold">OR</span><div class="flex-1 h-px bg-slate-200 dark:bg-slate-800"></div></div>
-                <button type="button" onclick="signInWithGoogleAuthModalV092()" class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 text-slate-700 text-sm font-bold flex items-center justify-center gap-2 hover:bg-slate-50">
-                    <span class="w-6 h-6 rounded-full bg-white border flex items-center justify-center text-sm font-black text-slate-700">G</span>
-                    <span id="authGoogleBtnText">Continue with Google</span>
-                </button>
-                <p id="authGoogleStatus" class="text-[11px] text-slate-400 text-center">Use Google for Login or Sign Up — same button.</p>
-            </div>
-
-            <!-- Import Account Container (Hidden by default) -->
-            <div id="authImportContainer" class="hidden space-y-4 text-center py-2">
-                <div class="w-12 h-12 bg-blue-500/20 text-blue-500 rounded-2xl mx-auto flex items-center justify-center text-lg"><i class="fa-solid fa-file-import"></i></div>
-                <p class="text-xs text-slate-400 leading-relaxed">import your account data here and you will automatically log in to that account</p>
-                <label class="w-full py-3 bg-brand-500 hover:bg-brand-600 text-white font-bold rounded-xl text-xs shadow-lg shadow-brand-500/20 transition-all flex items-center justify-center space-x-2 cursor-pointer">
-                    <i class="fa-solid fa-upload"></i>
-                    <span>Select Backup JSON File</span>
-                    <input type="file" accept=".json" onchange="handleAccountImport(event)" class="hidden">
-                </label>
-            </div>
-        </div>
-    </div>
-
-    <!-- Mobile Slide-out Menu Drawer -->
-    <div id="mobileDrawer" class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md hidden transition-opacity">
-        <div class="absolute left-0 top-0 bottom-0 w-72 glass-panel p-6 flex flex-col space-y-4 shadow-2xl overflow-y-auto">
-            <div class="flex items-center justify-between pb-2 border-b border-slate-200 dark:border-slate-800">
-                <div class="flex items-center space-x-3">
-                    <div class="w-8 h-8 bg-brand-500 rounded-xl flex items-center justify-center text-white font-bold shadow-md">
-                        <i class="fa-solid fa-graduation-cap text-xs"></i>
-                    </div>
-                    <span class="font-extrabold text-sm tracking-wide">Menu</span>
-                </div>
-                <button onclick="toggleMobileDrawer()" class="w-8 h-8 rounded-xl glass-panel flex items-center justify-center text-slate-400 hover:text-white">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
-            </div>
-
             <div class="text-[10px] font-bold text-slate-400 uppercase tracking-widest px-1">Navigation</div>
             <button onclick="switchTabMobile('overview')" class="w-full px-4 py-3 rounded-xl font-semibold text-xs transition-all text-slate-600 dark:text-slate-300 hover:bg-white/40 dark:hover:bg-slate-800/40 flex items-center space-x-3">
                 <i class="fa-solid fa-house w-5 text-center text-sm"></i><span>Overview</span>
@@ -1158,7 +884,11 @@
                                 </select>
                             </div>
 
-                            <button onclick="triggerPreGenFlow('quiz')" class="w-full py-3.5 bg-brand-500 hover:bg-brand-600 text-white font-bold rounded-2xl text-xs shadow-lg shadow-brand-500/20 transition-all">Start Quiz Challenge</button>
+                            <div id="quizContinueBar" class="hidden flex gap-2 mb-2">
+                                <button onclick="continueQuiz()" class="flex-1 py-3 bg-emerald-500 hover:bg-emerald-600 text-white font-bold rounded-xl text-xs">Continue Quiz</button>
+                                <button onclick="resetQuizProgress()" class="px-4 py-3 bg-slate-500 text-white font-bold rounded-xl text-xs">Reset</button>
+                            </div>
+                            <button onclick="openQuizModePopup()" id="startQuizMainBtn" class="w-full py-3.5 bg-brand-500 hover:bg-brand-600 text-white font-bold rounded-2xl text-xs shadow-lg shadow-brand-500/20 transition-all">Start Quiz Challenge</button>
                         </div>
 
                         <div id="quizLoadingContainer" class="hidden space-y-4 py-8">
@@ -1206,6 +936,12 @@
                             </div>
                             <p id="finalQuizScore" class="text-xs font-semibold text-amber-500">+150 Coins & +250 XP Earned</p>
                             <button onclick="resetQuiz()" class="w-full py-3 bg-brand-500 hover:bg-brand-600 text-white font-bold rounded-2xl text-xs transition-all">Take Another Quiz</button>
+                            <button onclick="showQuizReview()" class="w-full py-3 bg-slate-600 hover:bg-slate-700 text-white font-bold rounded-2xl text-xs transition-all">Review Answers</button>
+                        </div>
+                        <div id="quizReviewContainer" class="hidden space-y-4 py-4 text-left">
+                            <div class="flex justify-between items-center"><h3 class="text-lg font-bold">Review</h3><button onclick="hideQuizReview()" class="text-xs text-slate-400">Close</button></div>
+                            <div id="quizReviewList" class="space-y-3 max-h-96 overflow-y-auto"></div>
+                            <button onclick="toggleCorrectAnswers()" id="showCorrectBtn" class="w-full py-2.5 bg-amber-500 hover:bg-amber-600 text-white font-bold rounded-xl text-xs">Show Correct Answers</button>
                         </div>
                     </div>
                 </div>
@@ -1796,6 +1532,12 @@
                         <p id="examScoreText" class="text-2xl font-black text-brand-500">0%</p>
                         <p id="examScoreDetail" class="text-xs text-slate-400"></p>
                         <button onclick="resetExam()" class="w-full py-3 bg-brand-500 hover:bg-brand-600 text-white font-bold rounded-2xl text-xs">Take Another Exam</button>
+                        <button onclick="showExamReview()" class="w-full py-3 bg-slate-600 hover:bg-slate-700 text-white font-bold rounded-2xl text-xs">Review Answers</button>
+                    </div>
+                    <div id="examReviewContainer" class="hidden glass-panel p-6 rounded-3xl max-w-xl mx-auto space-y-4 text-left">
+                        <div class="flex justify-between items-center"><h3 class="font-bold">Exam Review</h3><button onclick="document.getElementById('examReviewContainer').classList.add('hidden')" class="text-xs text-slate-400">Close</button></div>
+                        <div id="examReviewList" class="space-y-3 max-h-96 overflow-y-auto"></div>
+                        <button onclick="toggleExamCorrect()" id="examShowCorrectBtn" class="w-full py-2.5 bg-amber-500 text-white font-bold rounded-xl text-xs">Show Correct Answers</button>
                     </div>
                 </div>
 <div id="content-leaderboard" class="hidden space-y-6"><div class="glass-panel p-6 sm:p-8 rounded-3xl shadow-xl space-y-4"><h3 class="text-lg font-bold">🏆 Leaderboard</h3><p class="text-xs text-slate-400">Sorting: Grade Level → Average Score → Older Learner. Exception: If Grade 1 avg is >70 more than Grade 2 avg, Grade 1 wins.</p><div class="flex gap-2"><input id="friendSearchInput" type="text" placeholder="Search username to add friend..." class="flex-1 px-3 py-2 rounded-xl border text-xs bg-white dark:bg-slate-900"><button onclick="sendFriendRequestV092()" class="px-4 py-2 rounded-xl bg-brand-500 text-white text-xs font-bold">Send Request</button></div><p id="friendStatus" class="text-[11px] text-slate-400"></p><div class="space-y-2"><h4 class="font-bold text-xs">Friend Requests</h4><div id="friendRequestsList" class="space-y-2"><p class="text-[11px] text-slate-400">No requests.</p></div></div><div class="space-y-2"><h4 class="font-bold text-xs">Friends</h4><div id="friendsListV092" class="space-y-2"></div></div><div id="leaderboardList" class="space-y-2"></div><p class="text-[11px] text-slate-400">Your rank: <b id="myLeaderboardRank">-</b></p></div></div>
@@ -4563,6 +4305,34 @@ Rules:
             else if (pendingPreGenType === 'quiz') startAiQuiz();
         }
 
+        function _sfRepairJson(src) {
+            // V1.17.13: repair AI JSON that is cut off (token limit) or has raw line breaks inside strings
+            let out = '', inStr = false, esc = false; const stack = []; let safeLen = -1, safeStack = [];
+            for (let i = 0; i < src.length; i++) {
+                const c = src[i];
+                if (inStr) {
+                    if (esc) { out += c; esc = false; }
+                    else if (c === '\\') { out += c; esc = true; }
+                    else if (c === '"') { out += c; inStr = false; }
+                    else if (c === '\n') out += '\\n';
+                    else if (c === '\r') { /* skip */ }
+                    else if (c === '\t') out += '\\t';
+                    else out += c;
+                    continue;
+                }
+                if (c === '"') { inStr = true; out += c; }
+                else if (c === '{' || c === '[') { stack.push(c); out += c; }
+                else if (c === '}' || c === ']') { stack.pop(); out += c; if (stack.length <= 2) { safeLen = out.length; safeStack = stack.slice(); } if (!stack.length) break; }
+                else out += c;
+            }
+            if (inStr || stack.length) {
+                if (safeLen < 0) throw new Error('Cannot repair truncated JSON');
+                out = out.slice(0, safeLen).replace(/,\s*$/, '');
+                for (let k = safeStack.length - 1; k >= 0; k--) out += (safeStack[k] === '{' ? '}' : ']');
+            }
+            return out.replace(/,\s*([\]}])/g, '$1');
+        }
+
         function extractJson(text) {
             if (!text || typeof text !== 'string') {
                 throw new Error("No valid response text to parse as JSON");
@@ -4587,7 +4357,7 @@ Rules:
             // Prefer array (most of our prompts ask for arrays)
             const arrayStart = cleaned.indexOf('[');
             const arrayEnd = cleaned.lastIndexOf(']');
-            if (arrayStart !== -1 && arrayEnd > arrayStart) {
+            if (arrayStart !== -1 && arrayEnd > arrayStart && !(cleaned.indexOf('{') !== -1 && cleaned.indexOf('{') < arrayStart)) {
                 let candidate = cleaned.slice(arrayStart, arrayEnd + 1);
                 // Remove trailing commas before ] or }
                 candidate = candidate.replace(/,\s*([\]}])/g, '$1');
@@ -4609,6 +4379,7 @@ Rules:
                 } catch (_) { /* continue */ }
             }
 
+            try { const _st = cleaned.search(/[\[{]/); if (_st !== -1) { const _fixed = _sfRepairJson(cleaned.slice(_st)); JSON.parse(_fixed); return _fixed; } } catch (_) { /* give up below */ }
             throw new Error("No valid JSON array or object found in AI response");
         }
 
@@ -8415,12 +8186,17 @@ function _sfParseExactExamQuestions(fullText) {
     _raw = _raw.replace(/\s+(?=\d{1,3}[\.\)]\s+[A-Z\(])/g, '\n');
     _raw = _raw.replace(/\s+(?=[A-Ea-e][\.\\)]\s+[^\s])/g, '\n');
   }
+  // V1.17.13: PDFs sometimes glue the next option letter onto the previous word ("plastikB. Pengelolaan"). Split those.
+  _raw = _raw.replace(/([a-z0-9\)\.…!?])([B-E])\.\s+(?=[A-Z0-9"“(])/g, '$1\n$2. ');
+  // V1.17.13: a shared reading passage ("Stimulus Perhatikan kutipan teks berikut! ...") must start its own line, so it is never glued onto the last option of the question before it.
+  _raw = _raw.replace(/(\S+)(\s+)(?=Stimulus\b|(?:Perhatikan(?:lah)?|Cermati(?:lah)?|Simak(?:lah)?|Bacalah)\s+(?:kutipan|teks|bacaan|wacana|paragraf|puisi|cerpen|artikel|berita|dialog|gambar|tabel|grafik|diagram|data|infografis)\b)/g, (m, prev) => /^\d{1,3}[\.\)]$/.test(prev) ? m : prev + '\n');
   const lines = _raw.split(/\r?\n/);
   const keyMap = {}; // qNum -> letter index
   const keyRe = /(\d{1,3})\s*[\.\)\:\-]\s*([A-Ea-e])/g;
   let inKey = false, section = 'mc', _stoppedAtKey = false;
   const blocks = []; // {num, section, textLines, options:[{letter,text}], optLines}
   let cur = null;
+  let _collect = false, _stimBuf = [], _stimRange = null, _activeStim = null, _stimFresh = false, _lastNum = 0;
   function flush() { if (cur) blocks.push(cur); cur = null; }
   function clean(s) { return String(s || '').replace(/\s+/g, ' ').trim(); }
   for (let raw of lines) {
@@ -8452,6 +8228,25 @@ function _sfParseExactExamQuestions(fullText) {
       if (found) continue;
       if (/^(soal|essay|esai|uraian|bagian|part|section)\b/.test(low)) inKey = false; else continue;
     }
+    // V1.17.13: reading passage / stimulus shared by one or more questions. Never an option, never part of a question stem.
+    const _isStimWord = /^stimulus\b/i.test(line);
+    const _isStimIntro = /^(?:perhatikan(?:lah)?|cermati(?:lah)?|simak(?:lah)?|bacalah)\s+(?:kutipan|teks|bacaan|wacana|paragraf|puisi|cerpen|artikel|berita|dialog|gambar|tabel|grafik|diagram|data|infografis)\b/i.test(line);
+    if (_isStimWord || (_isStimIntro && !_collect && (!cur || cur.options.length >= 2))) {
+      flush(); _collect = true; _stimBuf = []; _stimRange = null; _activeStim = null;
+      const _rest = line.replace(/^stimulus\b[\s:\-–—]*/i, '').replace(/^(?:untuk\s+)?(?:soal\s+)?nomor\s*\d{1,3}\s*(?:-|–|—|sampai(?:\s+dengan)?|s\.?d\.?|hingga|dan)\s*(?:nomor\s*)?\d{1,3}\s*[:.\-–—]?\s*/i, '').trim();
+      if (_rest) _stimBuf.push(_rest);
+      const _rg = line.match(/nomor\s*(\d{1,3})\s*(?:-|–|—|sampai(?:\s+dengan)?|s\.?d\.?|hingga|dan)\s*(?:nomor\s*)?(\d{1,3})/i);
+      if (_rg) _stimRange = [parseInt(_rg[1], 10), parseInt(_rg[2], 10)];
+      continue;
+    }
+    if (_collect) {
+      const _qm0 = line.match(/^(?:soal|no\.?|nomor|question)\s*(\d{1,3})[\.\\)\:\-]\s+(.+)$/i) || line.match(/^(\d{1,3})[\.\\)\:\-]\s+(.+)$/);
+      const _n0 = _qm0 ? parseInt(_qm0[1], 10) : NaN;
+      const _expect = _stimRange ? _stimRange[0] : (_lastNum + 1);
+      if (_qm0 && (_n0 === _expect || (!_lastNum && !_stimRange))) {
+        _collect = false; _activeStim = clean(_stimBuf.join(' ')); _stimFresh = true;
+      } else { _stimBuf.push(line); continue; }
+    }
     // Section headings
     if (/soal uraian|soal esai|\(esai\)|\(uraian\)|^(soal\s*)?(essay|esai|uraian)\b/.test(low) || /^bagian.*(essay|esai|uraian)/.test(low)) { section = 'essay'; flush(); continue; }
     if (/pilihan\s*ganda|multiple\s*choice|soal\s*pg\b/.test(low)) { section = 'mc'; flush(); continue; }
@@ -8466,7 +8261,15 @@ function _sfParseExactExamQuestions(fullText) {
     if (cur && optSplit && !/^\d+[\.\)]/.test(line)) { cur.options.push({ letter: optSplit[1].toUpperCase(), text: clean(optSplit[2]) }); continue; }
     // New numbered question
     const qm = line.match(/^(?:soal|no\.?|nomor|question)\s*(\d{1,3})[\.\\)\:\-]\s+(.+)$/i) || line.match(/^(\d{1,3})[\.\\)\:\-]\s+(.+)$/);
-    if (qm) { const _qn = qm[1] || qm[3]; const _qt = qm[2] || qm[4]; if (_qn && _qt && clean(_qt).length >= 3) { flush(); cur = { num: parseInt(_qn, 10), section: section, textLines: [clean(_qt)], options: [] }; continue; } }
+    if (qm) { const _qn = qm[1] || qm[3]; const _qt = qm[2] || qm[4]; if (_qn && _qt && clean(_qt).length >= 3) { flush(); const _nq = parseInt(_qn, 10); _lastNum = _nq;
+      let _ps = null;
+      if (_activeStim) {
+        if (_stimRange) { if (_nq >= _stimRange[0] && _nq <= _stimRange[1]) _ps = _activeStim; else _activeStim = null; }
+        else if (_stimFresh || /\b(?:teks|kutipan|bacaan|wacana|paragraf|puisi|cerpen|artikel|berita|dialog|gambar|tabel|grafik|diagram|data|infografis|stimulus)\b[^.?!]*\b(?:tersebut|di atas|berikut|itu)\b|\b(?:pada|dalam|menurut|berdasarkan|dengan|dari|sesuai|isi)\s+(?:teks|kutipan|bacaan|wacana|paragraf|gambar|tabel|grafik|diagram|data)\b/i.test(_qt)) _ps = _activeStim;
+        else _activeStim = null;
+      }
+      _stimFresh = false;
+      cur = { num: _nq, section: section, textLines: [clean(_qt)], options: [], passage: _ps }; continue; } }
     // Continuation: after options started, a wrapped line belongs to the last option (e.g. option D wrapped over 2 lines), not to the question stem.
     if (cur) { if (cur.options.length) cur.options[cur.options.length - 1].text = clean(cur.options[cur.options.length - 1].text + ' ' + line); else cur.textLines.push(line); }
   }
@@ -8479,15 +8282,70 @@ function _sfParseExactExamQuestions(fullText) {
       const opts = b.options.map(o => o.text);
       let correct = keyMap[b.num];
       if (!Number.isFinite(correct)) correct = 0; // no key found: default A, user can still see it is from file
-      out.push({ type: 'mc', question: qtext, options: opts, correct: correct, _exactNoKey: !Number.isFinite(keyMap[b.num]) });
+      out.push({ type: 'mc', question: qtext, options: opts, correct: correct, _exactNoKey: !Number.isFinite(keyMap[b.num]), passage: b.passage || undefined });
     } else if (b.section === 'essay') {
-      out.push({ type: 'essay', question: qtext, correct: '' });
+      out.push({ type: 'essay', question: qtext, correct: '', passage: b.passage || undefined });
     } else if (b.section === 'tf') {
       const isTrue = /^(benar|true)\b/i.test(qtext) || /kunci.*benar/i.test(qtext);
       out.push({ type: 'tf', question: qtext, options: ['True', 'False'], correct: isTrue ? 0 : 1 });
     }
   });
-  return out;
+  return _sfSanitizeExamQs(out);
+}
+/* V1.17.13 Safety net for questions from ANY source (direct file reading or AI JSON):
+   - a reading passage glued onto an option is cut off and moved to the next question as its passage
+   - two options on one line ("A. x B. y") are split into separate options */
+function _sfSanitizeExamQs(list) {
+  const arr = Array.isArray(list) ? list : [];
+  const STIM = /(?:^|\s)(Stimulus\b|(?:Perhatikan(?:lah)?|Cermati(?:lah)?|Simak(?:lah)?|Bacalah)\s+(?:kutipan|teks|bacaan|wacana|paragraf|puisi|cerpen|artikel|berita|dialog|gambar|tabel|grafik|diagram|data|infografis)\b)/;
+  const tidy = (t) => String(t == null ? '' : t).replace(/\s+/g, ' ').trim();
+  let carry = null;
+  const cutStim = (txt) => {
+    const t = tidy(txt); const m = STIM.exec(t);
+    if (!m) return [t, null];
+    const idx = m.index + (m[0].length - m[1].length);
+    const tail = t.slice(idx).replace(/^Stimulus\b[\s:\-–—]*/i, '').trim();
+    return [t.slice(0, idx).trim(), tail || null];
+  };
+  arr.forEach(q => {
+    if (!q) return;
+    if (carry && !q.passage) { q.passage = carry; }
+    carry = null;
+    if (q.passage) q.passage = tidy(q.passage).replace(/^Stimulus\b[\s:\-–—]*/i, '');
+    if (!q.passage) delete q.passage;
+    // explicit "Stimulus" word glued into the stem: keep the stem, hand the passage to the next question
+    const _sm = /\s+Stimulus\b/.exec(String(q.question || ''));
+    if (_sm && _sm.index >= 8) { const [h, tl] = cutStim(q.question); if (tl && tl.length > 40) { q.question = h; carry = tl; } }
+    if ((q.type === 'mc' || q.type === 'complex') && Array.isArray(q.options)) {
+      const out = [];
+      q.options.forEach(o => {
+        let t = tidy(o);
+        const [h, tl] = cutStim(t);
+        if (tl) { t = h; carry = tl; }
+        let guard = 0;
+        while (t && guard++ < 4) {
+          const nextL = 'ABCDE'[out.length + 1];
+          if (!nextL) break;
+          const mm = new RegExp('([a-z0-9\\)\\.…!?])\\s*' + nextL + '[\\.\\)]\\s+(?=[A-Z0-9"“(])').exec(t);
+          if (!mm) break;
+          out.push(t.slice(0, mm.index + 1).trim());
+          t = t.slice(mm.index + mm[0].length).trim();
+        }
+        if (t) out.push(t);
+      });
+      // an unmarked passage stuck to the last option: very long option -> cut at the first sentence end
+      if (out.length >= 3) {
+        const last = out[out.length - 1];
+        if (last.length > 400) {
+          const m2 = /^([\s\S]{15,200}?[.!?…])\s+(?=[A-Z"“])/.exec(last);
+          if (m2 && last.length - m2[0].length > 150) { out[out.length - 1] = m2[1]; carry = last.slice(m2[0].length).trim(); }
+        }
+      }
+      if (out.length >= 2) q.options = out;
+      if (q.type === 'mc' && Number.isFinite(q.correct) && q.correct >= q.options.length) q.correct = 0;
+    }
+  });
+  return arr;
 }
 async function confirmExamUnderstand() {
   const modal = document.getElementById('examExplainModal');
@@ -8513,17 +8371,18 @@ async function confirmExamUnderstand() {
     // V1.17.5 Exact mode: no AI call at all.
     if (window._sfExam.mode === 'custom' && window._sfExam.customExact) {
       const full = (typeof materials !== 'undefined' ? materials : []).map(m => (m.content || '')).join('\n\n');
-      const parsed = _sfParseExactExamQuestions(full);
+      let parsed = _sfParseExactExamQuestions(full);
       const need = {}; _sel.forEach(m => { need[m.type] = m.count; });
       const have = {}; parsed.forEach(q => { have[q.type] = (have[q.type] || 0) + 1; });
       const missing = _sel.filter(m => (have[m.type] || 0) < m.count).map(m => m.label + ': found ' + (have[m.type] || 0) + ', you asked for ' + m.count).join(' | ');
       if (missing) {
         // V1.17.9: direct reading found too few — let the AI convert YOUR file into JSON.
         // The teacher never writes JSON. The AI reads the normal questions and returns them verbatim as JSON.
+        let _aiQs = []; let _recovered = false;
         try {
           const _needAll = {}; _sel.forEach(m => { _needAll[m.type] = m.count; });
           const _normType = (t) => { const s = String(t || '').toLowerCase().replace(/[^a-z]/g, ''); if (['mc','multiplechoice','pilihanganda','soalpilihanganda','multiplechoicequestion'].includes(s)) return 'mc'; if (['essay','esai','uraian','soalessay','soalesai','soaluraian'].includes(s)) return 'essay'; if (['tf','truefalse','benarsalah'].includes(s)) return 'tf'; if (s.includes('match')) return 'matching'; if (s.includes('short')) return 'short'; if (s.includes('complex')) return 'complex'; return s || 'mc'; };
-          const _normQs = (arr) => (arr || []).map(q => { if (!q || !q.question) return null; const type = _normType(q.type); let correct = q.correct; if (typeof correct === 'string' && /^[A-Ea-e]$/.test(correct.trim())) correct = 'ABCDE'.indexOf(correct.trim().toUpperCase()); if (typeof correct === 'string' && Array.isArray(q.options)) { const _ix = q.options.findIndex(o => String(o).trim().toLowerCase() === correct.trim().toLowerCase()); if (_ix >= 0) correct = _ix; } if (!Number.isFinite(correct) && Array.isArray(correct)) correct = correct[0]; if (!Number.isFinite(correct)) correct = (type === 'mc' || type === 'tf') ? 0 : ''; return { type, question: String(q.question).trim(), options: q.options || (type === 'tf' ? ['True','False'] : undefined), left: q.left, right: q.right, correct }; }).filter(Boolean);
+          const _normQs = (arr) => (arr || []).map(q => { if (!q || !q.question) return null; const type = _normType(q.type); let correct = q.correct; if (typeof correct === 'string' && /^[A-Ea-e]$/.test(correct.trim())) correct = 'ABCDE'.indexOf(correct.trim().toUpperCase()); if (typeof correct === 'string' && Array.isArray(q.options)) { const _ix = q.options.findIndex(o => String(o).trim().toLowerCase() === correct.trim().toLowerCase()); if (_ix >= 0) correct = _ix; } if (!Number.isFinite(correct) && Array.isArray(correct)) correct = correct[0]; if (!Number.isFinite(correct)) correct = (type === 'mc' || type === 'tf') ? 0 : ''; return { type, question: String(q.question).trim(), options: q.options || (type === 'tf' ? ['True','False'] : undefined), left: q.left, right: q.right, correct, passage: q.passage ? String(q.passage).trim() : undefined }; }).filter(Boolean);
           // Chunk 1: MC (25 is too long to bundle with essays in one AI reply - it gets cut off)
           let _allAi = [];
           const _chunks = [];
@@ -8531,17 +8390,27 @@ async function confirmExamUnderstand() {
           if (_needAll.essay) _chunks.push({ type: 'essay', count: _needAll.essay, shape: '{"type":"essay","question":"...exact...","correct":""}' });
           if (!_chunks.length) _chunks.push({ type: 'mc', count: 10, shape: '{"type":"mc","question":"...exact...","options":["...","...","...","..."],"correct":0}' });
           for (const _ch of _chunks) {
-            const _extractPrompt = 'Copy ONLY the ' + _ch.type.toUpperCase() + ' questions EXACTLY as written in the materials below. Do NOT reword, do NOT invent new questions, do NOT change options. Keep the teacher\'s exact wording, exact options, exact order. If a question has an answer key in the materials, use that exact answer as "correct". If there is no key, use your best answer. YOUR ENTIRE RESPONSE MUST BE EXACTLY ONE VALID JSON OBJECT. No markdown, no code fences, no explanation, no text before { and none after }. Start with { and end with }.\n\nReturn this shape: {"questions":[' + _ch.shape + ']}\n\nYou must return EXACTLY ' + _ch.count + ' ' + _ch.type + ' questions. For "mc", correct is the index (0=A, 1=B, 2=C, 3=D). For "essay", correct is "" unless the file gives an answer.\n\nMaterials (teacher\'s file, normal questions, NOT JSON):\n' + full.slice(0, 12000);
+            const _extractPrompt = 'Copy ONLY the ' + _ch.type.toUpperCase() + ' questions EXACTLY as written in the materials below. Do NOT reword, do NOT invent new questions, do NOT change options. Keep the teacher\'s exact wording, exact options, exact order. If several questions share one reading passage or stimulus (for example a text that starts with "Stimulus" or "Perhatikan kutipan teks berikut!"), put that passage ONLY in an optional "passage" string field of each of those questions. NEVER put a passage inside "question" or inside any option. Each option must contain only that single option\'s own text; if two options sit on one line (like "A. x B. y"), split them into separate options. If a question has an answer key in the materials, use that exact answer as "correct". If there is no key, use your best answer. YOUR ENTIRE RESPONSE MUST BE EXACTLY ONE VALID JSON OBJECT. No markdown, no code fences, no explanation, no text before { and none after }. Start with { and end with }.\n\nReturn this shape: {"questions":[' + _ch.shape + ']}\n\nYou must return EXACTLY ' + _ch.count + ' ' + _ch.type + ' questions. For "mc", correct is the index (0=A, 1=B, 2=C, 3=D). For "essay", correct is "" unless the file gives an answer.\n\nMaterials (teacher\'s file, normal questions, NOT JSON):\n' + full.slice(0, 24000);
             const _res = await callGeminiApi(_extractPrompt, null, null, { requireJson: true });
             let _data = null; try { _data = parseAiJson(_res.text); } catch (_) { _data = null; }
             let _part = (_data && Array.isArray(_data.questions)) ? _data.questions : [];
             if (!_part.length && _res.text) { _part = _sfParseExactExamQuestions(_res.text); }
             _allAi = _allAi.concat(_normQs(_part));
           }
-          let _aiQs = _allAi.filter(q => q && q.question && String(q.question).trim().length >= 5);
+          _aiQs = _allAi.filter(q => q && q.question && String(q.question).trim().length >= 5);
         } catch (_aiErr) { console.warn('AI extract failed', _aiErr); }
+        // V1.17.13: the AI-extracted questions used to be thrown away. Use them now (per type, whichever source found more).
+        if (_aiQs.length) {
+          const _aiClean = _sfSanitizeExamQs(_aiQs);
+          const _cnt = (arr) => { const c = {}; arr.forEach(q => { c[q.type] = (c[q.type] || 0) + 1; }); return c; };
+          const _cp = _cnt(parsed), _ca = _cnt(_aiClean);
+          let _merged = [];
+          Array.from(new Set([...Object.keys(_cp), ...Object.keys(_ca)])).forEach(t => { _merged = _merged.concat(((_ca[t] || 0) > (_cp[t] || 0) ? _aiClean : parsed).filter(q => q.type === t)); });
+          const _cm = _cnt(_merged);
+          if (!_sel.some(m => (_cm[m.type] || 0) < m.count)) { parsed = _merged; _recovered = true; }
+        }
         const _preview = String(full || '').replace(/\s+/g, ' ').trim().slice(0, 600);
-        throw new Error('Exact mode found too few questions in your file — ' + missing + '. What the app could actually read from your file starts like this: "' + (_preview || '(EMPTY — the file may be a scanned image / photo, or its text did not upload. Try a text Word/PDF, or use Materials > OCR.)') + '". Tip: number every question (1. 2. 3.), put each MC option on its own line starting A. B. C. D., and add a Kunci Jawaban section like "1. B  2. A". Essay questions need an Essay / Esai / Uraian heading.');
+        if (!_recovered) throw new Error('Exact mode found too few questions in your file — ' + missing + '. What the app could actually read from your file starts like this: "' + (_preview || '(EMPTY — the file may be a scanned image / photo, or its text did not upload. Try a text Word/PDF, or use Materials > OCR.)') + '". Tip: number every question (1. 2. 3.), put each MC option on its own line starting A. B. C. D., and add a Kunci Jawaban section like "1. B  2. A". Essay questions need an Essay / Esai / Uraian heading.');
       }
       const _take = {}; let qs = parsed.filter(q => { _take[q.type] = (_take[q.type] || 0) + 1; return _take[q.type] <= (need[q.type] || 0); });
       const _order = { mc: 0, complex: 1, tf: 2, matching: 3, short: 4, essay: 5 };
@@ -8608,6 +8477,7 @@ Rules:
 - For matching: left and right arrays must be the same length (3–5 items). The "right" array order does not have to match the left order — the "correct" array maps left index to right index.
 - For complex, correct is an array of indices.
 - Keep language the same as the materials.
+- If a question needs a reading passage or quoted text, put it in an optional "passage" string field. NEVER put a passage inside "question" or inside an option. Each option is only its own short answer text.
 - If a question or answer would benefit from a visual (diagram, photo, chart), add an optional "imageQuery" string with a short descriptive search term (e.g. "photosynthesis diagram", "triangle area formula"). Do NOT generate images yourself; just the query. Prefer real educational images.
 
 Materials:
@@ -8616,6 +8486,7 @@ ${mats}`;
     const res = await callGeminiApi(prompt);
     const data = parseAiJson(res.text);
     let qs = Array.isArray(data.questions) ? data.questions : [];
+    qs = _sfSanitizeExamQs(qs);
     if (window._sfExam.mode === 'custom' && Array.isArray(window._sfExam.customTypes)) { qs = qs.filter(q => window._sfExam.customTypes.includes(q.type)); const _limits = {}; _sfExamSelectedTypes().forEach(m => { _limits[m.type] = m.count; }); const _seen = {}; qs = qs.filter(q => { _seen[q.type] = (_seen[q.type] || 0) + 1; return _seen[q.type] <= (_limits[q.type] ?? 50); }); }
 
     // Filter out nonsense / empty questions
@@ -8818,6 +8689,7 @@ function renderExamQuestion() {
 
   const saved = window._sfExam.answers[idx];
   let html = `<div class="text-[0.75em] font-bold text-brand-500 uppercase tracking-widest">${q.type || 'Question'}</div>`;
+  if (q.passage) html += `<div class="rounded-xl border border-brand-500/30 bg-brand-500/5 p-3 max-h-56 overflow-y-auto text-[0.95em] leading-relaxed"><div class="text-[0.75em] font-bold text-slate-400 mb-1">Passage</div>${escapeHtml(q.passage)}</div>`;
   html += `<h4 class="font-bold text-[1.15em] leading-relaxed">${escapeHtml(q.question || '')}</h4>`;
   if (q.imageQuery) {
     const imgUrl = 'https://picsum.photos/seed/' + encodeURIComponent(q.imageQuery.replace(/\s+/g,'-')) + '/400/300';
@@ -9141,6 +9013,160 @@ function resetExam() {
   };
 })();
 </script>
+
+<!-- Quiz Mode Popup + Review + Progress -->
+<div id="quizModePopup" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 backdrop-blur-md p-4">
+  <div class="glass-panel p-6 sm:p-8 rounded-3xl w-full max-w-sm shadow-2xl space-y-5 text-center">
+    <h3 class="font-bold text-lg">Choose Quiz Mode</h3>
+    <p class="text-xs text-slate-400">Select how you want to take the quiz</p>
+    <div class="grid grid-cols-1 gap-3">
+      <button onclick="chooseQuizModeAndStart('test')" class="py-3.5 bg-brand-500 hover:bg-brand-600 text-white font-bold rounded-2xl text-sm">Test — No Hints</button>
+      <button onclick="chooseQuizModeAndStart('practice')" class="py-3.5 bg-amber-500 hover:bg-amber-600 text-white font-bold rounded-2xl text-sm">Practice — With Hints</button>
+    </div>
+    <button onclick="closeQuizModePopup()" class="text-xs text-slate-400 hover:text-slate-200">Cancel</button>
+  </div>
+</div>
+
+<script>
+function openQuizModePopup() {
+  const p = document.getElementById('quizModePopup');
+  if (p) p.classList.remove('hidden');
+}
+function closeQuizModePopup() {
+  const p = document.getElementById('quizModePopup');
+  if (p) p.classList.add('hidden');
+}
+function chooseQuizModeAndStart(mode) {
+  window._sfQuizMode = mode;
+  closeQuizModePopup();
+  if (typeof pendingPreGenType !== 'undefined') pendingPreGenType = 'quiz';
+  window.pendingPreGenType = 'quiz';
+  const start = document.getElementById('quizStartContainer');
+  const loading = document.getElementById('quizLoadingContainer');
+  if (start) start.classList.add('hidden');
+  if (loading) loading.classList.remove('hidden');
+  if (typeof startAiQuiz === 'function') {
+    startAiQuiz();
+  } else {
+    alert('Could not start quiz.');
+  }
+}
+
+window._quizReviewShowCorrect = false;
+function showQuizReview() {
+  const list = document.getElementById('quizReviewList');
+  const cont = document.getElementById('quizReviewContainer');
+  const result = document.getElementById('quizResultContainer');
+  if (!list || typeof activeQuizQuestions === 'undefined') return;
+  window._quizReviewShowCorrect = false;
+  const btn = document.getElementById('showCorrectBtn');
+  if (btn) btn.textContent = 'Show Correct Answers';
+  list.innerHTML = '';
+  activeQuizQuestions.forEach((q, i) => {
+    const userIdx = (typeof quizUserAnswers !== 'undefined' ? quizUserAnswers[i] : null);
+    const correctIdx = q.correct ?? q.answer ?? 0;
+    const isRight = userIdx === correctIdx;
+    const userText = (userIdx != null && q.options) ? q.options[userIdx] : '(not answered)';
+    const correctText = (q.options && q.options[correctIdx]) ? q.options[correctIdx] : '—';
+    const div = document.createElement('div');
+    div.className = 'p-3 rounded-xl border ' + (isRight ? 'border-emerald-500/40 bg-emerald-500/10' : 'border-red-500/40 bg-red-500/10');
+    div.innerHTML = `<p class="text-xs font-bold">${i+1}. ${q.q || q.question || ''}</p>
+      <p class="text-[11px] mt-1 ${isRight ? 'text-emerald-400' : 'text-red-400'}">Your answer: ${userText} ${isRight ? '✓' : '✗'}</p>
+      <p class="text-[11px] text-slate-400 correct-answer hidden">Correct: ${correctText}</p>`;
+    list.appendChild(div);
+  });
+  if (result) result.classList.add('hidden');
+  if (cont) cont.classList.remove('hidden');
+}
+function hideQuizReview() {
+  document.getElementById('quizReviewContainer').classList.add('hidden');
+  document.getElementById('quizResultContainer').classList.remove('hidden');
+}
+function toggleCorrectAnswers() {
+  window._quizReviewShowCorrect = !window._quizReviewShowCorrect;
+  const btn = document.getElementById('showCorrectBtn');
+  document.querySelectorAll('#quizReviewList .correct-answer').forEach(el => el.classList.toggle('hidden', !window._quizReviewShowCorrect));
+  if (btn) btn.textContent = window._quizReviewShowCorrect ? 'Hide Correct Answers' : 'Show Correct Answers';
+}
+
+function showExamReview() {
+  const list = document.getElementById('examReviewList');
+  const cont = document.getElementById('examReviewContainer');
+  if (!list || !window._sfExam || !window._sfExam.questions) return;
+  list.innerHTML = '';
+  window._sfExam.questions.forEach((q, i) => {
+    const userAns = window._sfExam.answers[i];
+    const correct = q.correct ?? q.answer;
+    const isRight = userAns === correct || (q.options && userAns === q.options[correct]);
+    const div = document.createElement('div');
+    div.className = 'p-3 rounded-xl border ' + (isRight ? 'border-emerald-500/40 bg-emerald-500/10' : 'border-red-500/40 bg-red-500/10');
+    div.innerHTML = `<p class="text-xs font-bold">${i+1}. ${q.q || q.question || ''}</p>
+      <p class="text-[11px] mt-1 ${isRight ? 'text-emerald-400' : 'text-red-400'}">Your answer: ${userAns || '(not answered)'} ${isRight ? '✓' : '✗'}</p>
+      <p class="text-[11px] text-slate-400 exam-correct hidden">Correct: ${q.options ? q.options[correct] : correct}</p>`;
+    list.appendChild(div);
+  });
+  if (cont) cont.classList.remove('hidden');
+}
+function toggleExamCorrect() {
+  const show = document.querySelectorAll('#examReviewList .exam-correct');
+  const btn = document.getElementById('examShowCorrectBtn');
+  const hidden = show.length && show[0].classList.contains('hidden');
+  show.forEach(el => el.classList.toggle('hidden', !hidden));
+  if (btn) btn.textContent = hidden ? 'Hide Correct Answers' : 'Show Correct Answers';
+}
+
+// Progress save
+function saveQuizProgress() {
+  if (typeof activeQuizQuestions === 'undefined' || !activeQuizQuestions.length) return;
+  localStorage.setItem('studyforge_quiz_progress', JSON.stringify({
+    questions: activeQuizQuestions,
+    answers: quizUserAnswers,
+    score: quizScore,
+    index: currentQuizQuestionIndex,
+    mode: window._sfQuizMode || 'test'
+  }));
+  const bar = document.getElementById('quizContinueBar');
+  if (bar) bar.classList.remove('hidden');
+}
+function continueQuiz() {
+  try {
+    const prog = JSON.parse(localStorage.getItem('studyforge_quiz_progress') || 'null');
+    if (!prog) return;
+    activeQuizQuestions = prog.questions || [];
+    quizUserAnswers = prog.answers || [];
+    quizScore = prog.score || 0;
+    currentQuizQuestionIndex = prog.index || 0;
+    document.getElementById('quizStartContainer').classList.add('hidden');
+    document.getElementById('quizActiveContainer').classList.remove('hidden');
+    if (typeof loadQuizQuestion === 'function') loadQuizQuestion();
+  } catch(e) {}
+}
+function resetQuizProgress() {
+  localStorage.removeItem('studyforge_quiz_progress');
+  const bar = document.getElementById('quizContinueBar');
+  if (bar) bar.classList.add('hidden');
+}
+
+// Hook save on answer
+(function(){
+  const orig = window.selectQuizOption;
+  if (typeof selectQuizOption === 'function') {
+    window.selectQuizOption = function() {
+      const r = orig.apply(this, arguments);
+      setTimeout(saveQuizProgress, 50);
+      return r;
+    };
+  }
+})();
+
+document.addEventListener('DOMContentLoaded', () => {
+  setTimeout(() => {
+    const bar = document.getElementById('quizContinueBar');
+    if (bar && localStorage.getItem('studyforge_quiz_progress')) bar.classList.remove('hidden');
+  }, 500);
+});
+</script>
+
 </body>
 
 </html>
