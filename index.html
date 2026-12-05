@@ -1321,10 +1321,10 @@
                         </div>
 
                         <div class="space-y-3">
-                            <a href="#" target="_blank" class="w-full py-3 bg-red-600 hover:bg-red-700 text-white font-bold rounded-xl text-sm flex items-center justify-center space-x-2 shadow-lg transition-all">
+                            <a href="https://www.youtube.com/@Soldier_30K" rel="noopener" target="_blank" class="w-full py-3 bg-red-600 hover:bg-red-700 text-white font-bold rounded-xl text-sm flex items-center justify-center space-x-2 shadow-lg transition-all">
                                 <i class="fa-brands fa-youtube"></i><span>YouTube</span>
                             </a>
-                            <a href="#" target="_blank" class="w-full py-3 bg-slate-900 hover:bg-black text-white font-bold rounded-xl text-sm flex items-center justify-center space-x-2 shadow-lg transition-all border border-slate-700">
+                            <a href="https://www.tiktok.com/@soldier_30k" rel="noopener" target="_blank" class="w-full py-3 bg-slate-900 hover:bg-black text-white font-bold rounded-xl text-sm flex items-center justify-center space-x-2 shadow-lg transition-all border border-slate-700">
                                 <i class="fa-brands fa-tiktok"></i><span>TikTok</span>
                             </a>
                             <a href="https://rewards.bing.com/welcome?rh=7rPckSSimXA&ref=rafsrchae" target="_blank" rel="noopener" class="w-full py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl text-sm flex items-center justify-center space-x-2 shadow-lg transition-all">
@@ -1726,8 +1726,8 @@
                 <p class="text-xs text-slate-400">Follow my channels to stay updated on new projects!</p>
             </div>
             <div class="space-y-3">
-                <a href="#" target="_blank" class="w-full py-3 bg-red-600 hover:bg-red-700 text-white font-bold rounded-xl text-xs flex items-center justify-center space-x-2 shadow-lg shadow-red-600/20 transition-all"><i class="fa-brands fa-youtube text-sm"></i><span>YouTube</span></a>
-                <a href="#" target="_blank" class="w-full py-3 bg-slate-900 hover:bg-black text-white font-bold rounded-xl text-xs flex items-center justify-center space-x-2 shadow-lg transition-all border border-slate-700"><i class="fa-brands fa-tiktok text-sm"></i><span>TikTok</span></a>
+                <a href="https://www.youtube.com/@Soldier_30K" rel="noopener" target="_blank" class="w-full py-3 bg-red-600 hover:bg-red-700 text-white font-bold rounded-xl text-xs flex items-center justify-center space-x-2 shadow-lg shadow-red-600/20 transition-all"><i class="fa-brands fa-youtube text-sm"></i><span>YouTube</span></a>
+                <a href="https://www.tiktok.com/@soldier_30k" rel="noopener" target="_blank" class="w-full py-3 bg-slate-900 hover:bg-black text-white font-bold rounded-xl text-xs flex items-center justify-center space-x-2 shadow-lg transition-all border border-slate-700"><i class="fa-brands fa-tiktok text-sm"></i><span>TikTok</span></a>
                 <a href="https://discord.gg/M4YAmjVSEb" target="_blank" rel="noopener" class="w-full py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl text-xs flex items-center justify-center space-x-2 shadow-lg transition-all"><i class="fa-brands fa-discord text-sm"></i><span>Discord</span></a>
                 <a href="https://www.roblox.com/users/3646708065/profile" target="_blank" rel="noopener" class="w-full py-3 bg-[#315dfe] hover:bg-[#2748d6] text-white font-bold rounded-xl text-xs flex items-center justify-center space-x-2 shadow-lg transition-all"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M4.4 1.2 22.8 4.4 19.6 22.8 1.2 19.6ZM10.1 9.9 9.3 14.5 13.9 15.3 14.7 10.7Z"/></svg><span>Roblox</span></a>
             </div>
@@ -3617,6 +3617,34 @@ function updateCustomAudioShopUI() {
             if(t.includes("ekonomi")||t.includes("economics")||t.includes("inflasi")||t.includes("pasar bebas")) return "Economics";
             return null;
         }
+        // V1.21: ask the AI to name the subject when the keyword list can't. Returns null on any failure.
+        async function classifySubjectWithAI(text){
+            try{
+                if(!(apiKey||openAiKey||groqKey||claudeKey||deepseekKey)) return null;
+                const sample=(text||"").trim().slice(0,1500);
+                if(sample.length<20) return null;
+                const prompt="What school subject is this study material about? Answer with ONLY the subject name in English, 1 to 3 words (for example: Biology, Civics, Computer Science, Art, Indonesian Language). No punctuation, no explanation.\n\nMaterial:\n"+sample;
+                const r=await callGeminiApi(prompt,null,null,{timeoutMs:15000,maxAttempts:1});
+                let out=(r&&r.text||"").split("\n")[0].replace(/[^\p{L}\p{N} &-]/gu,"").trim();
+                if(!out||out.length>28) return null;
+                return out.replace(/\b\p{L}/gu,c=>c.toUpperCase());
+            }catch(e){ return null; }
+        }
+        // Fills in "General" subjects using AI, for the new record plus up to 3 older unchecked ones. Each record is checked only once.
+        async function refineSubjectsWithAI(){
+            try{
+                const recs=(userProfile&&userProfile.quizHistoryRecords)||[];
+                const todo=recs.filter(r=>(!r.subject||r.subject==="General")&&!r.aiChecked).slice(-4);
+                if(!todo.length) return;
+                let changed=false;
+                for(const r of todo){
+                    const sub=await classifySubjectWithAI(r.materialContent||r.topic||"");
+                    r.aiChecked=true;
+                    if(sub){ r.subject=sub; changed=true; }
+                }
+                if(changed){ await saveAccountData(); renderSubjectBarChart(); }
+            }catch(e){ console.warn("refineSubjectsWithAI failed",e); }
+        }
         function renderSubjectBarChart() {
             const container = document.getElementById('subjectBarChartContainer');
             const labelsEl = document.getElementById('subjectChartLabels');
@@ -3636,7 +3664,7 @@ function updateCustomAudioShopUI() {
                 // If stored subject looks like a filename (contains Kisi, PH, Bab, Kelas, .pdf, etc) -> ignore it, re-detect from content
                 if(subject && /kisi|\bph\b|bab|kelas|\.pdf|\.docx|\.pptx|chapter/i.test(subject)) subject = null;
                 if(!subject) subject = detectSubjectFromContentOnly(toDetect);
-                if(!subject) return; // skip unknown, do NOT invent subject, do NOT default to Mathematics
+                if(!subject) subject = "General"; // unknown content goes to a General bucket instead of being dropped
                 if(!subjectMap[subject]) subjectMap[subject]={totalScore:0,count:0};
                 subjectMap[subject].totalScore += record.scorePercent;
                 subjectMap[subject].count += 1;
@@ -5611,7 +5639,8 @@ ${materialContext}`;
                 try{ _matContent = (typeof materials!=='undefined' ? materials.map(m=>m.content||"").join("\n\n") : "") || ""; }catch(e){}
                 userProfile.quizHistoryRecords.push({
                     topic: currentQ.q || "General Quiz",
-                    materialContent: _matContent,
+                    subject: detectSubjectFromContentOnly(_matContent || currentQ.q || "") || "General",
+                    materialContent: _matContent.slice(0, 2000),
                     scorePercent: finalPercent,
                     timestamp: Date.now()
                 });
@@ -5619,6 +5648,7 @@ ${materialContext}`;
                 await saveAccountData(); 
                 registerGameCompletionStreak();
                 renderSubjectBarChart();
+                refineSubjectsWithAI(); // background: AI names the subject if keywords couldn't
 
                 playQuizResultMusic(isWin);
             } else { 
