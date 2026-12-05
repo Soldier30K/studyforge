@@ -1,5 +1,5 @@
 # .github/workflows/quest-push.yml
-# GitHub Action trigger - checks due quests every 2 minutes and sends FCM push
+# GitHub Action trigger - checks due quests on a schedule and sends FCM push
 # SETUP (one time):
 # 1. In Firebase Console > Project Settings > Service accounts > Generate new private key
 #    Download the JSON, then in GitHub repo > Settings > Secrets > Actions > New secret
@@ -10,7 +10,7 @@ name: StudyForge Quest Push
 
 on:
   schedule:
-    - cron: '*/2 * * * *'  # every 2 minutes
+    - cron: '*/5 * * * *'  # GitHub's minimum is every 5 minutes
   workflow_dispatch:  # manual test button in Actions tab
 
 jobs:
@@ -25,10 +25,14 @@ jobs:
       - name: Send due quest pushes
         env:
           FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
-        run: node -e "
+        run: |
+          node <<'EOF'
           const admin = require('firebase-admin');
           const svc = JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT);
-          admin.initializeApp({ credential: admin.credential.cert(svc), databaseURL: 'https://studyforge-d79bc-default-rtdb.asia-southeast1.firebasedatabase.app' });
+          admin.initializeApp({
+            credential: admin.credential.cert(svc),
+            databaseURL: 'https://studyforge-d79bc-default-rtdb.asia-southeast1.firebasedatabase.app'
+          });
           (async () => {
             const db = admin.database();
             const snap = await db.ref('users').once('value');
@@ -54,9 +58,9 @@ jobs:
                   // Mark as pushed so we don't spam - reset when quest is edited/snoozed in app
                   await db.ref('users/' + uid + '/customQuests/' + qid + '/notifiedPush').set(true);
                   sent++;
-                } catch(e) { console.log('send failed', qid, e.message); }
+                } catch (e) { console.log('send failed', qid, e.message); }
               }
             }
             console.log('Done, sent:', sent);
-          })();
-        "
+          })().then(() => process.exit(0)).catch(e => { console.error(e); process.exit(1); });
+          EOF
