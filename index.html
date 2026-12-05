@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
 <!-- V1.17 CSP: if a feature breaks, the browser console shows "Refused to ... Content Security Policy" with the blocked host. Delete this one tag to turn the policy off. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.tailwindcss.com https://unpkg.com https://cdnjs.cloudflare.com https://cdn.sheetjs.com https://cdn.jsdelivr.net https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' data: https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; connect-src 'self' blob: data: https://generativelanguage.googleapis.com https://api.openai.com https://api.groq.com https://api.anthropic.com https://*.googleapis.com https://*.firebasedatabase.app wss://*.firebasedatabase.app https://*.firebaseio.com wss://*.firebaseio.com https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://cdnjs.cloudflare.com; frame-src https://*.firebaseapp.com https://accounts.google.com https://apis.google.com; worker-src 'self' blob: https://cdnjs.cloudflare.com; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.tailwindcss.com https://unpkg.com https://cdnjs.cloudflare.com https://cdn.sheetjs.com https://cdn.jsdelivr.net https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' data: https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; connect-src 'self' blob: data: https://generativelanguage.googleapis.com https://api.openai.com https://api.groq.com https://api.anthropic.com https://api.deepseek.com https://*.googleapis.com https://*.firebasedatabase.app wss://*.firebasedatabase.app https://*.firebaseio.com wss://*.firebaseio.com https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://cdnjs.cloudflare.com; frame-src https://*.firebaseapp.com https://accounts.google.com https://apis.google.com; worker-src 'self' blob: https://cdnjs.cloudflare.com; object-src 'none'; base-uri 'none'; form-action 'self'">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=5.0, user-scalable=yes">
     <title>StudyForge</title>
     <link rel="icon" type="image/png" href="StudyForge_Icon.png">
@@ -480,6 +480,9 @@
             <div class="border-t border-slate-200 dark:border-slate-800 my-2"></div>
             <div class="text-[10px] font-bold text-slate-400 uppercase tracking-widest px-1">Help</div>
 
+            <button onclick="switchTabMobile('guide')" class="w-full px-4 py-3 rounded-xl font-semibold text-xs transition-all text-slate-600 dark:text-slate-300 hover:bg-white/40 dark:hover:bg-slate-800/40 flex items-center space-x-3">
+                <i class="fa-solid fa-circle-question w-5 text-center text-sm"></i><span>Guide</span>
+            </button>
             <button onclick="switchTabMobile('report')" class="w-full px-4 py-3 rounded-xl font-semibold text-xs transition-all text-slate-600 dark:text-slate-300 hover:bg-white/40 dark:hover:bg-slate-800/40 flex items-center space-x-3">
                 <i class="fa-solid fa-flag w-5 text-center text-sm"></i><span>Report</span>
             </button>
@@ -501,7 +504,7 @@
                 </div>
                 <div class="hidden sm:flex flex-col">
                     <span class="font-extrabold text-base tracking-wide"><span class="text-white">Study</span><span class="text-brand-500">Forge</span></span>
-                    <span class="text-[10px] font-semibold text-slate-400 -mt-0.5">V. 1.17</span>
+                    <span class="text-[10px] font-semibold text-slate-400 -mt-0.5">V. 1.25</span>
                 </div>
             </div>
             <div class="flex items-center space-x-2 sm:space-x-3">
@@ -599,6 +602,9 @@
                 <div class="border-t border-slate-200 dark:border-slate-800 my-3"></div>
                 <div class="text-[10px] font-bold text-slate-400 uppercase tracking-widest px-3 mb-1">Help</div>
 
+                <button onclick="switchTab('guide')" id="sidebar-guide" class="w-full px-4 py-3 rounded-xl font-semibold text-xs transition-all text-slate-600 dark:text-slate-300 hover:bg-white/40 dark:hover:bg-slate-800/40 flex items-center space-x-3">
+                    <i class="fa-solid fa-circle-question w-5 text-center text-sm"></i><span>Guide</span>
+                </button>
                 <button onclick="switchTab('report')" id="sidebar-report" class="w-full px-4 py-3 rounded-xl font-semibold text-xs transition-all text-slate-600 dark:text-slate-300 hover:bg-white/40 dark:hover:bg-slate-800/40 flex items-center space-x-3">
                     <i class="fa-solid fa-flag w-5 text-center text-sm"></i><span>Report</span>
                 </button>
@@ -680,12 +686,21 @@
                             <p class="text-xs text-slate-400">Upload documents, Word files, or notes to IndexedDB storage.</p>
                         </div>
                         
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-stretch">
                         <label class="border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-brand-500 rounded-3xl p-6 sm:p-8 flex flex-col items-center justify-center cursor-pointer transition-all bg-slate-50/50 dark:bg-slate-900/50 text-center">
                             <div class="w-12 h-12 rounded-2xl bg-brand-500/10 text-brand-500 flex items-center justify-center text-lg mb-3 shadow-inner"><i class="fa-solid fa-cloud-arrow-up"></i></div>
                             <span class="font-bold text-xs mb-1">Click to upload files (.docx, .txt, .pdf, .pptx, images)</span>
-                            <span class="text-[10px] text-slate-400">Supports DOCX, TXT, PDF, PPTX + Image OCR + Audio/Video Transcript</span>
-                            <input type="file" multiple accept=".docx,.txt,.pdf,.pptx,.xlsx,.mp3,.wav,.mp4,.mov,image/*" onchange="handleGeneralMaterialUpload(event)" class="hidden">
+                            <span class="text-[10px] text-slate-400">Supports DOCX, DOC, TXT, CSV, PDF (scanned too), PPTX, XLSX, XLS + Image OCR + Audio/Video Transcript</span>
+                            <input type="file" multiple accept=".docx,.doc,.txt,.csv,.pdf,.pptx,.xlsx,.xls,.mp3,.wav,.mp4,.mov,image/*" onchange="handleGeneralMaterialUpload(event)" class="hidden">
                         </label>
+
+                        <div class="p-4 rounded-3xl border-2 border-dashed border-slate-300 dark:border-slate-700 flex flex-col gap-2">
+                          <label class="block text-xs font-semibold text-slate-400">Or describe the material / topic</label>
+                          <textarea id="manualMaterialTextV118" rows="4" placeholder="Type what you want to study if you have no file or transcript..." class="w-full flex-1 min-h-[96px] px-3 py-2 rounded-xl border text-xs bg-white dark:bg-slate-900"></textarea>
+                          <button onclick="saveManualTextAsMaterialV118()" class="w-full py-2 bg-brand-500 hover:bg-brand-600 text-white text-xs font-bold rounded-xl">Save Description as Material</button>
+                          <p id="manualMaterialStatusV118" class="text-[11px] text-slate-400"></p>
+                        </div>
+                        </div>
 
                         
                         <div class="glass-panel p-4 rounded-2xl space-y-3 mt-4" id="transcriptMagicMaterialV092">
@@ -729,8 +744,13 @@
                                 <div class="w-12 h-12 rounded-2xl bg-brand-500/10 text-brand-500 flex items-center justify-center text-lg mb-3 shadow-inner"><i class="fa-solid fa-file-arrow-up"></i></div>
                                 <span class="font-bold text-xs mb-1">Upload Homework (.docx, Image, or Document)</span>
                                 <span class="text-[10px] text-slate-400">Math, Physics, Bio, English, or History</span>
-                                <input type="file" accept=".docx,.pdf,.pptx,.xlsx,.mp3,.wav,.mp4,.mov,image/*,.txt" onchange="handleMathBreakerUpload(event)" class="hidden">
+                                <input type="file" accept=".docx,.doc,.pdf,.pptx,.xlsx,.xls,.csv,.mp3,.wav,.mp4,.mov,image/*,.txt" onchange="handleMathBreakerUpload(event)" class="hidden">
                             </label>
+                            <div class="space-y-2 mt-3">
+                              <label class="block text-xs font-semibold text-slate-400">Or describe the problem / topic</label>
+                              <textarea id="manualMathTextV118" rows="3" placeholder="Describe the problem or paste the question..." class="w-full px-3 py-2 rounded-xl border text-xs bg-white dark:bg-slate-900"></textarea>
+                              <button onclick="useManualForMathBreaker()" class="w-full py-2 bg-brand-500 text-white text-xs font-bold rounded-xl">Use This Description</button>
+                            </div>
                         </div>
 
                         <div id="hwLoadingSection" class="hidden space-y-4 py-8 text-center">
@@ -1026,32 +1046,12 @@
                     <div class="glass-panel p-6 sm:p-8 rounded-3xl shadow-xl space-y-6">
                         <div>
                             <h3 class="text-lg font-bold"><i class="fa-solid fa-project-diagram text-brand-500 mr-2"></i>Mind Map</h3>
-                            <p class="text-xs text-slate-400">Generate a hierarchical mind map (Root → Main Branch → Sub Branch → Detail). Every concept has a parent except the root.</p>
+                            <p class="text-xs text-slate-400">Generate a hierarchical mind map from your saved materials (Root → Main Branch → Sub Branch → Detail).</p>
                         </div>
 
-                        <div class="space-y-2">
-                            <label class="block text-xs font-semibold text-slate-400">Topic or Material Source</label>
-                            <input type="text" id="mindMapTopic" placeholder="Enter a topic, or leave blank to use uploaded materials..." class="w-full px-4 py-3 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs focus:outline-none focus:border-brand-500">
-                            <label class="border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-brand-500 rounded-3xl p-6 flex flex-col items-center justify-center cursor-pointer transition-all bg-slate-50/50 dark:bg-slate-900/50 text-center">
-                                <div class="w-10 h-10 rounded-2xl bg-brand-500/10 text-brand-500 flex items-center justify-center text-lg mb-2"><i class="fa-solid fa-cloud-arrow-up"></i></div>
-                                <span class="font-bold text-xs">Or upload a file (.docx, .txt, image, .mp3, .wav, .mp4, .mov)</span>
-                                <input type="file" id="mindMapFileInput" accept=".docx,.txt,.pdf,.pptx,.xlsx,.mp3,.wav,.mp4,.mov,image/*" onchange="handleMindMapUpload(event)" class="hidden">
-                            </label>
-                            <p id="mindMapFileStatus" class="text-[10px] text-slate-400 text-center hidden"></p>
-                            <div class="p-4 rounded-2xl bg-slate-100/50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-800 space-y-2 mt-2">
-                                 <h4 class="font-bold text-xs uppercase tracking-widest text-slate-400">Transcript - Mind Map (via TranscriptMagic)</h4>
-                                 <p class="text-[11px] text-slate-400">No direct YouTube link. Use TranscriptMagic to get the script, then paste it here. The app will use it as the source for the mind map.</p>
-                                 <ol class="text-[11px] text-slate-500 space-y-1 list-decimal list-inside">
-                                     <li>Open <a href="https://transcriptmagic.com/youtube/" target="_blank" rel="noopener" class="text-brand-500 underline font-bold">transcriptmagic.com/youtube/</a></li>
-                                     <li>Paste your YouTube link there</li>
-                                     <li>Click / press Transcribe</li>
-                                     <li>Copy the transcript and paste it below, then click Generate Mind Map</li>
-                                 </ol>
-                                 <textarea id="mindMapTranscriptInputV092" rows="4" placeholder="Paste transcript from TranscriptMagic here..." class="w-full px-3 py-2 rounded-xl border text-xs bg-white dark:bg-slate-900 whitespace-pre-wrap"></textarea>
-                                 <button onclick="useTranscriptForMindMapV092()" class="px-4 py-2 rounded-xl bg-brand-500 text-white text-xs font-bold">Use This Transcript</button>
-                                 <p id="mindMapTranscriptStatusV092" class="text-[11px] text-slate-400"></p>
-                             </div>
-
+                        <div class="p-4 rounded-2xl bg-slate-100/50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3">
+                            <p class="text-[11px] text-slate-500">The mind map source and topic come from the <b>Materials</b> page. Upload files, a transcript, or a typed description there first.</p>
+                            <button onclick="switchTab('upload')" class="px-3 py-2 rounded-xl bg-brand-500 text-white text-[11px] font-bold flex-shrink-0">Open Materials</button>
                         </div>
 
                         <button onclick="generateMindMap()" id="mindMapGenerateBtn" class="w-full py-3.5 bg-brand-500 hover:bg-brand-600 text-white font-bold rounded-2xl text-xs shadow-lg shadow-brand-500/20 transition-all">
@@ -1333,11 +1333,42 @@
                             <a href="https://discord.gg/M4YAmjVSEb" target="_blank" rel="noopener" class="w-full py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl text-sm flex items-center justify-center space-x-2 shadow-lg transition-all">
                                 <i class="fa-brands fa-discord"></i><span>Discord</span>
                             </a>
+                            <a href="https://www.roblox.com/users/3646708065/profile" target="_blank" rel="noopener" class="w-full py-3 bg-[#315dfe] hover:bg-[#2748d6] text-white font-bold rounded-xl text-sm flex items-center justify-center space-x-2 shadow-lg transition-all">
+                                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M4.4 1.2 22.8 4.4 19.6 22.8 1.2 19.6ZM10.1 9.9 9.3 14.5 13.9 15.3 14.7 10.7Z"/></svg><span>Roblox</span>
+                            </a>
                         </div>
                     </div>
                 </div>
 
                 <!-- TAB: REPORT -->
+                <!-- TAB: GUIDE -->
+                <div id="content-guide" class="hidden space-y-6">
+                    <div class="glass-panel p-6 sm:p-8 rounded-3xl shadow-xl space-y-6">
+                        <div>
+                            <h3 class="text-lg font-bold mb-1"><i class="fa-solid fa-circle-question text-brand-500 mr-2"></i>Guide</h3>
+                            <p class="text-xs text-slate-400">Tap a card to see a step-by-step walkthrough.</p>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <button onclick="openGuideModalV119('gemini')" class="glass-panel p-5 rounded-2xl flex items-center space-x-4 text-left hover:border-brand-500 border border-transparent hover:shadow-lg transition-all">
+                                <img src="geminilogo.png" alt="Gemini" class="w-12 h-12 object-contain flex-shrink-0">
+                                <div class="min-w-0">
+                                    <h4 class="font-bold text-sm">How to get &amp; set up a Gemini API key</h4>
+                                    <p class="text-[11px] text-slate-400 mt-0.5">Free key from Google AI Studio</p>
+                                </div>
+                                <i class="fa-solid fa-chevron-right text-slate-400 text-xs ml-auto"></i>
+                            </button>
+                            <button onclick="openGuideModalV119('groq')" class="glass-panel p-5 rounded-2xl flex items-center space-x-4 text-left hover:border-brand-500 border border-transparent hover:shadow-lg transition-all">
+                                <img src="groqlogo.png" alt="Groq" class="w-12 h-12 object-contain flex-shrink-0" onerror="this.outerHTML='<span class=&quot;w-12 h-12 rounded-2xl bg-orange-500 text-white flex items-center justify-center text-xl flex-shrink-0&quot;><i class=&quot;fa-solid fa-bolt&quot;></i></span>'">
+                                <div class="min-w-0">
+                                    <h4 class="font-bold text-sm">How to get &amp; set up a Groq API key</h4>
+                                    <p class="text-[11px] text-slate-400 mt-0.5">Free key from GroqCloud</p>
+                                </div>
+                                <i class="fa-solid fa-chevron-right text-slate-400 text-xs ml-auto"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
                 <div id="content-report" class="hidden space-y-6">
                     <div class="glass-panel p-6 sm:p-8 rounded-3xl shadow-xl max-w-xl mx-auto space-y-6 text-center">
                         <div class="w-16 h-16 bg-brand-500/20 text-brand-500 rounded-3xl mx-auto flex items-center justify-center text-2xl">
@@ -1358,35 +1389,15 @@
                     <div class="glass-panel p-6 sm:p-8 rounded-3xl shadow-xl space-y-6">
                         <div>
                             <h3 class="text-lg font-bold"><i class="fa-solid fa-book text-brand-500 mr-2"></i>Note Maker</h3>
-                            <p class="text-xs text-slate-400">Upload an image, document, or text file to generate study notes.</p>
+                            <p class="text-xs text-slate-400">Generate study notes from the materials saved on your Materials page.</p>
                         </div>
 
-                        <!-- Input Area -->
-                        <div class="space-y-2">
-                            <label class="block text-xs font-semibold text-slate-400">Study Material</label>
-                            <label class="border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-brand-500 rounded-3xl p-6 sm:p-8 flex flex-col items-center justify-center cursor-pointer transition-all bg-slate-50/50 dark:bg-slate-900/50 text-center">
-                                <div class="w-12 h-12 rounded-2xl bg-brand-500/10 text-brand-500 flex items-center justify-center text-lg mb-3 shadow-inner"><i class="fa-solid fa-cloud-arrow-up"></i></div>
-                                <span class="font-bold text-xs mb-1">Click to upload (.docx, .txt, .pdf, .pptx, images)</span>
-                                <span class="text-[10px] text-slate-400">Supports DOCX, TXT, PDF text, Image OCR, and Audio/Video Transcript</span>
-                                <input type="file" id="noteMakerFileInput" accept=".docx,.txt,.pdf,.pptx,.xlsx,.mp3,.wav,.mp4,.mov,image/*" onchange="handleNoteMakerUpload(event)" class="hidden">
-                            </label>
-                            <p id="noteMakerFileStatus" class="text-[10px] text-slate-400 text-center hidden"></p>
-                            <div class="p-4 rounded-2xl bg-slate-100/50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-800 space-y-2 mt-2">
-                                 <h4 class="font-bold text-xs uppercase tracking-widest text-slate-400">Transcript - Note Maker (via TranscriptMagic)</h4>
-                                 <p class="text-[11px] text-slate-400">No direct YouTube link. Use TranscriptMagic to get the script, then paste it here. The app will use it as the source for notes.</p>
-                                 <ol class="text-[11px] text-slate-500 space-y-1 list-decimal list-inside">
-                                     <li>Open <a href="https://transcriptmagic.com/youtube/" target="_blank" rel="noopener" class="text-brand-500 underline font-bold">transcriptmagic.com/youtube/</a></li>
-                                     <li>Paste your YouTube link there</li>
-                                     <li>Click / press Transcribe</li>
-                                     <li>Copy the transcript and paste it below, then click Generate Notes</li>
-                                 </ol>
-                                 <textarea id="noteMakerTranscriptInputV092" rows="4" placeholder="Paste transcript from TranscriptMagic here..." class="w-full px-3 py-2 rounded-xl border text-xs bg-white dark:bg-slate-900 whitespace-pre-wrap"></textarea>
-                                 <button onclick="useTranscriptForNoteMakerV092()" class="px-4 py-2 rounded-xl bg-brand-500 text-white text-xs font-bold">Use This Transcript</button>
-                                 <p id="noteMakerTranscriptStatusV092" class="text-[11px] text-slate-400"></p>
-                             </div>
-
+                        <div class="p-4 rounded-2xl bg-slate-100/50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3">
+                            <p class="text-[11px] text-slate-500">The study material for your notes come from the <b>Materials</b> page. Upload files, a transcript, or a typed description there first.</p>
+                            <button onclick="switchTab('upload')" class="px-3 py-2 rounded-xl bg-brand-500 text-white text-[11px] font-bold flex-shrink-0">Open Materials</button>
                         </div>
 
+                        
                         <!-- Note Type Selector -->
                         <div class="space-y-2">
                             <label class="block text-xs font-semibold text-slate-400">Note Type</label>
@@ -1534,7 +1545,21 @@
                         <h3 id="examResultTitle" class="text-xl font-bold">Exam Complete</h3>
                         <p id="examScoreText" class="text-2xl font-black text-brand-500">0%</p>
                         <p id="examScoreDetail" class="text-xs text-slate-400"></p>
+                        <button onclick="openExamReview()" class="w-full py-3 bg-emerald-500 hover:bg-emerald-600 text-white font-bold rounded-2xl text-xs"><i class="fa-solid fa-list-check mr-1"></i> Review Answers</button>
                         <button onclick="resetExam()" class="w-full py-3 bg-brand-500 hover:bg-brand-600 text-white font-bold rounded-2xl text-xs">Take Another Exam</button>
+                    </div>
+
+                    <div id="examReviewView" class="hidden glass-panel p-5 sm:p-8 rounded-3xl shadow-xl max-w-3xl mx-auto space-y-4">
+                        <div class="flex items-center justify-between gap-2 flex-wrap">
+                            <h3 class="text-lg font-bold">Review Answers</h3>
+                            <div class="flex gap-1.5">
+                                <button id="examReviewFilterAll" onclick="renderExamReview('all')" class="px-3 py-1.5 rounded-lg text-[11px] font-bold border border-slate-300 dark:border-slate-600">All</button>
+                                <button id="examReviewFilterWrong" onclick="renderExamReview('wrong')" class="px-3 py-1.5 rounded-lg text-[11px] font-bold border border-slate-300 dark:border-slate-600">Wrong only</button>
+                            </div>
+                        </div>
+                        <p id="examReviewSummary" class="text-xs text-slate-400"></p>
+                        <div id="examReviewList" class="space-y-4"></div>
+                        <button onclick="closeExamReview()" class="w-full py-3 bg-brand-500 hover:bg-brand-600 text-white font-bold rounded-2xl text-xs">Back to Results</button>
                     </div>
                 </div>
 <div id="content-leaderboard" class="hidden space-y-6"><div class="glass-panel p-6 sm:p-8 rounded-3xl shadow-xl space-y-4"><h3 class="text-lg font-bold">🏆 Leaderboard</h3><p class="text-xs text-slate-400">Sorting: Grade Level → Average Score → Older Learner. Exception: If Grade 1 avg is >70 more than Grade 2 avg, Grade 1 wins.</p><div class="flex gap-2"><input id="friendSearchInput" type="text" placeholder="Search username to add friend..." class="flex-1 px-3 py-2 rounded-xl border text-xs bg-white dark:bg-slate-900"><button onclick="sendFriendRequestV092()" class="px-4 py-2 rounded-xl bg-brand-500 text-white text-xs font-bold">Send Request</button></div><p id="friendStatus" class="text-[11px] text-slate-400"></p><div class="space-y-2"><h4 class="font-bold text-xs">Friend Requests</h4><div id="friendRequestsList" class="space-y-2"><p class="text-[11px] text-slate-400">No requests.</p></div></div><div class="space-y-2"><h4 class="font-bold text-xs">Friends</h4><div id="friendsListV092" class="space-y-2"></div></div><div id="leaderboardList" class="space-y-2"></div><p class="text-[11px] text-slate-400">Your rank: <b id="myLeaderboardRank">-</b></p></div></div>
@@ -1704,6 +1729,7 @@
                 <a href="#" target="_blank" class="w-full py-3 bg-red-600 hover:bg-red-700 text-white font-bold rounded-xl text-xs flex items-center justify-center space-x-2 shadow-lg shadow-red-600/20 transition-all"><i class="fa-brands fa-youtube text-sm"></i><span>YouTube</span></a>
                 <a href="#" target="_blank" class="w-full py-3 bg-slate-900 hover:bg-black text-white font-bold rounded-xl text-xs flex items-center justify-center space-x-2 shadow-lg transition-all border border-slate-700"><i class="fa-brands fa-tiktok text-sm"></i><span>TikTok</span></a>
                 <a href="https://discord.gg/M4YAmjVSEb" target="_blank" rel="noopener" class="w-full py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl text-xs flex items-center justify-center space-x-2 shadow-lg transition-all"><i class="fa-brands fa-discord text-sm"></i><span>Discord</span></a>
+                <a href="https://www.roblox.com/users/3646708065/profile" target="_blank" rel="noopener" class="w-full py-3 bg-[#315dfe] hover:bg-[#2748d6] text-white font-bold rounded-xl text-xs flex items-center justify-center space-x-2 shadow-lg transition-all"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M4.4 1.2 22.8 4.4 19.6 22.8 1.2 19.6ZM10.1 9.9 9.3 14.5 13.9 15.3 14.7 10.7Z"/></svg><span>Roblox</span></a>
             </div>
         </div>
     </div>
@@ -1794,8 +1820,14 @@
                        <button type="button" onclick="_sfTestKey('openai')" class="px-3 py-1.5 rounded-lg bg-brand-500 text-white text-[11px] font-bold">Test OpenAI</button>
                        <button type="button" onclick="_sfTestKey('groq')" class="px-3 py-1.5 rounded-lg bg-purple-500 text-white text-[11px] font-bold">Test Groq</button>
                        <button type="button" onclick="_sfTestKey('claude')" class="px-3 py-1.5 rounded-lg bg-orange-500 text-white text-[11px] font-bold">Test Claude</button>
+                       <button type="button" onclick="_sfTestKey('deepseek')" class="px-3 py-1.5 rounded-lg bg-cyan-600 text-white text-[11px] font-bold">Test DeepSeek</button>
                        <span id="_sfKeyTestResult" class="text-[11px] font-semibold self-center"></span>
                      </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold mb-1 text-slate-500 dark:text-slate-400">DeepSeek API Key</label>
+                    <input type="password" id="settingsDeepseekKey" onchange="saveDeepseekKey(this.value)" placeholder="sk-..." class="w-full px-4 py-3 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs focus:outline-none focus:border-brand-500">
+                     <p class="text-[11px] text-slate-400 mt-1">Get it at platform.deepseek.com. The loop tries DeepSeek models (deepseek-flash, then deepseek-v4-pro) after other providers. OpenAI-compatible API. Saved the same way as your other keys.</p>
                 </div>
                 <!-- V115: Warn setting - own row ABOVE Custom Brand Color -->
                 <div class="flex items-center justify-between gap-3 w-full p-3 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 self-start">
@@ -1923,6 +1955,7 @@
         let openAiKey = '';
         let groqKey = '';
         let claudeKey = '';
+        let deepseekKey = '';
 
         let activeReviewDeck = null;
         let currentCardIndex = 0;
@@ -1987,7 +2020,7 @@
 
 
         // ===== V1.17 SECURITY HELPERS =====
-        const SF_SECRET_KEY_RE_V117 = /(pass|pwd|secret|token|vault|api[_-]?key|(openai|groq|claude|gemini)[_-]?key|auth(?!or))/i;
+        const SF_SECRET_KEY_RE_V117 = /(pass|pwd|secret|token|vault|api[_-]?key|(openai|groq|claude|gemini|deepseek)[_-]?key|auth(?!or))/i;
         function sfIsSecretKeyV117(k){ return SF_SECRET_KEY_RE_V117.test(String(k||'')); }
         function sfPublicProfileV117(p){ const o = Object.assign({}, p || {}); ['password','passwordHash','passwordSalt','plainPass'].forEach(k => delete o[k]); return o; }
         function sfB64V117(buf){ return btoa(String.fromCharCode.apply(null, new Uint8Array(buf))); }
@@ -2021,7 +2054,7 @@
         async function sfRefreshIdTokenV117(){ try { const u = window._sfAuth && window._sfAuth.currentUser; window._sfIdTokenV117 = u ? await u.getIdToken() : ''; } catch(e) {} }
         (function(){ let n = 0; const t = setInterval(function(){ sfRefreshIdTokenV117(); if (++n > 12) clearInterval(t); }, 5000); setInterval(sfRefreshIdTokenV117, 300000); })();
         function sfKeepaliveSaveV117(uid, payload){
-            const t = window._sfIdTokenV117; if (!t || !uid) return;
+            const t = window._sfIdTokenV117; if (!t || !uid || window._sfNameBlockedV118) return;
             try { fetch('https://studyforge-d79bc-default-rtdb.asia-southeast1.firebasedatabase.app/users/' + encodeURIComponent(uid) + '.json?auth=' + encodeURIComponent(t), { method:'PUT', body: JSON.stringify(payload), headers:{ 'Content-Type':'application/json' }, keepalive:true }).catch(function(){}); } catch(e) {}
         }
         function sfEscV117(v){ return String(v == null ? '' : v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
@@ -2070,8 +2103,10 @@ async function showRandomBibleVerse() {
   let gKey = (typeof apiKey !== 'undefined' ? apiKey : '') || '';
   let oKey = (typeof openAiKey !== 'undefined' ? openAiKey : '') || '';
   let grKey = (typeof groqKey !== 'undefined' ? groqKey : '') || '';
-  try { if (typeof db !== 'undefined' && typeof currentUser !== 'undefined' && currentUser) { const doc = await db.settings.get(currentUser); if (doc) { gKey = doc.apiKey || gKey; oKey = doc.openAiKey || oKey; grKey = doc.groqKey || grKey; } } } catch (e) {}
-  if (!String(gKey || '').trim() && !String(oKey || '').trim() && !String(grKey || '').trim()) return; // no key -> keep the 1-of-3 hardcoded verse
+  let clKey = (typeof claudeKey !== 'undefined' ? claudeKey : '') || '';
+  let dsKey = (typeof deepseekKey !== 'undefined' ? deepseekKey : '') || '';
+  try { if (typeof db !== 'undefined' && typeof currentUser !== 'undefined' && currentUser) { const doc = await db.settings.get(currentUser); if (doc) { gKey = doc.apiKey || gKey; oKey = doc.openAiKey || oKey; grKey = doc.groqKey || grKey; clKey = doc.claudeKey || clKey; dsKey = doc.deepseekKey || dsKey; } } } catch (e) {}
+  if (!String(gKey || '').trim() && !String(oKey || '').trim() && !String(grKey || '').trim() && !String(clKey || '').trim() && !String(dsKey || '').trim()) return; // no key -> keep the 1-of-3 hardcoded verse
   // With a key: ask the AI for ONE random NIV verse — not from any hardcoded list.
   const prompt = 'Return ONLY valid JSON, no markdown, no extra text: {"text":"...","ref":"Book Chapter:Verse"}. Pick ONE random Bible verse in the New International Version (NIV), from any book of the Bible. It must NOT be Philippians 4:13, Jeremiah 29:11, or Isaiah 41:10. Quote the NIV wording exactly.';
   try {
@@ -2176,6 +2211,11 @@ window.onload = async function() {
                         alert('Username already exists in IndexedDB.');
                         return;
                     }
+                    // V1.18: when signed in with Google, the username must be free worldwide ("A" taken -> use "As")
+                    if (window._sfAuth && window._sfAuth.currentUser) {
+                        const _c = await sfUsernameClaimV118(user);
+                        if (!_c.ok) { alert(sfNameClaimMessageV118(user, _c)); return; }
+                    }
                     await db.profiles.put({
                         username: user,
                         passwordHash: await sfHashPasswordV117(pass),
@@ -2227,6 +2267,138 @@ window.onload = async function() {
             }
         }
 
+        // V1.18 global usernames: usernames/{lowercase name} -> { uid }. The first account to claim a name keeps it, so "A" cannot be reused ("As" is a different name).
+        // Needs the "usernames" database rules from the setup notes; without them every claim fails and the app says so.
+        const SF_DB_MOD_V118 = 'https://www.gstatic.com/firebasejs/13.2.0/firebase-database.js';
+        function sfNameKeyV118(name) { return String(name || '').trim().toLowerCase().replace(/[.$#\[\]\/\s]+/g, '_').slice(0, 60); }
+        async function sfUsernameClaimV118(name) {
+            // returns { ok:true } or { ok:false, reason:'taken' | 'signin' | 'error', message }
+            try {
+                const user = window._sfAuth && window._sfAuth.currentUser, rdb = window._sfDB, key = sfNameKeyV118(name);
+                if (!user || !rdb) return { ok: false, reason: 'signin' };
+                if (!key) return { ok: false, reason: 'error', message: 'empty username' };
+                const m = await import(SF_DB_MOD_V118);
+                const r = m.ref(rdb, 'usernames/' + key);
+                const snap = await m.get(r);
+                if (snap.exists()) { const v = snap.val(); return (v && v.uid === user.uid) ? { ok: true } : { ok: false, reason: 'taken' }; }
+                try { await m.set(r, { uid: user.uid, name: String(name).trim(), claimedAt: Date.now() }); }
+                catch (e) {
+                    try { const s2 = await m.get(r); if (s2.exists() && s2.val() && s2.val().uid !== user.uid) return { ok: false, reason: 'taken' }; } catch (_) {}
+                    return { ok: false, reason: 'error', message: e.message };
+                }
+                return { ok: true };
+            } catch (e) { return { ok: false, reason: 'error', message: e.message }; }
+        }
+        async function sfUsernameReleaseV118(name) {
+            try {
+                const user = window._sfAuth && window._sfAuth.currentUser, rdb = window._sfDB, key = sfNameKeyV118(name);
+                if (!user || !rdb || !key) return;
+                const m = await import(SF_DB_MOD_V118);
+                const r = m.ref(rdb, 'usernames/' + key);
+                const snap = await m.get(r);
+                if (snap.exists() && snap.val() && snap.val().uid === user.uid) await m.remove(r);
+            } catch (_) {}
+        }
+        function sfNameClaimMessageV118(name, c) {
+            if (c.reason === 'taken') return 'The username "' + name + '" is already used by another account. Please choose a different one (for example "' + name + 's").';
+            if (c.reason === 'signin') return 'Sign in with Google first so the username can be checked.';
+            return 'Could not check the username right now' + (c.message ? ' (' + c.message + ')' : '') + '. Make sure the database rules for "usernames" are published, then try again.';
+        }
+        // Cloud profile of the signed-in user: object, null (no cloud save yet) or undefined (could not be read)
+        async function sfCloudProfileV118(uid) {
+            try {
+                const m = await import(SF_DB_MOD_V118);
+                const snap = await m.get(m.ref(window._sfDB, 'users/' + uid + '/profile'));
+                return snap.exists() ? snap.val() : null;
+            } catch (_) { return undefined; }
+        }
+
+        // V1.18 import check: a backup that is linked to a Gmail must match the account found by its username
+        // and the signed-in Google account. It runs BEFORE anything is imported, so a blocked import leaves no data behind.
+        async function sfImportMismatchV118(username, local, reason) {
+            // Choice 1: pick the correct backup file. Choice 2: delete the existing account with this username and start a new one.
+            if (confirm(reason + '\n\nNothing was imported.\n\nPress OK to choose the correct backup file, or Cancel to see other options.')) return;
+            if (local) {
+                if (!confirm('Delete the existing account "' + username + '" on this device and create a new one?\n\nThis permanently deletes its decks, materials and progress on this device. Cloud data of a Google-linked account is not touched.')) return;
+                if (local.passwordHash || local.password) {
+                    const pw = await sfAskSecretV117('Enter the current password for "' + username + '" to confirm deleting it:');
+                    if (!pw || !(await sfVerifyPasswordV117(pw, local))) { alert('Incorrect password - nothing was deleted.'); return; }
+                } else if (local.googleEmail) {
+                    // linked account without a local password: only its own Google account may delete it
+                    const cu = window._sfAuth && window._sfAuth.currentUser;
+                    if (!cu || String(cu.email || '').toLowerCase().trim() !== String(local.googleEmail).toLowerCase().trim()) { alert('This account is linked to ' + local.googleEmail + '. Sign in with that Google account first, then try again. Nothing was deleted.'); return; }
+                }
+                if (prompt('Type DELETE in capital letters to permanently delete "' + username + '" from this device:') !== 'DELETE') { alert('Cancelled - nothing was deleted.'); return; }
+                try {
+                    await db.materials.where('username').equals(username).delete();
+                    await db.decks.where('username').equals(username).delete();
+                    await db.profiles.delete(username);
+                    await db.settings.delete(username);
+                    if (localStorage.getItem('studyforge_session') === username) localStorage.removeItem('studyforge_session');
+                } catch (e) { alert('Could not delete the account: ' + e.message); return; }
+                alert('Account "' + username + '" was deleted from this device. You can now create a new one.');
+            } else if (!confirm('Create a new account instead?')) return;
+            try { setAuthMode('signup'); const u = document.getElementById('loginUser'); if (u) u.value = username; } catch (_) {}
+        }
+
+        // Returns { ok:true } to continue the import, or { ok:false } to stop (nothing has been written).
+        async function sfImportGmailGateV118(data) {
+            const norm = s => String(s || '').toLowerCase().trim();
+            const username = data.profile && data.profile.username;
+            const fileGmail = norm(data.gmail || data.googleEmail || (data.profile && data.profile.googleEmail));
+            let local = null;
+            try { local = await db.profiles.get(username); } catch (_) {}
+            // 0) Edited file (for example changed coins): the checksum written at export no longer matches. Files without a checksum (older exports) pass.
+            let intact = true;
+            try { intact = await window.verifyExportDataV092(data); } catch (_) { intact = true; }
+            if (!intact) {
+                await sfImportMismatchV118(username, local, 'This backup file looks edited (its checksum does not match), for example its coins or other values were changed.');
+                return { ok: false };
+            }
+            if (!fileGmail) return { ok: true }; // local-only backup: nothing to match, normal password flow continues
+            // 1) The account found by this username must not be linked to a different Gmail than the file
+            const localGmail = norm(local && local.googleEmail);
+            if (localGmail && localGmail !== fileGmail) {
+                await sfImportMismatchV118(username, local, 'The account "' + username + '" on this device is linked to ' + localGmail + ', but this backup is linked to ' + fileGmail + '.');
+                return { ok: false };
+            }
+            // 2) The signed-in Google account must match the file's Gmail
+            const auth = window._sfAuth;
+            if (!auth) { alert('Firebase is not ready, so this Gmail-linked backup cannot be verified yet. Try again in a moment.'); return { ok: false }; }
+            let fb, user = auth.currentUser, signedInHere = false;
+            try { fb = await import('https://www.gstatic.com/firebasejs/13.2.0/firebase-auth.js'); } catch (e) { alert('Could not load Google sign-in: ' + e.message); return { ok: false }; }
+            if (!user || norm(user.email) !== fileGmail) {
+                if (!confirm('This backup is linked to ' + fileGmail + '.\n\nSign in with that Google account to import it?')) return { ok: false };
+                try {
+                    const res = await fb.signInWithPopup(auth, window._sfGoogleProvider || new fb.GoogleAuthProvider());
+                    user = res.user; signedInHere = true;
+                } catch (e) { alert('Google sign-in failed: ' + e.message); return { ok: false }; }
+            }
+            if (norm(user.email) !== fileGmail || user.emailVerified === false) {
+                if (signedInHere) { try { await fb.signOut(auth); } catch (_) {} } // do not leave the wrong Google account signed in
+                await sfImportMismatchV118(username, local, 'This backup belongs to ' + fileGmail + ', but you signed in as ' + (user.email || 'a different account') + '.');
+                return { ok: false };
+            }
+            // 3) The file may not claim more than the cloud save has (coins, xp and level). No cloud save yet = nothing to compare.
+            const cp = await sfCloudProfileV118(user.uid);
+            if (cp === undefined) { alert('Could not read your cloud save to verify this backup. Nothing was imported. Try again later.'); return { ok: false }; }
+            if (cp && norm(cp.username) === norm(username)) {
+                const fp = data.profile || {}, over = [];
+                ['coins', 'xp', 'level'].forEach(k => {
+                    const a = Number(fp[k]), b = Number(cp[k]);
+                    if (fp[k] != null && cp[k] != null && Number.isFinite(a) && Number.isFinite(b) && a > b) over.push(k + ' (' + a + ' in the file, ' + b + ' in the cloud)');
+                });
+                if (over.length) {
+                    await sfImportMismatchV118(username, local, 'This backup claims more than your cloud save has: ' + over.join(', ') + '.\n\nIf you played offline since your last sync, open StudyForge signed in so it syncs, then export again.');
+                    return { ok: false };
+                }
+            }
+            // 4) The username must be free or already owned by this Google account
+            const claim = await sfUsernameClaimV118(username);
+            if (!claim.ok) { alert(sfNameClaimMessageV118(username, claim) + '\n\nNothing was imported.'); return { ok: false }; }
+            return { ok: true };
+        }
+
         async function handleAccountImport(event) {
             const file = event.target.files[0];
             if (!file) return;
@@ -2236,6 +2408,13 @@ window.onload = async function() {
                     const importedData = JSON.parse(e.target.result);
                     if (!importedData.profile || !importedData.profile.username) {
                         throw new Error("Invalid account backup file structure.");
+                    }
+
+                    // V1.18: Gmail-linked backups must match the signed-in Google account before anything is written
+                    const _gate = await sfImportGmailGateV118(importedData);
+                    if (!_gate.ok) {
+                        try { event.target.value = ''; } catch (_) {}
+                        return;
                     }
 
                     const profile = sfPublicProfileV117(importedData.profile);
@@ -2306,6 +2485,7 @@ window.onload = async function() {
             openAiKey = setDoc ? setDoc.openAiKey || '' : '';
             groqKey = setDoc ? setDoc.groqKey || '' : '';
             claudeKey = setDoc ? setDoc.claudeKey || '' : '';
+            deepseekKey = setDoc ? setDoc.deepseekKey || '' : '';
              // FIX: fill Gender + Birthday inputs from saved profile, otherwise they show Select/empty and wipe each other on next save
              try{ const _g = (userProfile && userProfile.gender) || localStorage.getItem('studyforge_gender') || ''; const _ge = document.getElementById('profileGender'); if(_ge && _g) _ge.value = _g; }catch(e){}
              try{ const _b = (userProfile && userProfile.birthday) || localStorage.getItem('studyforge_birthday') || ''; const _be = document.getElementById('profileBirthday'); if(_be && _b) _be.value = _b; }catch(e){}
@@ -2317,6 +2497,7 @@ window.onload = async function() {
             if (openAiKey) { var _oai = document.getElementById('settingsOpenAiKey'); if(_oai) _oai.value = openAiKey; }
             if (groqKey) { var _g = document.getElementById('settingsGroqKey'); if(_g) _g.value = groqKey; }
             if (claudeKey) { var _cl = document.getElementById('settingsClaudeKey'); if(_cl) _cl.value = claudeKey; }
+            if (deepseekKey) { var _ds = document.getElementById('settingsDeepseekKey'); if(_ds) _ds.value = deepseekKey; }
             applyUserPfp();
             renderSubjectBarChart();
             updateAudioDisplays();
@@ -2341,7 +2522,7 @@ window.onload = async function() {
             if (typeof showAutoSaveIndicatorV092 === 'function') showAutoSaveIndicatorV092();
             try {
                 apiKey = keyVal.trim(); 
-                await db.settings.put({ username: currentUser, apiKey: apiKey, openAiKey: openAiKey, groqKey: groqKey, claudeKey: claudeKey }); 
+                await db.settings.put({ username: currentUser, apiKey: apiKey, openAiKey: openAiKey, groqKey: groqKey, claudeKey: claudeKey, deepseekKey: deepseekKey }); 
                 try{ if(window.sfSyncVaultV117) await window.sfSyncVaultV117(); }catch(e){} try{ if(typeof saveUserToServerV092 === 'function') await saveUserToServerV092(); }catch(e){} 
             } finally {
                 if (typeof hideAutoSaveIndicatorV092 === 'function') setTimeout(hideAutoSaveIndicatorV092, 300);
@@ -2352,7 +2533,7 @@ window.onload = async function() {
             if (typeof showAutoSaveIndicatorV092 === 'function') showAutoSaveIndicatorV092();
             try {
                 openAiKey = keyVal.trim();
-                await db.settings.put({ username: currentUser, apiKey: apiKey, openAiKey: openAiKey, groqKey: groqKey, claudeKey: claudeKey });
+                await db.settings.put({ username: currentUser, apiKey: apiKey, openAiKey: openAiKey, groqKey: groqKey, claudeKey: claudeKey, deepseekKey: deepseekKey });
                 try{ if(window.sfSyncVaultV117) await window.sfSyncVaultV117(); }catch(e){} try{ if(typeof saveUserToServerV092 === 'function') await saveUserToServerV092(); }catch(e){}
             } finally {
                 if (typeof hideAutoSaveIndicatorV092 === 'function') setTimeout(hideAutoSaveIndicatorV092, 300);
@@ -2362,7 +2543,7 @@ window.onload = async function() {
             if (typeof showAutoSaveIndicatorV092 === 'function') showAutoSaveIndicatorV092();
             try {
                 groqKey = keyVal.trim();
-                await db.settings.put({ username: currentUser, apiKey: apiKey, openAiKey: openAiKey, groqKey: groqKey, claudeKey: claudeKey });
+                await db.settings.put({ username: currentUser, apiKey: apiKey, openAiKey: openAiKey, groqKey: groqKey, claudeKey: claudeKey, deepseekKey: deepseekKey });
                 try{ if(window.sfSyncVaultV117) await window.sfSyncVaultV117(); }catch(e){} try{ if(typeof saveUserToServerV092 === 'function') await saveUserToServerV092(); }catch(e){}
             } finally {
                 if (typeof hideAutoSaveIndicatorV092 === 'function') setTimeout(hideAutoSaveIndicatorV092, 300);
@@ -2372,7 +2553,17 @@ window.onload = async function() {
             if (typeof showAutoSaveIndicatorV092 === 'function') showAutoSaveIndicatorV092();
             try {
                 claudeKey = (keyVal || '').trim();
-                await db.settings.put({ username: currentUser, apiKey: apiKey, openAiKey: openAiKey, groqKey: groqKey, claudeKey: claudeKey });
+                await db.settings.put({ username: currentUser, apiKey: apiKey, openAiKey: openAiKey, groqKey: groqKey, claudeKey: claudeKey, deepseekKey: deepseekKey });
+                try{ if(window.sfSyncVaultV117) await window.sfSyncVaultV117(); }catch(e){} try{ if(typeof saveUserToServerV092 === 'function') await saveUserToServerV092(); }catch(e){}
+            } finally {
+                if (typeof hideAutoSaveIndicatorV092 === 'function') setTimeout(hideAutoSaveIndicatorV092, 300);
+            }
+        }
+        async function saveDeepseekKey(keyVal) {
+            if (typeof showAutoSaveIndicatorV092 === 'function') showAutoSaveIndicatorV092();
+            try {
+                deepseekKey = (keyVal || '').trim();
+                await db.settings.put({ username: currentUser, apiKey: apiKey, openAiKey: openAiKey, groqKey: groqKey, claudeKey: claudeKey, deepseekKey: deepseekKey });
                 try{ if(window.sfSyncVaultV117) await window.sfSyncVaultV117(); }catch(e){} try{ if(typeof saveUserToServerV092 === 'function') await saveUserToServerV092(); }catch(e){}
             } finally {
                 if (typeof hideAutoSaveIndicatorV092 === 'function') setTimeout(hideAutoSaveIndicatorV092, 300);
@@ -3206,6 +3397,7 @@ function updateCustomAudioShopUI() {
                 await db.decks.where('username').equals(currentUser).delete();
                 await db.profiles.delete(currentUser);
                 await db.settings.delete(currentUser);
+                try { await sfUsernameReleaseV118(currentUser); } catch (_) {}
                 alert("Account successfully deleted.");
                 logout();
             } catch (err) {
@@ -3278,7 +3470,7 @@ function updateCustomAudioShopUI() {
             }
             hideFnfBanner();
 
-            ['overview', 'upload', 'homework', 'decks', 'quizzes', 'wordgame', 'notemaker', 'mindmap', 'exam', 'quests', 'socials', 'shop', 'profile', 'leaderboard', 'report'].forEach(t => {
+            ['overview', 'upload', 'homework', 'decks', 'quizzes', 'wordgame', 'notemaker', 'mindmap', 'exam', 'quests', 'socials', 'shop', 'profile', 'leaderboard', 'report', 'guide'].forEach(t => {
                 const btn = document.getElementById(`sidebar-${t}`);
                 const content = document.getElementById(`content-${t}`);
                 if (t === tabId) {
@@ -3664,11 +3856,11 @@ Do not include any other text.`;
             // (Added after success only — if the 1st copy fails, the 2nd copy still gets a chance.)
             window._sfBatchHashes = new Set();
             if (!openAiKey && !groqKey && !claudeKey) console.warn('SF: No OpenAI, Groq or Claude key saved — Gemini-only mode.');
-            if (!openAiKey && !groqKey && !claudeKey) { try { listContainer.innerHTML = `<p class="text-xs text-amber-600 col-span-2 font-semibold">Note: No backup keys (OpenAI/Groq) saved — running Gemini-only. Paste them in Settings to enable fallback.</p>`; } catch(e){} }
             // Hashes of images already saved in an EARLIER batch (loaded from your saved materials).
             const _sfExistingHashes = new Set((typeof materials !== 'undefined' ? materials : []).map(m => m._sfHash).filter(Boolean));
             const listContainer = document.getElementById('materialListContainer');
             const originalHtml = listContainer.innerHTML;
+            if (!openAiKey && !groqKey && !claudeKey) { try { listContainer.innerHTML = `<p class="text-xs text-amber-600 col-span-2 font-semibold">Note: No backup keys (OpenAI/Groq) saved — running Gemini-only. Paste them in Settings to enable fallback.</p>`; } catch(e){} }
 
             // Soft check against 100 MB limit
             try {
@@ -3692,10 +3884,11 @@ Do not include any other text.`;
                  const isAudioVideo = (typeof isAudioVideoFileV092 === 'function' ? isAudioVideoFileV092(file) : false);
                  const isPptx = fileName.endsWith('.pptx');
                  const isXlsx = fileName.endsWith('.xlsx') || fileName.endsWith('.xls');
+                 const isDoc = fileName.endsWith('.doc');
 
                 try {
                     if (isImage) {
-                        if (!apiKey && !openAiKey && !groqKey && !claudeKey) {
+                        if (!apiKey && !openAiKey && !groqKey && !claudeKey && !deepseekKey) {
                             alert("Image OCR requires an API Key — Gemini or OpenAI. Please set one in Settings first.");
                             openSettingsModal();
                             continue;
@@ -3784,11 +3977,21 @@ Do not include any other text.`;
                     } else if (isDocx) {
                         const arrayBuffer = await file.arrayBuffer();
                         const result = await mammoth.extractRawText({ arrayBuffer });
+                        if (!result.value || result.value.trim().length < 2) throw new Error('No text found in this DOCX');
                         await db.materials.add({
                             username: currentUser,
                             name: file.name,
                             size: (file.size / 1024).toFixed(1) + ' KB',
                             content: result.value
+                        });
+                    } else if (isDoc) {
+                        listContainer.innerHTML = `<p class="text-xs text-brand-500 col-span-2 font-semibold"><i class="fa-solid fa-spinner fa-spin mr-2"></i>Extracting DOC "${sfEscV117(file.name)}"...</p>`;
+                        const docText = await extractTextFromDOC(file);
+                        await db.materials.add({
+                            username: currentUser,
+                            name: file.name + " (DOC)",
+                            size: (file.size / 1024).toFixed(1) + ' KB',
+                            content: docText
                         });
                     } else if (isPdf) {
                         listContainer.innerHTML = `<p class="text-xs text-brand-500 col-span-2 font-semibold"><i class="fa-solid fa-spinner fa-spin mr-2"></i>Extracting PDF "${sfEscV117(file.name)}" (${file.size} bytes)...</p>`;
@@ -3813,7 +4016,7 @@ Do not include any other text.`;
                          materials = await db.materials.where('username').equals(currentUser).toArray(); renderMaterials(); continue;
                      } else if (isAudioVideo) {
                         if (!apiKey) { alert("Audio/Video transcription requires a Gemini API Key. Please set it in Settings first."); openSettingsModal(); listContainer.innerHTML = originalHtml; continue; }
-                        if (file.size > 20 * 1024 * 1024) { alert("Audio/Video file too large for Gemini inline transcription (max ~20 MB). Please trim / split to under 20 MB, or use TranscriptMagic for YouTube."); listContainer.innerHTML = originalHtml; continue; }
+                        if (file.size > 14 * 1024 * 1024) { alert("Audio/Video file too large for Gemini inline transcription (max ~14 MB). Please trim / split to under 14 MB, or use TranscriptMagic for YouTube."); listContainer.innerHTML = originalHtml; continue; }
                         listContainer.innerHTML = `<p class="text-xs text-brand-500 col-span-2 font-semibold"><i class="fa-solid fa-spinner fa-spin mr-2"></i>Transcribing "${sfEscV117(file.name)}" with Gemini...</p>`;
                         const transcript = await extractTextFromAudioVideo(file);
                         if (!transcript || transcript.length < 2) { alert(`No speech found in: ${sfEscV117(file.name)}`); listContainer.innerHTML = originalHtml; continue; }
@@ -3938,6 +4141,7 @@ Do not include any other text.`;
                  const isAudioVideo = (typeof isAudioVideoFileV092 === 'function' ? isAudioVideoFileV092(file) : false);
                  const isPptx = fileName.endsWith('.pptx');
                  const isXlsx = fileName.endsWith('.xlsx') || fileName.endsWith('.xls');
+                 const isDoc = fileName.endsWith('.doc');
 
             try {
                 let textContent = '';
@@ -3950,6 +4154,8 @@ Do not include any other text.`;
                     const arrayBuffer = await file.arrayBuffer();
                     const result = await mammoth.extractRawText({ arrayBuffer });
                     textContent = result.value;
+                } else if (isDoc) {
+                    textContent = await extractTextFromDOC(file);
                 } else if (isPdf) {
                     textContent = await extractTextFromPDF(file);
                 } else if (isPptx) {
@@ -3957,7 +4163,7 @@ Do not include any other text.`;
                 } else if (isXlsx) {
                     textContent = await extractTextFromXLSX(file);
                 } else if (isAudioVideo) {
-                    if (file.size > 20 * 1024 * 1024) { throw new Error("Audio/Video file too large for Gemini inline transcription (max ~20 MB). Please trim / split to under 20 MB."); }
+                    if (file.size > 14 * 1024 * 1024) { throw new Error("Audio/Video file too large for Gemini inline transcription (max ~14 MB). Please trim / split to under 14 MB."); }
                     textContent = await extractTextFromAudioVideo(file);
                 } else {
                     textContent = await file.text();
@@ -4437,6 +4643,12 @@ Rules:
                     const txt = await r.text();
                     if (!r.ok) return say('Claude FAILED: HTTP ' + r.status + ' — ' + txt.slice(0, 250), false);
                     return say('Claude OK — key works, credits available.', true);
+                } else if (which === 'deepseek') {
+                    if (!deepseekKey) return say('DeepSeek: NO KEY saved in this file. Paste it above first.', false);
+                    const r = await fetch('https://api.deepseek.com/chat/completions', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + deepseekKey }, body: JSON.stringify({ model: 'deepseek-flash', messages: [{ role: 'user', content: 'Reply with just the word OK' }], max_tokens: 5 }) });
+                    const txt = await r.text();
+                    if (!r.ok) return say('DeepSeek FAILED: HTTP ' + r.status + ' — ' + txt.slice(0, 250), false);
+                    return say('DeepSeek OK — key works.', true);
                 } else {
                     return say('Unknown test target.', false);
                 }
@@ -4444,11 +4656,49 @@ Rules:
         }
         function _sfIsValidJson(text) { try { const _e = (typeof extractJson === 'function') ? extractJson(text) : text; JSON.parse(_e); return true; } catch (e) { return false; } }
 function _sfJsonCheck(text, provider, model) {
-  if (!_sfIsValidJson(text)) { window._sfLastAiTrace[provider] = 'FILTERED ' + model + ': replied but NOT valid JSON, trying next AI'; return false; }
+  if (!_sfIsValidJson(text)) { window._sfLastBadJson = text; window._sfLastAiTrace[provider] = 'FILTERED ' + model + ': replied but NOT valid JSON, trying next AI'; return false; }
   window._sfLastAiTrace[provider] = 'OK ' + model + ' (valid JSON)'; return true;
 }
+/* V1.18 Local JSON repair: fixes replies that were cut off mid-way (closes strings/brackets after the last complete item). */
+function _sfLocalJsonRepair(text) {
+  let t = String(text || '').trim().replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/, '');
+  const start = t.search(/[\[{]/); if (start < 0) return null; t = t.slice(start);
+  try { JSON.parse(t); return t; } catch (e) {}
+  let inStr = false, esc = false; const stack = []; let good = -1, goodStack = [];
+  for (let i = 0; i < t.length; i++) {
+    const c = t[i];
+    if (inStr) { if (esc) esc = false; else if (c === '\\') esc = true; else if (c === '"') inStr = false; continue; }
+    if (c === '"') inStr = true;
+    else if (c === '{' || c === '[') stack.push(c);
+    else if (c === '}' || c === ']') { stack.pop(); if (stack.length <= 2) { good = i + 1; goodStack = stack.slice(); } }
+  }
+  const closeWith = (str, st) => str + st.slice().reverse().map(b => b === '{' ? '}' : ']').join('');
+  const tries = [];
+  if (good > 0) tries.push(closeWith(t.slice(0, good).replace(/,\s*$/, ''), goodStack)); // drop the incomplete last item
+  if (!inStr) tries.push(closeWith(t.replace(/,\s*$/, ''), stack));
+  for (const c of tries) { try { JSON.parse(c); return c; } catch (e) {} }
+  return null;
+}
+/* V1.18 callGeminiApi wrapper: when JSON is required and every AI returned invalid JSON, first repair locally (free),
+   then ask an AI once to repair the bad text. The normal AI chain still runs first, exactly as before. */
 async function callGeminiApi(promptText, imageBase64 = null, mimeType = null, options = {}) {
-            if (!apiKey && !openAiKey && !groqKey && !claudeKey) throw new Error("API Key is missing.");
+  window._sfLastBadJson = null;
+  try { return await _sfCallAiCore(promptText, imageBase64, mimeType, options); }
+  catch (err) {
+    const bad = window._sfLastBadJson;
+    if (!options.requireJson || options._sfRepairing || !bad) throw err;
+    const local = _sfLocalJsonRepair(bad);
+    if (local) { window._sfLastAiTrace && (window._sfLastAiTrace.repair = 'local repair OK'); return { text: local }; }
+    try {
+      const fixPrompt = 'The text below was meant to be ONE valid JSON value but is malformed or cut off. Repair it: fix quotes, commas and brackets; if it was cut off, close it after the last complete item and drop the incomplete one. Do not add or change content. Return ONLY the corrected JSON.\n\n' + String(bad).slice(0, 30000);
+      const r = await _sfCallAiCore(fixPrompt, null, null, { ...options, _sfRepairing: true });
+      window._sfLastAiTrace && (window._sfLastAiTrace.repair = 'AI repair OK');
+      return r;
+    } catch (e2) { throw err; }
+  }
+}
+async function _sfCallAiCore(promptText, imageBase64 = null, mimeType = null, options = {}) {
+            if (!apiKey && !openAiKey && !groqKey && !claudeKey && !deepseekKey) throw new Error("API Key is missing.");
             const timeoutMs = options.timeoutMs || 45000;
             const maxAttempts = options.maxAttempts || 2;
             // Prefer current fast model first, then one stable backup
@@ -4460,7 +4710,7 @@ async function callGeminiApi(promptText, imageBase64 = null, mimeType = null, op
             }
 
             let lastError = null;
-            window._sfLastAiTrace = { gemini: apiKey ? 'not tried' : 'no key', openai: openAiKey ? 'not tried' : 'NO KEY SAVED IN THIS FILE', groq: groqKey ? 'not tried' : 'NO KEY SAVED IN THIS FILE', claude: claudeKey ? 'not tried' : 'NO KEY SAVED IN THIS FILE', at: new Date().toISOString() };
+            window._sfLastAiTrace = { gemini: apiKey ? 'not tried' : 'no key', openai: openAiKey ? 'not tried' : 'NO KEY SAVED IN THIS FILE', groq: groqKey ? 'not tried' : 'NO KEY SAVED IN THIS FILE', claude: claudeKey ? 'not tried' : 'NO KEY SAVED IN THIS FILE', deepseek: deepseekKey ? 'not tried' : 'NO KEY SAVED IN THIS FILE', at: new Date().toISOString() };
 
             async function fetchWithTimeout(url, init) {
                 const controller = new AbortController();
@@ -4485,7 +4735,7 @@ async function callGeminiApi(promptText, imageBase64 = null, mimeType = null, op
                             {
                                 method: 'POST',
                                 headers: { 'Content-Type': 'application/json' },
-                                body: JSON.stringify({ contents: [{ parts }] })
+                                body: JSON.stringify(options.requireJson ? { contents: [{ parts }], generationConfig: { responseMimeType: 'application/json' } } : { contents: [{ parts }] })
                             }
                         );
                         if (!res.ok) {
@@ -4526,7 +4776,7 @@ async function callGeminiApi(promptText, imageBase64 = null, mimeType = null, op
                             const oaiRes = await fetchWithTimeout("https://api.openai.com/v1/chat/completions", {
                                 method: "POST",
                                 headers: { "Content-Type": "application/json", "Authorization": "Bearer " + openAiKey },
-                                body: JSON.stringify({ model: oaiModel, response_format: { type: "json_object" }, messages: [{ role: "system", content: "You are a JSON-only API. Respond with exactly one valid JSON object. No markdown, no code fences, no explanations, no text before or after the JSON." }, { role: "user", content: oaiContent }] })
+                                body: JSON.stringify(options.requireJson ? { model: oaiModel, response_format: { type: "json_object" }, messages: [{ role: "system", content: "You are a JSON-only API. Respond with exactly one valid JSON object. No markdown, no code fences, no explanations, no text before or after the JSON." }, { role: "user", content: oaiContent }] } : { model: oaiModel, messages: [{ role: "user", content: oaiContent }] })
                             });
                             if (!oaiRes.ok) {
                                 const errText = await oaiRes.text().catch(() => '');
@@ -4562,7 +4812,7 @@ async function callGeminiApi(promptText, imageBase64 = null, mimeType = null, op
                             const groqRes = await fetchWithTimeout("https://api.groq.com/openai/v1/chat/completions", {
                                 method: "POST",
                                 headers: { "Content-Type": "application/json", "Authorization": "Bearer " + groqKey },
-                                body: JSON.stringify({ model: groqModel, response_format: { type: "json_object" }, messages: [{ role: "system", content: "You are a JSON-only API. Respond with exactly one valid JSON object. No markdown, no code fences, no explanations, no text before or after the JSON." }, { role: "user", content: groqContent }] })
+                                body: JSON.stringify(options.requireJson ? { model: groqModel, response_format: { type: "json_object" }, messages: [{ role: "system", content: "You are a JSON-only API. Respond with exactly one valid JSON object. No markdown, no code fences, no explanations, no text before or after the JSON." }, { role: "user", content: groqContent }] } : { model: groqModel, messages: [{ role: "user", content: groqContent }] })
                             });
                             if (!groqRes.ok) {
                                 const errText = await groqRes.text().catch(() => '');
@@ -4581,6 +4831,39 @@ async function callGeminiApi(promptText, imageBase64 = null, mimeType = null, op
                             lastError = err;
                             window._sfLastAiTrace.groq = 'FAIL ' + groqModel + ': ' + String(err.message || err).slice(0,160);
                             console.warn(groqModel + " failed", err.message || err);
+                        }
+                    }
+                }
+
+                // DeepSeek fallback (OpenAI-compatible API)
+                if (deepseekKey) {
+                    const dsModels = ["deepseek-flash", "deepseek-v4-pro"];
+                    for (const dsModel of dsModels) {
+                        try {
+                            const dsContent = [{ type: "text", text: promptText }];
+                            if (imageBase64) dsContent.push({ type: "image_url", image_url: { url: imageBase64 } });
+                            const dsRes = await fetchWithTimeout("https://api.deepseek.com/chat/completions", {
+                                method: "POST",
+                                headers: { "Content-Type": "application/json", "Authorization": "Bearer " + deepseekKey },
+                                body: JSON.stringify(options.requireJson ? { model: dsModel, response_format: { type: "json_object" }, messages: [{ role: "system", content: "You are a JSON-only API. Respond with exactly one valid JSON object. No markdown, no code fences, no explanations, no text before or after the JSON." }, { role: "user", content: dsContent }] } : { model: dsModel, messages: [{ role: "user", content: dsContent }] })
+                            });
+                            if (!dsRes.ok) {
+                                const errText = await dsRes.text().catch(() => '');
+                                const status = dsRes.status;
+                                window._sfLastAiTrace.deepseek = 'FAIL ' + dsModel + ' HTTP ' + status + ': ' + errText.slice(0,120);
+                                if (status === 401 || status === 403) {
+                                    throw new Error(`API key error (HTTP ${status}): ${errText.slice(0, 200)}`);
+                                }
+                                throw new Error(`DeepSeek ${dsModel} HTTP ${status}: ${errText.slice(0, 280)}`);
+                            }
+                            const dsData = await dsRes.json();
+                            window._sfLastAiTrace.deepseek = 'OK ' + dsModel;
+                            const text = dsData?.choices?.[0]?.message?.content;
+                            if (text) { if (options.requireJson && !_sfJsonCheck(text, 'deepseek', dsModel)) continue; return { text }; }
+                        } catch (err) {
+                            lastError = err;
+                            window._sfLastAiTrace.deepseek = 'FAIL ' + dsModel + ': ' + String(err.message || err).slice(0,160);
+                            console.warn(dsModel + " failed", err.message || err);
                         }
                     }
                 }
@@ -4605,7 +4888,7 @@ async function callGeminiApi(promptText, imageBase64 = null, mimeType = null, op
                                     "anthropic-version": "2023-06-01",
                                     "anthropic-dangerous-direct-browser-access": "true"
                                 },
-                                body: JSON.stringify({ model: claudeModel, max_tokens: 8192, messages: [{ role: "user", content: claudeContent }] })
+                                body: JSON.stringify(options.requireJson ? { model: claudeModel, max_tokens: 8192, system: "You are a JSON-only API. Respond with exactly one valid JSON value (object or array, as the request asks). No markdown, no code fences, no explanations, no text before or after the JSON.", messages: [{ role: "user", content: claudeContent }] } : { model: claudeModel, max_tokens: 8192, messages: [{ role: "user", content: claudeContent }] })
                             });
                             if (!claudeRes.ok) {
                                 const errText = await claudeRes.text().catch(() => '');
@@ -4660,7 +4943,7 @@ async function extractTextFromImage(file) {
         if (file.size && file.size <= SKIP_COMPRESS_BYTES) return { dataUrl: await fileToDataUrl(file), mimeType: file.type || 'image/jpeg' };
         const objectUrl = URL.createObjectURL(file);
         try{
-            const bitmap = await createImageBitmap(objectUrl).catch(()=>null);
+            const bitmap = await createImageBitmap(file).catch(()=>null);
             if (!bitmap) return { dataUrl: await fileToDataUrl(file), mimeType: file.type || 'image/jpeg' };
             try{
                 const scale = Math.min(1, MAX_DIM / Math.max(bitmap.width, bitmap.height));
@@ -4748,41 +5031,96 @@ function isAudioVideoFileV092(file) {
 }
 
 
-        async function extractTextFromPDF(file) {
-            return new Promise(async (resolve, reject) => {
-                try {
-                    const arrayBuffer = await file.arrayBuffer();
-                    if (typeof pdfjsLib === 'undefined') {
-                        throw new Error("PDF.js library not loaded");
-                    }
-                    const loadingTask = pdfjsLib.getDocument({ data: arrayBuffer });
-                    const pdf = await loadingTask.promise;
-                    let fullText = "";
-                    // Limit to first 50 pages for safety
-                    const maxPages = Math.min(pdf.numPages, 50);
-                    for (let i = 1; i <= maxPages; i++) {
-                        const page = await pdf.getPage(i);
-                        const textContent = await page.getTextContent();
-                        const pageText = textContent.items.map(item => item.str).join(" ");
-                        fullText += pageText + "\n\n";
-                        // Update progress if possible
-                        if (i % 5 === 0) {
-                            console.log(`PDF extraction: ${i}/${maxPages} pages`);
-                        }
-                    }
-                    if (pdf.numPages > 50) {
-                        fullText += `\n[... ${pdf.numPages - 50} more pages truncated for length ...]`;
-                    }
-                    const cleaned = fullText.replace(/\s+/g, " ").trim();
-                    if (!cleaned || cleaned.length < 10) {
-                        throw new Error("No readable text found in PDF (might be scanned image - try OCR)");
-                    }
-                    resolve(cleaned);
-                } catch (err) {
-                    console.error("PDF extraction failed:", err);
-                    reject(err);
+        async function _sfTesseractOcr(dataUrl) {
+            // FREE offline OCR in the browser. Last resort when no AI provider can read the page.
+            try {
+                if (typeof Tesseract === 'undefined') {
+                    await new Promise((resolve, reject) => {
+                        const sc = document.createElement('script');
+                        sc.src = 'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';
+                        sc.onload = resolve; sc.onerror = () => reject(new Error('Could not load offline OCR'));
+                        document.head.appendChild(sc);
+                    });
                 }
-            });
+                const { data } = await Tesseract.recognize(dataUrl, 'eng+ind', { logger: () => {} });
+                return (data && data.text ? data.text : '').trim();
+            } catch (e) { console.warn('Offline OCR failed', e); return ''; }
+        }
+
+        async function _sfOcrScannedPdf(pdf) {
+            // Scanned PDF (no text layer): render each page, OCR it with the AI providers first
+            // (Gemini -> OpenAI -> Groq -> DeepSeek -> Claude, all handled inside callGeminiApi),
+            // and only if EVERY provider fails / is unavailable use free offline OCR (Tesseract).
+            const OCR_MAX_PAGES = 30;
+            const total = Math.min(pdf.numPages, OCR_MAX_PAGES);
+            let aiOn = !!(apiKey || openAiKey || groqKey || claudeKey || deepseekKey);
+            let failStreak = 0, aiPages = 0, offlinePages = 0;
+            const showMsg = (html) => { try { const lc = document.getElementById('materialListContainer'); if (lc) lc.innerHTML = html; } catch (e) {} };
+            const prompt = "Transcribe ALL visible text exactly as written. Preserve equations, labels, line breaks, and readable handwriting. Return only the transcription.";
+            const pages = [];
+            for (let i = 1; i <= total; i++) {
+                showMsg('<p class="text-xs text-brand-500 col-span-2 font-semibold"><i class="fa-solid fa-spinner fa-spin mr-2"></i>Scanned PDF - reading page ' + i + '/' + total + (aiOn ? ' with AI OCR' : ' with free offline OCR (no AI provider available)') + '...</p>');
+                const page = await pdf.getPage(i);
+                const base = page.getViewport({ scale: 1 });
+                const scale = Math.min(3, 1600 / Math.max(base.width, base.height));
+                const vp = page.getViewport({ scale: scale });
+                const canvas = document.createElement('canvas');
+                canvas.width = Math.max(1, Math.round(vp.width)); canvas.height = Math.max(1, Math.round(vp.height));
+                const ctx = canvas.getContext('2d');
+                ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, canvas.width, canvas.height);
+                await page.render({ canvasContext: ctx, viewport: vp }).promise;
+                const dataUrl = canvas.toDataURL('image/jpeg', 0.8);
+                canvas.width = 1; canvas.height = 1;
+                let text = '';
+                if (aiOn) {
+                    // Gemini free tier is ~10 requests/minute, so pace the AI calls
+                    if (typeof window._sfOcrLastCallAt === 'number') {
+                        const wait = 6000 - (Date.now() - window._sfOcrLastCallAt);
+                        if (wait > 0) await new Promise(r => setTimeout(r, wait));
+                    }
+                    try {
+                        window._sfOcrLastCallAt = Date.now();
+                        const res = await callGeminiApi(prompt, dataUrl, 'image/jpeg', { maxAttempts: 1, timeoutMs: 30000 });
+                        text = ((res && res.text) || '').trim();
+                        failStreak = 0;
+                        if (text.length >= 2) aiPages++; else text = '';
+                    } catch (err) {
+                        failStreak++;
+                        const m = String(err && err.message || '').toLowerCase();
+                        if (failStreak >= 2 || m.includes('api key') || m.includes('401') || m.includes('403')) aiOn = false; // all providers failing -> offline for the rest
+                        text = '';
+                    }
+                }
+                if (!text) {
+                    text = await _sfTesseractOcr(dataUrl);
+                    if (text) offlinePages++;
+                }
+                if (text) pages.push(text);
+            }
+            if (!pages.length) throw new Error('No readable text found in this PDF, even with OCR.');
+            let out = pages.join('\n\n');
+            if (pdf.numPages > total) out += '\n\n[... OCR stopped after ' + total + ' of ' + pdf.numPages + ' pages ...]';
+            console.log('PDF OCR done: ' + aiPages + ' page(s) via AI, ' + offlinePages + ' page(s) via offline OCR');
+            return out;
+        }
+
+        async function extractTextFromPDF(file) {
+            const arrayBuffer = await file.arrayBuffer();
+            if (typeof pdfjsLib === 'undefined') throw new Error("PDF.js library not loaded");
+            const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+            let fullText = "";
+            // Text layer: first 50 pages
+            const maxPages = Math.min(pdf.numPages, 50);
+            for (let i = 1; i <= maxPages; i++) {
+                const page = await pdf.getPage(i);
+                const textContent = await page.getTextContent();
+                fullText += textContent.items.map(item => item.str).join(" ") + "\n\n";
+            }
+            if (pdf.numPages > 50) fullText += `\n[... ${pdf.numPages - 50} more pages truncated for length ...]`;
+            const cleaned = fullText.replace(/\s+/g, " ").trim();
+            if (cleaned.length >= 10) return cleaned;
+            // No text layer = scanned PDF -> OCR (AI first, offline OCR as the last resort)
+            return await _sfOcrScannedPdf(pdf);
         }
 
 
@@ -5165,7 +5503,7 @@ ${materialContext}`;
                     if (sc) { let err = document.getElementById('_sfQuizError'); if (!err) { err = document.createElement('p'); err.id = '_sfQuizError'; err.className = 'text-xs font-bold text-red-500'; sc.prepend(err); } err.textContent = msg; }
                 } catch (_) {}
                 resetQuiz();
-                if (!apiKey && !openAiKey && !groqKey && !claudeKey && typeof openSettingsModal === 'function') openSettingsModal();
+                if (!apiKey && !openAiKey && !groqKey && !claudeKey && !deepseekKey && typeof openSettingsModal === 'function') openSettingsModal();
             }
         }
 
@@ -5461,6 +5799,7 @@ ${materialContext}`;
                  const isAudioVideo = (typeof isAudioVideoFileV092 === 'function' ? isAudioVideoFileV092(file) : false);
                  const isPptx = fileName.endsWith('.pptx');
                  const isXlsx = fileName.endsWith('.xlsx') || fileName.endsWith('.xls');
+                 const isDoc = fileName.endsWith('.doc');
 
             if (status) {
                 status.classList.remove('hidden');
@@ -5470,7 +5809,7 @@ ${materialContext}`;
             try {
                 let extracted = "";
                 if (isImage) {
-                    if (!apiKey && !openAiKey && !groqKey && !claudeKey) {
+                    if (!apiKey && !openAiKey && !groqKey && !claudeKey && !deepseekKey) {
                         alert("Image OCR requires an API Key — Gemini or OpenAI. Please set one in Settings first.");
                         openSettingsModal();
                         if (status) status.textContent = "Upload cancelled — API key required for images.";
@@ -5482,6 +5821,9 @@ ${materialContext}`;
                     const arrayBuffer = await file.arrayBuffer();
                     const result = await mammoth.extractRawText({ arrayBuffer });
                     extracted = result.value || "";
+                } else if (isDoc) {
+                    if (status) status.textContent = "Extracting DOC " + file.name + "...";
+                    extracted = await extractTextFromDOC(file);
                 } else if (isPdf) {
                     if (status) status.textContent = "Extracting PDF " + file.name + "...";
                     extracted = await extractTextFromPDF(file);
@@ -5493,7 +5835,7 @@ ${materialContext}`;
                     extracted = await extractTextFromXLSX(file);
                 } else if (isAudioVideo) {
                     if (!apiKey) { alert("Audio/Video transcription requires a Gemini API Key. Please set it in Settings first."); openSettingsModal(); if (status) status.textContent = "Upload cancelled — API key required for audio/video."; event.target.value = ""; return; }
-                    if (file.size > 20 * 1024 * 1024) { alert("Audio/Video file too large for Gemini inline transcription (max ~20 MB). Please trim / split to under 20 MB."); if (status) status.textContent = "File too large for Gemini transcription (max 20 MB)."; event.target.value = ""; return; }
+                    if (file.size > 14 * 1024 * 1024) { alert("Audio/Video file too large for Gemini inline transcription (max ~14 MB). Please trim / split to under 14 MB."); if (status) status.textContent = "File too large for Gemini transcription (max 14 MB)."; event.target.value = ""; return; }
                     if (status) status.textContent = "Transcribing " + file.name + " with Gemini...";
                     extracted = await extractTextFromAudioVideo(file);
                 } else {
@@ -5522,19 +5864,15 @@ ${materialContext}`;
         }
 
         async function generateMindMap() {
-            const topic = (document.getElementById('mindMapTopic').value || '').trim();
-            const source = (mindMapSourceText || '').trim();
-            let content = source || topic;
-
-            if (!content) {
-                // Fall back to uploaded materials
-                if (typeof materials !== 'undefined' && materials.length) {
-                    content = materials.map(m => m.content || '').join('\n\n').slice(0, 15000);
-                }
+            // Source = notes converted from Note Maker (one-shot), otherwise the Materials page
+            let content = (mindMapSourceText || '').trim();
+            mindMapSourceText = "";
+            if (!content && typeof materials !== 'undefined' && materials.length) {
+                content = materials.map(m => m.content || '').join('\n\n').slice(0, 15000);
             }
-
             if (!content) {
-                alert("Please enter a topic, upload a file, or add materials first.");
+                alert("Add study materials on the Materials page first.");
+                if (typeof switchTab === 'function') switchTab('upload');
                 return;
             }
             if (!(apiKey || openAiKey || groqKey || claudeKey)) {
@@ -6018,6 +6356,7 @@ ${content.slice(0, 12000)}`;
                  const isAudioVideo = (typeof isAudioVideoFileV092 === 'function' ? isAudioVideoFileV092(file) : false);
                  const isPptx = fileName.endsWith('.pptx');
                  const isXlsx = fileName.endsWith('.xlsx') || fileName.endsWith('.xls');
+                 const isDoc = fileName.endsWith('.doc');
 
             if (status) {
                 status.classList.remove('hidden');
@@ -6027,7 +6366,7 @@ ${content.slice(0, 12000)}`;
             try {
                 let extracted = "";
                 if (isImage) {
-                    if (!apiKey && !openAiKey && !groqKey && !claudeKey) {
+                    if (!apiKey && !openAiKey && !groqKey && !claudeKey && !deepseekKey) {
                         alert("Image OCR requires an API Key — Gemini or OpenAI. Please set one in Settings first.");
                         openSettingsModal();
                         if (status) status.textContent = "Upload cancelled — API key required for images.";
@@ -6042,6 +6381,9 @@ ${content.slice(0, 12000)}`;
                     const arrayBuffer = await file.arrayBuffer();
                     const result = await mammoth.extractRawText({ arrayBuffer });
                     extracted = result.value || "";
+                } else if (isDoc) {
+                    if (status) status.textContent = "Extracting DOC " + file.name + "...";
+                    extracted = await extractTextFromDOC(file);
                 } else if (isPdf) {
                     if (status) status.textContent = "Extracting PDF " + file.name + "...";
                     extracted = await extractTextFromPDF(file);
@@ -6053,7 +6395,7 @@ ${content.slice(0, 12000)}`;
                     extracted = await extractTextFromXLSX(file);
                 } else if (isAudioVideo) {
                     if (!apiKey) { alert("Audio/Video transcription requires a Gemini API Key. Please set it in Settings first."); openSettingsModal(); if (status) status.textContent = "Upload cancelled — API key required for audio/video."; event.target.value = ""; return; }
-                    if (file.size > 20 * 1024 * 1024) { alert("Audio/Video file too large for Gemini inline transcription (max ~20 MB). Please trim / split to under 20 MB."); if (status) status.textContent = "File too large for Gemini transcription (max 20 MB)."; event.target.value = ""; return; }
+                    if (file.size > 14 * 1024 * 1024) { alert("Audio/Video file too large for Gemini inline transcription (max ~14 MB). Please trim / split to under 14 MB."); if (status) status.textContent = "File too large for Gemini transcription (max 14 MB)."; event.target.value = ""; return; }
                     if (status) status.textContent = "Transcribing " + file.name + " with Gemini...";
                     extracted = await extractTextFromAudioVideo(file);
                 } else {
@@ -6093,11 +6435,13 @@ ${content.slice(0, 12000)}`;
 
         async function generateNotes() {
             const typeEl = document.getElementById('noteMakerType');
-            const content = (noteMakerSourceText || '').trim();
+            const content = (typeof materials !== 'undefined' ? materials : []).map(m => m.content || '').join('\n\n').trim().slice(0, 30000);
+            noteMakerSourceText = content;
             const noteType = typeEl.value;
 
             if (!content) {
-                alert("Please upload a study file first.");
+                alert("Add study materials on the Materials page first.");
+                if (typeof switchTab === 'function') switchTab('upload');
                 return;
             }
             if (!(apiKey || openAiKey || groqKey || claudeKey)) {
@@ -6422,8 +6766,8 @@ ${content}`;
       if(data.materials && Array.isArray(data.materials)){ try{ if(window.materials) { data.materials.forEach(m=>{ if(!window.materials.find(x=>x.name===m.name)) window.materials.push(m); }); } }catch(_){} }
       
        // Also restore API key from transfer file (it is in settings / apiKey)
-       try{ const tfKey = ''; if(tfKey){ apiKey = tfKey; try{ if(typeof db !== 'undefined' && typeof currentUser !== 'undefined' && currentUser) await db.settings.put({ username: currentUser, apiKey: tfKey, openAiKey: openAiKey, groqKey: groqKey, claudeKey: claudeKey }); }catch(e){} const tfInp = document.getElementById('settingsApiKey'); if(tfInp) tfInp.value = tfKey; } }catch(e){}
-      try{ const tfOai = ''; if(tfOai){ openAiKey = tfOai; try{ if(typeof db !== 'undefined' && typeof currentUser !== 'undefined' && currentUser) await db.settings.put({ username: currentUser, apiKey: apiKey, openAiKey: tfOai, groqKey: groqKey, claudeKey: claudeKey }); }catch(e){} const tfOaiInp = document.getElementById('settingsOpenAiKey'); if(tfOaiInp) tfOaiInp.value = tfOai; } }catch(e){}
+       try{ const tfKey = ''; if(tfKey){ apiKey = tfKey; try{ if(typeof db !== 'undefined' && typeof currentUser !== 'undefined' && currentUser) await db.settings.put({ username: currentUser, apiKey: tfKey, openAiKey: openAiKey, groqKey: groqKey, claudeKey: claudeKey, deepseekKey: deepseekKey }); }catch(e){} const tfInp = document.getElementById('settingsApiKey'); if(tfInp) tfInp.value = tfKey; } }catch(e){}
+      try{ const tfOai = ''; if(tfOai){ openAiKey = tfOai; try{ if(typeof db !== 'undefined' && typeof currentUser !== 'undefined' && currentUser) await db.settings.put({ username: currentUser, apiKey: apiKey, openAiKey: tfOai, groqKey: groqKey, claudeKey: claudeKey, deepseekKey: deepseekKey }); }catch(e){} const tfOaiInp = document.getElementById('settingsOpenAiKey'); if(tfOaiInp) tfOaiInp.value = tfOai; } }catch(e){}
       try{ const tfClaude = ''; if(tfClaude){ claudeKey = tfClaude; try{ if(typeof db !== 'undefined' && typeof currentUser !== 'undefined' && currentUser) await db.settings.put({ username: currentUser, apiKey: apiKey, openAiKey: openAiKey, groqKey: groqKey, claudeKey: tfClaude }); }catch(e){} const tfClaudeInp = document.getElementById('settingsClaudeKey'); if(tfClaudeInp) tfClaudeInp.value = tfClaude; } }catch(e){}localStorage.setItem('studyforge_transfer_gmail', fileGmail);
       localStorage.setItem('studyforge_google_linked', fileGmail);
       document.getElementById('transferStatus').textContent="Transfer complete for "+fileGmail+".";
@@ -6445,15 +6789,106 @@ function handleYouTubeLinkOLD(){
   if(st) st.textContent = 'No direct YouTube link. Use TranscriptMagic: Open https://transcriptmagic.com/youtube/ , Paste YouTube link, Click Transcribe, Copy transcript and paste it to the text box.';
   return;
 }
+async function extractTextFromDOC(file){
+  const buf = new Uint8Array(await file.arrayBuffer());
+  // Not really a legacy .doc? Be forgiving (renamed .docx / plain text / RTF)
+  if (buf.length > 4 && buf[0] === 0x50 && buf[1] === 0x4B) {
+    if (typeof mammoth === 'undefined') throw new Error('Mammoth not loaded');
+    const r = await mammoth.extractRawText({ arrayBuffer: buf.buffer }); return (r.value || '').trim();
+  }
+  const isOle = buf.length > 512 && buf[0] === 0xD0 && buf[1] === 0xCF && buf[2] === 0x11 && buf[3] === 0xE0;
+  if (!isOle) {
+    let t = new TextDecoder('utf-8').decode(buf);
+    if (/^\s*\{\\rtf/.test(t)) t = t.replace(/\\par[d]?/g, '\n').replace(/\\'([0-9a-f]{2})/gi, function(_, h){ return String.fromCharCode(parseInt(h, 16)); }).replace(/\{\\\*[^{}]*\}/g, '').replace(/\\[a-z]+-?\d* ?/gi, '').replace(/[{}]/g, '');
+    return t.trim();
+  }
+  const dv = new DataView(buf.buffer, buf.byteOffset, buf.byteLength);
+  const u16 = function(o){ return dv.getUint16(o, true); }, u32 = function(o){ return dv.getUint32(o, true); };
+  // ---- minimal Compound File (OLE2) reader ----
+  const ss = 1 << u16(0x1E), mss = 1 << u16(0x20), cutoff = u32(0x38);
+  const sect = function(id){ return 512 + id * ss; };
+  const fat = [];
+  const difat = [];
+  for (let i = 0; i < 109; i++) { const v = u32(0x4C + i * 4); if (v < 0xFFFFFFFA) difat.push(v); }
+  let dn = u32(0x44), dc = u32(0x48);
+  while (dc-- > 0 && dn < 0xFFFFFFFA) { const o = sect(dn); for (let i = 0; i < ss / 4 - 1; i++) { const v = u32(o + i * 4); if (v < 0xFFFFFFFA) difat.push(v); } dn = u32(o + ss - 4); }
+  difat.forEach(function(id){ const o = sect(id); for (let i = 0; i < ss / 4; i++) fat.push(u32(o + i * 4)); });
+  const chain = function(start, table){ const out = []; let s = start, guard = 0; while (s < 0xFFFFFFFA && guard++ < 1000000) { out.push(s); s = table[s]; if (s === undefined) break; } return out; };
+  const readBig = function(start, size){ const out = new Uint8Array(size); let p = 0; for (const s of chain(start, fat)) { if (p >= size) break; const o = sect(s); const n = Math.min(ss, size - p); out.set(buf.subarray(o, o + n), p); p += n; } return out; };
+  const dirBytes = readBig(u32(0x30), chain(u32(0x30), fat).length * ss);
+  const entries = [];
+  for (let o = 0; o + 128 <= dirBytes.length; o += 128) {
+    const d = new DataView(dirBytes.buffer, dirBytes.byteOffset + o, 128);
+    const nl = d.getUint16(0x40, true); if (!nl) continue;
+    let name = ''; for (let i = 0; i < (nl / 2) - 1; i++) name += String.fromCharCode(d.getUint16(i * 2, true));
+    entries.push({ name: name, type: d.getUint8(0x42), start: d.getUint32(0x74, true), size: d.getUint32(0x78, true) });
+  }
+  const root = entries.find(function(e){ return e.type === 5; });
+  let miniStream = null, miniFat = null;
+  const getStream = function(name){
+    const e = entries.find(function(x){ return x.type === 2 && x.name === name; });
+    if (!e) return null;
+    if (e.size >= cutoff) return readBig(e.start, e.size);
+    if (!miniStream) {
+      miniStream = readBig(root.start, root.size);
+      const mfBytes = readBig(u32(0x3C), chain(u32(0x3C), fat).length * ss);
+      miniFat = []; const mdv = new DataView(mfBytes.buffer, mfBytes.byteOffset, mfBytes.byteLength);
+      for (let i = 0; i + 4 <= mfBytes.length; i += 4) miniFat.push(mdv.getUint32(i, true));
+    }
+    const out = new Uint8Array(e.size); let p = 0;
+    for (const s of chain(e.start, miniFat)) { if (p >= e.size) break; const n = Math.min(mss, e.size - p); out.set(miniStream.subarray(s * mss, s * mss + n), p); p += n; }
+    return out;
+  };
+  const wd = getStream('WordDocument');
+  if (!wd) throw new Error('Not a Word .doc file (no WordDocument stream)');
+  const w = new DataView(wd.buffer, wd.byteOffset, wd.byteLength);
+  if (w.getUint16(0, true) !== 0xA5EC) throw new Error('Unrecognized Word file format');
+  const flags = w.getUint16(0x0A, true);
+  if (flags & 0x0100) throw new Error('This .doc is password-protected / encrypted');
+  const tbl = getStream((flags & 0x0200) ? '1Table' : '0Table');
+  if (!tbl) throw new Error('Word table stream missing');
+  const t = new DataView(tbl.buffer, tbl.byteOffset, tbl.byteLength);
+  const ccpText = w.getUint32(0x4C, true), fcClx = w.getUint32(0x1A2, true), lcbClx = w.getUint32(0x1A6, true);
+  if (!lcbClx) throw new Error('Unsupported .doc (no text piece table)');
+  let pos = fcClx;
+  while (tbl[pos] === 1) pos += 3 + t.getUint16(pos + 1, true);
+  if (tbl[pos] !== 2) throw new Error('Unsupported .doc structure');
+  const lcb = t.getUint32(pos + 1, true), plc = pos + 5, n = (lcb - 4) / 12;
+  let text = '';
+  for (let i = 0; i < n; i++) {
+    const cpS = t.getUint32(plc + i * 4, true), cpE = Math.min(t.getUint32(plc + (i + 1) * 4, true), ccpText);
+    if (cpS >= ccpText) break;
+    const fc = t.getUint32(plc + (n + 1) * 4 + i * 8 + 2, true), len = cpE - cpS;
+    if (fc & 0x40000000) { const o = (fc & 0x3FFFFFFF) >>> 1; text += new TextDecoder('windows-1252').decode(wd.subarray(o, o + len)); }
+    else { text += new TextDecoder('utf-16le').decode(wd.subarray(fc, fc + len * 2)); }
+  }
+  text = text.replace(/\x13[^\x14\x15]*\x14/g, '').replace(/\x13[^\x15]*\x15/g, '')
+    .replace(/[\x07]/g, ' ').replace(/[\r\x0b\x0c]/g, '\n').replace(/[\x00-\x08\x0e-\x1f\x15]/g, '').replace(/\u00a0/g, ' ')
+    .replace(/[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n');
+  text = text.trim();
+  if (!text) throw new Error('No text found in this .doc');
+  return text;
+}
+
 async function extractTextFromPPTX(file){
   if(typeof JSZip==='undefined') throw new Error("JSZip not loaded");
   const zip=await JSZip.loadAsync(file);
+  const dec=function(t){ return t.replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&apos;/g,"'").replace(/&#(\d+);/g,function(_,n){return String.fromCharCode(+n);}).replace(/&amp;/g,'&'); };
+  const num=function(k){ const m=k.match(/(\d+)\.xml$/); return m?parseInt(m[1],10):0; };
+  const grab=async function(key){
+    const xml=await zip.files[key].async('string');
+    const paras=[...xml.matchAll(/<a:p[ >][\s\S]*?<\/a:p>/g)].map(function(pm){
+      return [...pm[0].matchAll(/<a:t(?:\s[^>]*)?>([^<]*)<\/a:t>/g)].map(function(m){return dec(m[1]);}).join('').trim();
+    }).filter(Boolean);
+    return paras.join('\n');
+  };
+  const slideFiles=Object.keys(zip.files).filter(function(k){return /^ppt\/slides\/slide\d+\.xml$/.test(k);}).sort(function(x,y){return num(x)-num(y);});
   let texts=[];
-  const slideFiles=Object.keys(zip.files).filter(k=>k.match(/ppt\/slides\/slide\d+\.xml/)).sort();
   for(const k of slideFiles){
-    const xml=await zip.files[k].async('string');
-    const matches=[...xml.matchAll(/<a:t>([^<]+)<\/a:t>/g)].map(m=>m[1]);
-    if(matches.length) texts.push(matches.join(' '));
+    let t=await grab(k);
+    const nk='ppt/notesSlides/notesSlide'+num(k)+'.xml';
+    if(zip.files[nk]){ const nt=await grab(nk); if(nt) t+= (t?'\n':'')+'[Speaker notes] '+nt; }
+    if(t) texts.push(t);
   }
   const joined=texts.join("\n\n").trim();
   if(!joined) throw new Error("No text found in PPTX");
@@ -7237,7 +7672,7 @@ window.addEventListener('beforeunload', function(){ try{ showAutoSaveIndicatorV0
 window.addEventListener('pagehide', function(){ syncBeforeCloseV092(); });
 document.addEventListener('visibilitychange', function(){ if(document.visibilityState==='hidden') syncBeforeCloseV092(); });
 setInterval(()=>{ try{ updateGeminiChatVisibilityV092(window._sfCurrentTabV092||'overview'); }catch(e){} }, 2000);
-async function saveUserToServerV092(){ try{ const db=window._sfDB; const auth=window._sfAuth; if(!db||!auth?.currentUser) return false; const uid=auth.currentUser.uid; const {set, ref}=await import("https://www.gstatic.com/firebasejs/13.2.0/firebase-database.js"); const localStorageData={}; try{ for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); if(k && k.startsWith('studyforge_') && !sfIsSecretKeyV117(k)) localStorageData[k]=localStorage.getItem(k); } }catch(e){} const payload={profile:sfPublicProfileV117(userProfile||{}), materials:(typeof materials!=='undefined'?materials:[]), decks:(typeof decks!=='undefined'?decks:[]), localStorageData, gmail:(localStorage.getItem('studyforge_local_gmail')||'')||(userProfile?.googleEmail||''), settings:{username: currentUser}, apiVault:(window.sfGetVaultBlobV117?window.sfGetVaultBlobV117():null), lastUpdated:Date.now()}; try{ payload.checksum=await computeChecksumV092(payload); }catch(e){} await set(ref(db, "users/"+uid), payload); return true; }catch(e){ return false; } }
+async function saveUserToServerV092(){ try{ if(window._sfNameBlockedV118) return false; const db=window._sfDB; const auth=window._sfAuth; if(!db||!auth?.currentUser) return false; const uid=auth.currentUser.uid; const {set, ref}=await import("https://www.gstatic.com/firebasejs/13.2.0/firebase-database.js"); const localStorageData={}; try{ for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); if(k && k.startsWith('studyforge_') && !sfIsSecretKeyV117(k)) localStorageData[k]=localStorage.getItem(k); } }catch(e){} const payload={profile:sfPublicProfileV117(userProfile||{}), materials:(typeof materials!=='undefined'?materials:[]), decks:(typeof decks!=='undefined'?decks:[]), localStorageData, gmail:(localStorage.getItem('studyforge_local_gmail')||'')||(userProfile?.googleEmail||''), settings:{username: currentUser}, apiVault:(window.sfGetVaultBlobV117?window.sfGetVaultBlobV117():null), lastUpdated:Date.now()}; try{ payload.checksum=await computeChecksumV092(payload); }catch(e){} await set(ref(db, "users/"+uid), payload); return true; }catch(e){ return false; } }
 async function applyCloudDataV092(val){
   if(!val) return false;
   try{ if(val.apiVault && val.apiVault.ct) localStorage.setItem('studyforge_vault', JSON.stringify(val.apiVault)); }catch(e){}
@@ -7257,10 +7692,10 @@ async function applyCloudDataV092(val){
     }
     if(val.gmail) localStorage.setItem('studyforge_local_gmail', val.gmail.toLowerCase());
      // API key is account data too — restore it from Google cloud (settings + apiKey)
-     try{ const cloudKey = ''; if(cloudKey){ apiKey = cloudKey; try{ if(typeof db !== 'undefined' && currentUser) await db.settings.put({ username: currentUser, apiKey: cloudKey, openAiKey: openAiKey, groqKey: groqKey, claudeKey: claudeKey }); }catch(e){} const inp = document.getElementById('settingsApiKey'); if(inp) inp.value = cloudKey; } }catch(e){}
+     try{ const cloudKey = ''; if(cloudKey){ apiKey = cloudKey; try{ if(typeof db !== 'undefined' && currentUser) await db.settings.put({ username: currentUser, apiKey: cloudKey, openAiKey: openAiKey, groqKey: groqKey, claudeKey: claudeKey, deepseekKey: deepseekKey }); }catch(e){} const inp = document.getElementById('settingsApiKey'); if(inp) inp.value = cloudKey; } }catch(e){}
       // V115: Restore OpenAI key from Gmail cloud too
-      try{ const cloudOai = ''; if(cloudOai){ openAiKey = cloudOai; try{ if(typeof db !== 'undefined' && currentUser) await db.settings.put({ username: currentUser, apiKey: apiKey, openAiKey: cloudOai, groqKey: groqKey, claudeKey: claudeKey }); }catch(e){} const oaiInp = document.getElementById('settingsOpenAiKey'); if(oaiInp) oaiInp.value = cloudOai; } }catch(e){}
-      try{ const cloudGroq = ''; if(cloudGroq){ groqKey = cloudGroq; try{ if(typeof db !== 'undefined' && currentUser) await db.settings.put({ username: currentUser, apiKey: apiKey, openAiKey: openAiKey, groqKey: cloudGroq, claudeKey: claudeKey }); }catch(e){} const groqInp = document.getElementById('settingsGroqKey'); if(groqInp) groqInp.value = cloudGroq; } }catch(e){}
+      try{ const cloudOai = ''; if(cloudOai){ openAiKey = cloudOai; try{ if(typeof db !== 'undefined' && currentUser) await db.settings.put({ username: currentUser, apiKey: apiKey, openAiKey: cloudOai, groqKey: groqKey, claudeKey: claudeKey, deepseekKey: deepseekKey }); }catch(e){} const oaiInp = document.getElementById('settingsOpenAiKey'); if(oaiInp) oaiInp.value = cloudOai; } }catch(e){}
+      try{ const cloudGroq = ''; if(cloudGroq){ groqKey = cloudGroq; try{ if(typeof db !== 'undefined' && currentUser) await db.settings.put({ username: currentUser, apiKey: apiKey, openAiKey: openAiKey, groqKey: cloudGroq, claudeKey: claudeKey, deepseekKey: deepseekKey }); }catch(e){} const groqInp = document.getElementById('settingsGroqKey'); if(groqInp) groqInp.value = cloudGroq; } }catch(e){}
       try{ const cloudClaude = ''; if(cloudClaude){ claudeKey = cloudClaude; try{ if(typeof db !== 'undefined' && currentUser) await db.settings.put({ username: currentUser, apiKey: apiKey, openAiKey: openAiKey, groqKey: groqKey, claudeKey: cloudClaude }); }catch(e){} const claudeInp = document.getElementById('settingsClaudeKey'); if(claudeInp) claudeInp.value = cloudClaude; } }catch(e){}
     // Refresh UI
     try{ if(typeof updateStats === 'function') updateStats(); }catch(e){}
@@ -7566,14 +8001,12 @@ async function saveTranscriptAsMaterialV092(){   try{
     if(thought.grade && thought.grade>=1 && thought.grade<=12){
       try{ recordGradeVoteV092(thought.grade, {semester:thought.semester, ta:thought.tahunAjaran, curriculum:thought.curriculum}, 'transcript-gemini-think'); }catch(e){}
     }
-    var mat={title:title, content:script, type:'transcript', source:'transcriptmagic', at:Date.now()};
-    if(typeof materials!=='undefined' && Array.isArray(materials)){ materials.push(mat); }
-    else { var arr=JSON.parse(localStorage.getItem('studyforge_transcript_materials_v092')||'[]'); arr.push(mat); localStorage.setItem('studyforge_transcript_materials_v092', JSON.stringify(arr)); }
+    await db.materials.add({username: currentUser, name: title + ' (Transcript)', size: (script.length/1024).toFixed(1)+' KB', content: script});
+    materials = await db.materials.where('username').equals(currentUser).toArray();
+    renderMaterials();
     if(st) st.textContent='Saved as material: '+title+' (app thought title + grade)';
     showToastV092('Saved as material: '+title, 'success');
     runGradeDetectorV092(title+' '+script, 'transcript');
-    var cont=document.getElementById('materialListContainer');
-    if(cont){ var div=document.createElement('div'); div.className='p-3 rounded-xl bg-white dark:bg-slate-900 border text-xs'; div.innerHTML='<b>'+title.replace(/</g,'&lt;')+'</b><p class="text-slate-400">Transcript via TranscriptMagic - '+script.length+' chars</p>'; cont.prepend(div); }
   }catch(e){ showToastV092('Save failed: '+e.message, 'error'); } }
 function clearTranscriptInputsV092(){ try{ var b=document.getElementById('transcriptScriptInputV092'); if(b) b.value=''; var st=document.getElementById('transcriptStatusV092'); if(st) st.textContent=''; }catch(e){} }
 function ensureAutoSaveV092(){
@@ -7824,6 +8257,13 @@ setTimeout(function(){ try{ addFlashCancelButtonsV092(); fixGeminiLeakV092(); en
   // Wrap all 3 Google buttons + loadAccountData so they all do the SAME full sync: profile + localStorage + IndexedDB + Firebase + UI
   var wrapped = {};
   async function afterGoogleSignIn(){
+    try{ // V1.18: reserve the username for this Google account; if another account owns it, cloud writes stay paused
+      var _nm = (typeof currentUser !== 'undefined' && currentUser) || (typeof userProfile !== 'undefined' && userProfile && userProfile.username) || '';
+      if(_nm && typeof sfUsernameClaimV118 === 'function'){
+        var _c = await sfUsernameClaimV118(_nm); window._sfNameBlockedV118 = !_c.ok;
+        if(!_c.ok){ alert(sfNameClaimMessageV118(_nm, _c) + '\n\nCloud sync is paused for this account. Switch to an account with a different username, then sign in again.'); }
+      }
+    }catch(e){}
     try{
       var auth = window._sfAuth;
       var email = (auth && auth.currentUser && auth.currentUser.email) || (typeof userProfile !== 'undefined' && userProfile && userProfile.googleEmail) || '';
@@ -7941,7 +8381,7 @@ setTimeout(function(){ try{ addFlashCancelButtonsV092(); fixGeminiLeakV092(); en
   }
   loadUserFromServerV092=loadUserFixedV092; window.loadUserFromServerV092=loadUserFixedV092;
   async function saveUserFixedV092(){
-    try{ var db=window._sfDB; var auth=window._sfAuth; if(!db||!auth||!auth.currentUser) return false; var uid=auth.currentUser.uid;
+    try{ var db=window._sfDB; var auth=window._sfAuth; if(window._sfNameBlockedV118||!db||!auth||!auth.currentUser) return false; var uid=auth.currentUser.uid;
       var mod=await import('https://www.gstatic.com/firebasejs/13.2.0/firebase-database.js'); var localStorageData={}; try{ for(var i=0;i<localStorage.length;i++){ var k=localStorage.key(i); if(k&&k.indexOf('studyforge_')===0&&!sfIsSecretKeyV117(k)) localStorageData[k]=localStorage.getItem(k); } }catch(err){}
       var payload=cleanForFirebaseV092({ profile:sfPublicProfileV117(typeof userProfile!=='undefined'?userProfile:{}), materials:(typeof materials!=='undefined'?materials:[]), decks:(typeof decks!=='undefined'?decks:[]), localStorageData:localStorageData, gmail:(localStorage.getItem('studyforge_local_gmail')||'')||((typeof userProfile!=='undefined'&&userProfile&&userProfile.googleEmail)||''), settings:{username:(typeof currentUser!=='undefined'?currentUser:'')}, apiVault:(window.sfGetVaultBlobV117?window.sfGetVaultBlobV117():null), lastUpdated:Date.now() });
       payload.checksum=await computeChecksumFixedV092(payload); await mod.set(mod.ref(db,'users/'+uid),payload); window._sfChecksumMismatchV092=false; return true; }catch(err){ return false; }
@@ -8096,7 +8536,7 @@ function setExamMode(mode) {
 function startExamFlow(customConfirmed) {
   const mats = (typeof materials !== 'undefined' && materials.length) ? materials : [];
   if (!mats.length) { alert('Upload materials first on the Materials page.'); return; }
-  if (!apiKey && !openAiKey && !groqKey && !claudeKey) { alert('Configure your API Key in Settings first!'); if (typeof openSettingsModal === 'function') openSettingsModal(); return; }
+  if (!apiKey && !openAiKey && !groqKey && !claudeKey && !deepseekKey) { alert('Configure your API Key in Settings first!'); if (typeof openSettingsModal === 'function') openSettingsModal(); return; }
   if (window._sfExam.mode === 'custom' && !customConfirmed) { openExamCustomTypesModal(); return; }
   const modal = document.getElementById('examExplainModal');
   const box = document.getElementById('examExplainContent');
@@ -8194,9 +8634,32 @@ function cancelExamExplain() {
 }
 document.addEventListener('keydown', function(e){ if(e.key==='Escape'){ const c=document.getElementById('examCustomTypesModal'); if(c && !c.classList.contains('hidden')) { closeExamCustomTypesModal(); return; } const r=document.getElementById('examResignModal'); if(r && !r.classList.contains('hidden')) { closeExamResignModal(); return; } const m=document.getElementById('examExplainModal'); if(m && !m.classList.contains('hidden')) cancelExamExplain(); } });
 
+/* V1.18 Layout-agnostic sanity check: if the file visibly contains more option-A lines than the direct parser produced MC questions,
+   the layout wasn't understood -> the AI converter is used instead (works for any layout). */
+function _sfExactParseSuspect(full, parsed) {
+  const txt = String(full || '');
+  // option-A lines, not counting section headings like "A. PILIHAN GANDA" / "A. Kunci Jawaban"
+  const aLines = txt.split(/\r?\n/).filter(l => /^[ \t]*[-*•]?\s*\(?[Aa][\.\)\:]\s*\S/.test(l) && !/pilihan\s*ganda|benar|salah|uraian|esai|essay|menjodoh|isian|singkat|soal|kunci|pedoman/i.test(l)).length;
+  const mcGot = (parsed || []).filter(q => q.type === 'mc' || q.type === 'matching').length;
+  if (aLines >= 2 && mcGot < Math.floor(aLines * 0.9)) return true;
+  if (txt.trim().length > 300 && !(parsed || []).length) return true;
+  // a section type is named in the file but nothing of that type was parsed -> layout not understood (e.g. flattened PDF)
+  const has = (t) => (parsed || []).some(q => q.type === t);
+  if (/benar\s*\/\s*salah|true\s*\/\s*false/i.test(txt) && !has('tf')) return true;
+  if (/menjodohkan|\bmatching\b/i.test(txt) && !has('matching')) return true;
+  if (/isian\s+singkat|short\s+answer/i.test(txt) && !has('short')) return true;
+  return false;
+}
 /* V1.17.5 Exact mode: parse questions verbatim out of uploaded materials. No AI. */
 function _sfParseExactExamQuestions(fullText) {
   let _raw = String(fullText || '');
+  // V1.18: layout-agnostic normalisation (no format is assumed):
+  //  - separator lines (---, ===, ***, ___) are dropped
+  //  - short label lines ending in ":" with no digits ("Pertanyaan:", "Options:", "Choices:", "Pilihan Jawaban:") are dropped
+  //  - a line holding ONLY a question number (optionally with a word like No./Soal/Question/Q) is joined to the next text line
+  _raw = _raw.replace(/^[ \t]*[-=*_~]{3,}[ \t]*$/gm, '');
+  _raw = _raw.replace(/^[ \t]*[^\d\n:]{1,40}:[ \t]*$/gm, (m) => (m.trim().split(/\s+/).length <= 4 && !/^[A-Ea-e][\.\)]/.test(m.trim())) ? '' : m);
+  _raw = _raw.replace(/^[ \t]*(?:(?:soal|no\.?|nomor|number|question|pertanyaan|q)[ \t]*)?\(?(\d{1,3})[ \t]*[\.\):]?[ \t]*\r?\n+[ \t]*/gim, '$1. ');
   // V1.17.10: PDFs often flatten to one long paragraph with almost no line breaks.
   // If so, re-split on question numbers, option letters, and headings before parsing.
   const _lines0 = _raw.split(/\r?\n/).filter(l => l.trim());
@@ -8204,7 +8667,9 @@ function _sfParseExactExamQuestions(fullText) {
   // section nicely line-broken but the essay section flattened into one paragraph.
   // If we only split when the whole file is flat, the essay section stays as 1 block.
   if (true) {
-    _raw = _raw.replace(/\s+(KUNCI JAWABAN DAN PEMBAHASAN|KUNCI JAWABAN|ANSWER KEY|SOAL PILIHAN GANDA|SOAL ESSAY|SOAL ESAI|SOAL URAIAN|B\.\s*SOAL ESSAY|B\.\s*SOAL ESAI)/gi, '\n$1\n');
+    // V1.18: key headings only split when they really are headings (not "...Kunci jawaban ada di halaman terakhir" inside an instruction sentence)
+    _raw = _raw.replace(/\s+(KUNCI JAWABAN DAN PEMBAHASAN|KUNCI JAWABAN|ANSWER KEY)(?=\s*(?:[:\-–]|\r?\n|$|\d{1,3}\s*[\.\)\-:]\s*[A-Ea-e]\b|[A-Z]\.\s))/gi, '\n$1\n');
+    _raw = _raw.replace(/\s+(SOAL PILIHAN GANDA|SOAL ESSAY|SOAL ESAI|SOAL URAIAN|B\.\s*SOAL ESSAY|B\.\s*SOAL ESAI)/gi, '\n$1\n');
     _raw = _raw.replace(/\s+(?=\d{1,3}[\.\)]\s+[A-Z\(])/g, '\n');
     _raw = _raw.replace(/\s+(?=[A-Ea-e][\.\\)]\s+[^\s])/g, '\n');
   }
@@ -8213,7 +8678,31 @@ function _sfParseExactExamQuestions(fullText) {
   // V1.17.13: a shared reading passage ("Stimulus Perhatikan kutipan teks berikut! ...") must start its own line, so it is never glued onto the last option of the question before it.
   _raw = _raw.replace(/(\S+)(\s+)(?=Stimulus\b|(?:Perhatikan(?:lah)?|Cermati(?:lah)?|Simak(?:lah)?|Bacalah)\s+(?:kutipan|teks|bacaan|wacana|paragraf|puisi|cerpen|artikel|berita|dialog|gambar|tabel|grafik|diagram|data|infografis)\b)/g, (m, prev) => /^\d{1,3}[\.\)]$/.test(prev) ? m : prev + '\n');
   const lines = _raw.split(/\r?\n/);
-  const keyMap = {}; // qNum -> letter index
+  const keyMap = {}; // qNum -> letter index (multiple choice)
+  // V1.18: per-section answer keys (so "1. S" of True/False never overwrites "1. B" of multiple choice)
+  const keyTF = {}, keyMatch = {}, keyText = { short: {}, essay: {} };
+  let keySec = 'mc', _lastKeyNum = 0, matchTitle = '';
+  const _secOf = (t) => { const l = String(t).toLowerCase();
+    if (/pilihan\s*ganda|multiple\s*choice/.test(l)) return 'mc';
+    if (/uraian|esai|essay/.test(l)) return 'essay';
+    if (/benar\s*[\/\-&]?\s*(?:atau\s*)?salah|true\s*[\/\-&]?\s*(?:or\s*)?false/.test(l) || /^(?:[a-z]|[ivx]+)[\.\)]\s*(?:benar|salah)\b/.test(l)) return 'tf';
+    if (/menjodoh|jodoh|pasangan|matching/.test(l)) return 'matching';
+    if (/isian|singkat|short\s*answer|melengkapi/.test(l)) return 'short';
+    return null; };
+  // A section heading looks like "A. PILIHAN GANDA", "B. Benar / Salah", "BAGIAN II: URAIAN". It is NOT an option of the current question.
+  const _headSec = (ln, curBlk) => {
+    let m = ln.match(/^(?:[A-Za-z]|[IVXivx]{1,4})[\.\)]\s+(.+)$/);
+    if (m) {
+      const body = m[1];
+      if (body.split(/\s+/).length > 7 || /\d/.test(body)) return null;
+      const sec = _secOf(body); if (!sec) return null;
+      if (!/[a-z]/.test(ln)) return sec;
+      const letter = ln[0].toUpperCase(); const expected = curBlk ? 'ABCDE'[curBlk.options.length] : null;
+      return (!curBlk || letter !== expected) ? sec : null;
+    }
+    m = ln.match(/^(?:bagian|part|section|babak)\b[^a-z0-9]*(?:[ivx]+|\d+)?[\s:\.\-–]+(.+)$/i);
+    if (m && m[1].split(/\s+/).length <= 7) return _secOf(m[1]);
+    return null; };
   const keyRe = /(\d{1,3})\s*[\.\)\:\-]\s*([A-Ea-e])/g;
   let inKey = false, section = 'mc', _stoppedAtKey = false;
   const blocks = []; // {num, section, textLines, options:[{letter,text}], optLines}
@@ -8222,13 +8711,14 @@ function _sfParseExactExamQuestions(fullText) {
   function flush() { if (cur) blocks.push(cur); cur = null; }
   function clean(s) { return String(s || '').replace(/\s+/g, ' ').trim(); }
   for (let raw of lines) {
-    const line = raw.trim();
+    // V1.18: ignore decoration around headings (**BAGIAN II**, ## Essay, === ... ===)
+    const line = raw.trim().replace(/^(?:[*#=_~]+\s*)+|(?:\s*[*#=_~]+)+$/g, '').trim();
     if (!line) continue;
     const low = line.toLowerCase();
     // V1.17.11 - THIS FILE: stop completely at KUNCI JAWABAN DAN PEMBAHASAN.
     // Everything after it is answer explanations, NOT questions. If we keep parsing,
     // its numbered sub-points ("1. Dampak...", "2. Dampak...") overwrite the real key.
-    if (/^\d+\.\s*jawaban:|^pembahasan:|^\d+\.\s*pedoman jawaban|pedoman jawaban/.test(low)) { flush(); inKey = false; _stoppedAtKey = true; continue; }
+    if (/^\d+\.\s*jawaban:|^pembahasan:|^\d+\.\s*pedoman jawaban/.test(low) || (!inKey && /pedoman jawaban/.test(low))) { flush(); inKey = false; _stoppedAtKey = true; continue; }
     if (_stoppedAtKey) continue;
     // Headings with a letter prefix, e.g. "A. SOAL PILIHAN GANDA", "B. SOAL URAIAN (ESAI)", "A. Kunci Jawaban..."
     // These are NOT option A and NOT a question - handle them before option parsing.
@@ -8239,14 +8729,30 @@ function _sfParseExactExamQuestions(fullText) {
       flush(); continue;
     }
     // Answer key section
-    if (/^kunci\b/.test(low) || /^(jawaban|answer\s*key|answers?)\b\s*[:\-]|^jawaban\s+dan\b/.test(low)) {
+    // V1.18: "kunci ..." is only the answer-key heading if nothing but a colon/dash follows, or the line itself carries key pairs like "1. B"
+    const _keyHeadOk = /^kunci\b/.test(low) && (/^kunci(?:\s+jawaban)?(?:\s+dan\s+pembahasan)?\s*[:\-–]?\s*$/.test(low) || /\d{1,3}\s*[\.\)\:\-]\s*[a-e]\b/.test(low));
+    if (_keyHeadOk || /^(jawaban|answer\s*key|answers?)\b\s*[:\-]|^jawaban\s+dan\b/.test(low)) {
       inKey = true; flush();
       let m; while ((m = keyRe.exec(line)) !== null) { const _n = parseInt(m[1], 10); if (!( _n in keyMap)) keyMap[_n] = 'ABCDE'.indexOf(m[2].toUpperCase()); }
       continue;
     }
     if (inKey) {
+      const _ks = _headSec(line, null);
+      if (_ks) { keySec = _ks; _lastKeyNum = 0; continue; }
       let m; let found = false;
-      while ((m = keyRe.exec(line)) !== null) { const _n2 = parseInt(m[1], 10); if (!(_n2 in keyMap)) keyMap[_n2] = 'ABCDE'.indexOf(m[2].toUpperCase()); found = true; }
+      if (keySec === 'tf') {
+        const re = /(\d{1,3})\s*[\.\)\:\-–]\s*(Benar|Salah|True|False|B|S|T|F)\b/gi;
+        while ((m = re.exec(line)) !== null) { const n = parseInt(m[1], 10); if (!(n in keyTF)) keyTF[n] = /^(b|t|benar|true)$/i.test(m[2]); found = true; }
+      } else if (keySec === 'matching') {
+        const re = /(\d{1,3})\s*[\.\)\:\-–—=>]+\s*([a-e])\b/gi;
+        while ((m = re.exec(line)) !== null) { const n = parseInt(m[1], 10); if (!(n in keyMatch)) keyMatch[n] = 'ABCDE'.indexOf(m[2].toUpperCase()); found = true; }
+      } else if (keySec === 'short' || keySec === 'essay') {
+        const mt = line.match(/^(\d{1,3})\s*[\.\)\:]\s*(.+)$/);
+        if (mt) { _lastKeyNum = parseInt(mt[1], 10); if (!(_lastKeyNum in keyText[keySec])) keyText[keySec][_lastKeyNum] = clean(mt[2]); found = true; }
+        else if (_lastKeyNum && keyText[keySec][_lastKeyNum] != null && !/^(soal|bagian|part|section)\b/.test(low)) { keyText[keySec][_lastKeyNum] = clean(keyText[keySec][_lastKeyNum] + ' ' + line); found = true; }
+      } else {
+        while ((m = keyRe.exec(line)) !== null) { const _n2 = parseInt(m[1], 10); if (!(_n2 in keyMap)) keyMap[_n2] = 'ABCDE'.indexOf(m[2].toUpperCase()); found = true; }
+      }
       if (found) continue;
       if (/^(soal|essay|esai|uraian|bagian|part|section)\b/.test(low)) inKey = false; else continue;
     }
@@ -8269,12 +8775,16 @@ function _sfParseExactExamQuestions(fullText) {
         _collect = false; _activeStim = clean(_stimBuf.join(' ')); _stimFresh = true;
       } else { _stimBuf.push(line); continue; }
     }
+    // V1.18: generic section headings (any layout): "A. PILIHAN GANDA", "B. Benar / Salah", "C. MENJODOHKAN", "BAGIAN II: URAIAN"
+    { const _hs = _headSec(line, cur); if (_hs) { section = _hs; flush(); if (_hs === 'matching') matchTitle = ''; continue; } }
+    // instruction line of a matching section (no number, nothing open)
+    if (section === 'matching' && !cur && !/^[\(\-*•]?\s*(?:\d{1,3}|[A-Ea-e])[\.\)\:]/.test(line)) { if (!matchTitle) matchTitle = clean(line).replace(/!+$/, ''); continue; }
     // Section headings
-    if (/soal uraian|soal esai|\(esai\)|\(uraian\)|^(soal\s*)?(essay|esai|uraian)\b/.test(low) || /^bagian.*(essay|esai|uraian)/.test(low)) { section = 'essay'; flush(); continue; }
+    if (/soal uraian|soal esai|\(esai\)|\(uraian\)|^(soal\s*)?(essay|esai|uraian)\b/.test(low) || /^(bagian|part|section|babak)\b.*(essay|esai|uraian)/.test(low)) { section = 'essay'; flush(); continue; }
     if (/pilihan\s*ganda|multiple\s*choice|soal\s*pg\b/.test(low)) { section = 'mc'; flush(); continue; }
     if (/^(true|false|benar|salah)\b/.test(low) && low.length < 40) { section = 'tf'; flush(); continue; }
     // Option line: A. text / A) text / A: text  (also "A. text B. text" on one line -> split)
-    const optSplit = line.match(/^([A-Ea-e])[\.\)\:\-]\s+(.+)$/);
+    const optSplit = line.match(/^[-*•]?\s*\(?([A-Ea-e])[\.\)\:\-]\s*(.+)$/);
     const inlineOpts = line.match(/([A-E])[\.\)]\s+[^A-E]+?(?=\s+[A-E][\.\)]\s+|$)/g);
     if (cur && cur.section !== 'essay' && inlineOpts && inlineOpts.length >= 2 && !/^\d+[\.\)]/.test(line)) {
       inlineOpts.forEach(o => { const mm = o.match(/^([A-E])[\.\)]\s+(.+)$/); if (mm) cur.options.push({ letter: mm[1], text: clean(mm[2]) }); });
@@ -8282,7 +8792,7 @@ function _sfParseExactExamQuestions(fullText) {
     }
     if (cur && optSplit && !/^\d+[\.\)]/.test(line)) { cur.options.push({ letter: optSplit[1].toUpperCase(), text: clean(optSplit[2]) }); continue; }
     // New numbered question
-    const qm = line.match(/^(?:soal|no\.?|nomor|question)\s*(\d{1,3})[\.\\)\:\-]\s+(.+)$/i) || line.match(/^(\d{1,3})[\.\\)\:\-]\s+(.+)$/);
+    const qm = line.match(/^(?:soal|no\.?|nomor|number|question|pertanyaan|q)\s*(\d{1,3})\s*[\.\\)\:\-]?\s+(.+)$/i) || line.match(/^\(?(\d{1,3})[\.\\)\:\-]\s+(.+)$/);
     if (qm) { const _qn = qm[1] || qm[3]; const _qt = qm[2] || qm[4]; if (_qn && _qt && clean(_qt).length >= 3) { flush(); const _nq = parseInt(_qn, 10); _lastNum = _nq;
       let _ps = null;
       if (_activeStim) {
@@ -8297,19 +8807,43 @@ function _sfParseExactExamQuestions(fullText) {
   }
   flush();
   const out = [];
+  const _mBlocks = blocks.filter(b => b.section === 'matching');
+  let _matchDone = false;
   blocks.forEach(b => {
+    if (b.section === 'matching') {
+      if (_matchDone) return; _matchDone = true;
+      const rightB = _mBlocks.filter(x => x.options.length >= 2).pop();
+      const lefts = _mBlocks.filter(x => x !== rightB && !x.options.length);
+      if (rightB) lefts.push(...[]);
+      const leftTxt = _mBlocks.map(x => clean(x.textLines.join(' '))).filter((t, i) => t);
+      const rights = rightB ? rightB.options : [];
+      // the block that carries the right-hand options is also the last LEFT item
+      const leftBlocks = _mBlocks.filter(x => clean(x.textLines.join(' ')));
+      if (leftBlocks.length >= 2 && rights.length >= 2) {
+        const corr = leftBlocks.map(x => { const L = keyMatch[x.num]; const pos = rights.findIndex(r => r.letter === 'ABCDE'[L]); return pos >= 0 ? pos : 0; });
+        const _nokey = leftBlocks.some(x => !Number.isFinite(keyMatch[x.num]));
+        out.push({ type: 'matching', question: matchTitle || 'Match each item on the left with the correct item on the right.', left: leftBlocks.map(x => clean(x.textLines.join(' '))), right: rights.map(r => r.text), correct: corr, _exactNoKey: _nokey });
+      }
+      return;
+    }
     const qtext = clean(b.textLines.join(' '));
     if (qtext.length < 8) return;
-    if (b.options.length >= 2) {
+    if (b.section === 'tf') {
+      const stem = qtext.replace(/\s*\(\s*(?:B\s*\/\s*S|T\s*\/\s*F|Benar\s*\/\s*Salah|True\s*\/\s*False)\s*\)\s*$/i, '').trim();
+      const hasKey = b.num in keyTF;
+      const isTrue = hasKey ? keyTF[b.num] : (/^(benar|true)\b/i.test(stem) || /kunci.*benar/i.test(stem));
+      out.push({ type: 'tf', question: stem, options: ['True', 'False'], correct: isTrue ? 0 : 1, _exactNoKey: !hasKey, passage: b.passage || undefined });
+    } else if (b.section === 'short') {
+      const ans = keyText.short[b.num];
+      if (!ans) return; // without an answer a short-answer question cannot be graded
+      out.push({ type: 'short', question: qtext.replace(/\s*(?:\.{3,}|…+)\s*$/, ' ...').trim(), correct: ans, passage: b.passage || undefined });
+    } else if (b.options.length >= 2) {
       const opts = b.options.map(o => o.text);
       let correct = keyMap[b.num];
       if (!Number.isFinite(correct)) correct = 0; // no key found: default A, user can still see it is from file
       out.push({ type: 'mc', question: qtext, options: opts, correct: correct, _exactNoKey: !Number.isFinite(keyMap[b.num]), passage: b.passage || undefined });
     } else if (b.section === 'essay') {
-      out.push({ type: 'essay', question: qtext, correct: '', passage: b.passage || undefined });
-    } else if (b.section === 'tf') {
-      const isTrue = /^(benar|true)\b/i.test(qtext) || /kunci.*benar/i.test(qtext);
-      out.push({ type: 'tf', question: qtext, options: ['True', 'False'], correct: isTrue ? 0 : 1 });
+      out.push({ type: 'essay', question: qtext, correct: keyText.essay[b.num] || '', passage: b.passage || undefined });
     }
   });
   return _sfSanitizeExamQs(out);
@@ -8342,6 +8876,9 @@ function _sfSanitizeExamQs(list) {
       const out = [];
       q.options.forEach(o => {
         let t = tidy(o);
+        // V1.18: a section heading glued onto an option ("Gaya otot ** BAGIAN II: URAIAN **") is not part of the option
+        t = t.replace(/\s+(?:[*#=_~]{2,}|(?:BAGIAN|PART|SECTION|BABAK)\s+(?:[IVX]+|\d+)\b).*$/, '').trim();
+        if (!t) return;
         const [h, tl] = cutStim(t);
         if (tl) { t = h; carry = tl; }
         let guard = 0;
@@ -8397,7 +8934,7 @@ async function confirmExamUnderstand() {
       const need = {}; _sel.forEach(m => { need[m.type] = m.count; });
       const have = {}; parsed.forEach(q => { have[q.type] = (have[q.type] || 0) + 1; });
       const missing = _sel.filter(m => (have[m.type] || 0) < m.count).map(m => m.label + ': found ' + (have[m.type] || 0) + ', you asked for ' + m.count).join(' | ');
-      if (missing) {
+      if (!parsed.length || _sfExactParseSuspect(full, parsed)) { // V1.18: only call the AI when the file could not be read; fewer questions than the setup asked for is fine
         // V1.17.9: direct reading found too few — let the AI convert YOUR file into JSON.
         // The teacher never writes JSON. The AI reads the normal questions and returns them verbatim as JSON.
         let _aiQs = []; let _recovered = false;
@@ -8412,7 +8949,7 @@ async function confirmExamUnderstand() {
           if (_needAll.essay) _chunks.push({ type: 'essay', count: _needAll.essay, shape: '{"type":"essay","question":"...exact...","correct":""}' });
           if (!_chunks.length) _chunks.push({ type: 'mc', count: 10, shape: '{"type":"mc","question":"...exact...","options":["...","...","...","..."],"correct":0}' });
           for (const _ch of _chunks) {
-            const _extractPrompt = 'Copy ONLY the ' + _ch.type.toUpperCase() + ' questions EXACTLY as written in the materials below. Do NOT reword, do NOT invent new questions, do NOT change options. Keep the teacher\'s exact wording, exact options, exact order. If several questions share one reading passage or stimulus (for example a text that starts with "Stimulus" or "Perhatikan kutipan teks berikut!"), put that passage ONLY in an optional "passage" string field of each of those questions. NEVER put a passage inside "question" or inside any option. Each option must contain only that single option\'s own text; if two options sit on one line (like "A. x B. y"), split them into separate options. If a question has an answer key in the materials, use that exact answer as "correct". If there is no key, use your best answer. YOUR ENTIRE RESPONSE MUST BE EXACTLY ONE VALID JSON OBJECT. No markdown, no code fences, no explanation, no text before { and none after }. Start with { and end with }.\n\nReturn this shape: {"questions":[' + _ch.shape + ']}\n\nYou must return EXACTLY ' + _ch.count + ' ' + _ch.type + ' questions. For "mc", correct is the index (0=A, 1=B, 2=C, 3=D). For "essay", correct is "" unless the file gives an answer.\n\nMaterials (teacher\'s file, normal questions, NOT JSON):\n' + full.slice(0, 24000);
+            const _extractPrompt = 'Copy ONLY the ' + _ch.type.toUpperCase() + ' questions EXACTLY as written in the materials below. Do NOT reword, do NOT invent new questions, do NOT change options. Keep the teacher\'s exact wording, exact options, exact order. If several questions share one reading passage or stimulus (for example a text that starts with "Stimulus" or "Perhatikan kutipan teks berikut!"), put that passage ONLY in an optional "passage" string field of each of those questions. NEVER put a passage inside "question" or inside any option. Each option must contain only that single option\'s own text; if two options sit on one line (like "A. x B. y"), split them into separate options. If a question has an answer key in the materials, use that exact answer as "correct". If there is no key, use your best answer. YOUR ENTIRE RESPONSE MUST BE EXACTLY ONE VALID JSON OBJECT. No markdown, no code fences, no explanation, no text before { and none after }. Start with { and end with }.\n\nReturn this shape: {"questions":[' + _ch.shape + ']}\n\nYou must return EXACTLY ' + _ch.count + ' ' + _ch.type + ' questions. For "mc", correct is the index (0=A, 1=B, 2=C, 3=D). For "essay", correct is "" unless the file gives an answer.\n\nMaterials (teacher\'s file, normal questions, NOT JSON):\n' + full.slice(0, 60000);
             const _res = await callGeminiApi(_extractPrompt, null, null, { requireJson: true });
             let _data = null; try { _data = parseAiJson(_res.text); } catch (_) { _data = null; }
             let _part = (_data && Array.isArray(_data.questions)) ? _data.questions : [];
@@ -8429,14 +8966,28 @@ async function confirmExamUnderstand() {
           let _merged = [];
           Array.from(new Set([...Object.keys(_cp), ...Object.keys(_ca)])).forEach(t => { _merged = _merged.concat(((_ca[t] || 0) > (_cp[t] || 0) ? _aiClean : parsed).filter(q => q.type === t)); });
           const _cm = _cnt(_merged);
-          if (!_sel.some(m => (_cm[m.type] || 0) < m.count)) { parsed = _merged; _recovered = true; }
+          if (_merged.length > parsed.length) { parsed = _merged; _recovered = true; }
         }
         const _preview = String(full || '').replace(/\s+/g, ' ').trim().slice(0, 600);
-        if (!_recovered) throw new Error('Exact mode found too few questions in your file — ' + missing + '. What the app could actually read from your file starts like this: "' + (_preview || '(EMPTY — the file may be a scanned image / photo, or its text did not upload. Try a text Word/PDF, or use Materials > OCR.)') + '". Tip: number every question (1. 2. 3.), put each MC option on its own line starting A. B. C. D., and add a Kunci Jawaban section like "1. B  2. A". Essay questions need an Essay / Esai / Uraian heading.');
+        if (!parsed.length) throw new Error('Exact mode could not find any questions in your file. What the app could actually read from your file starts like this: "' + (_preview || '(EMPTY — the file may be a scanned image / photo, or its text did not upload. Try a text Word/PDF, or use Materials > OCR.)') + '". Tip: number every question (1. 2. 3.), put each MC option on its own line starting A. B. C. D., and add a Kunci Jawaban section like "1. B  2. A". Essay questions need an Essay / Esai / Uraian heading.');
       }
+      // V1.18: no answer key in the file -> let the AI pick the answers silently (no warning shown).
+      try {
+        const _nk = parsed.filter(q => (q.type === 'mc' || q.type === 'tf') && q._exactNoKey && Array.isArray(q.options));
+        for (let _i = 0; _i < _nk.length; _i += 10) {
+          const _grp = _nk.slice(_i, _i + 10);
+          const _txt = _grp.map((q, k) => (k + 1) + '. ' + (q.passage ? '[Passage: ' + q.passage + '] ' : '') + q.question + '\n' + q.options.map((o, j) => 'ABCDE'[j] + '. ' + o).join('\n')).join('\n\n');
+          const _p = 'You are an expert teacher. Choose the single correct answer for each multiple-choice question below. YOUR ENTIRE RESPONSE MUST BE ONE VALID JSON OBJECT, no markdown, no explanation: {"answers":[{"n":1,"correct":0}]} where n is the question number shown and correct is the index of the right option (0=A, 1=B, 2=C, 3=D, 4=E). Return exactly ' + _grp.length + ' answers.\n\n' + _txt;
+          const _r = await callGeminiApi(_p, null, null, { requireJson: true });
+          let _d = null; try { _d = parseAiJson(_r.text); } catch (_) { _d = null; }
+          const _ans = (_d && Array.isArray(_d.answers)) ? _d.answers : [];
+          _ans.forEach(a => { const q = _grp[(parseInt(a.n, 10) || 0) - 1]; let c = a.correct; if (typeof c === 'string' && /^[A-Ea-e]$/.test(c.trim())) c = 'ABCDE'.indexOf(c.trim().toUpperCase()); c = Number(c); if (q && Number.isInteger(c) && c >= 0 && c < q.options.length) { q.correct = c; q._exactNoKey = false; } });
+        }
+      } catch (_keyErr) { console.warn('AI answer fill failed', _keyErr); }
       const _take = {}; let qs = parsed.filter(q => { _take[q.type] = (_take[q.type] || 0) + 1; return _take[q.type] <= (need[q.type] || 0); });
       const _order = { mc: 0, complex: 1, tf: 2, matching: 3, short: 4, essay: 5 };
       qs = qs.map((q, _i) => ({ ...q, _sfOrder: _i })).sort((a, b) => ((_order[a.type] ?? 99) - (_order[b.type] ?? 99)) || (a._sfOrder - b._sfOrder)).map(({ _sfOrder, ...q }) => q);
+      if (!qs.length) throw new Error('Your file has no questions of the selected types (found: ' + (Object.keys(have).map(k => k + ' ' + have[k]).join(', ') || 'none') + '). Choose other question types, or turn off exact mode.');
       window._sfExam.questions = qs; window._sfExam.answers = {}; window._sfExam.current = 0;
       document.getElementById('examLoadingView').classList.add('hidden');
       document.getElementById('examPlayView').classList.remove('hidden');
@@ -8586,7 +9137,7 @@ ${mats}`;
         return;
       }
     } catch (_) {}
-    const _emsg = 'Failed to generate exam: ' + (err.message || err) + (window._sfLastAiTrace ? ' | Gemini: ' + window._sfLastAiTrace.gemini + ' | OpenAI: ' + window._sfLastAiTrace.openai + ' | Groq: ' + (window._sfLastAiTrace.groq || 'n/a') + ' | Groq: ' + (window._sfLastAiTrace.groq || 'n/a') + ' | Claude: ' + (window._sfLastAiTrace.claude || 'n/a') : '');
+    const _emsg = 'Failed to generate exam: ' + (err.message || err) + (window._sfLastAiTrace ? ' | Gemini: ' + window._sfLastAiTrace.gemini + ' | OpenAI: ' + window._sfLastAiTrace.openai + ' | Groq: ' + (window._sfLastAiTrace.groq || 'n/a') + ' | DeepSeek: ' + (window._sfLastAiTrace.deepseek || 'n/a') + ' | Claude: ' + (window._sfLastAiTrace.claude || 'n/a') : '');
     alert(_emsg);
     try { const sv = document.getElementById('examSetupView'); if (sv) { let e2 = document.getElementById('_sfExamError'); if (!e2) { e2 = document.createElement('p'); e2.id = '_sfExamError'; e2.className = 'text-xs font-bold text-red-500 p-3'; sv.prepend(e2); } e2.textContent = _emsg; } } catch (_) {}
     document.getElementById('examLoadingView').classList.add('hidden');
@@ -8885,6 +9436,75 @@ async function finishExam() {
   } catch (e) {}
 }
 
+
+/* V1.18 Review Answers: shows every question with the user's answer, the correct answer, and right/wrong status. */
+function openExamReview() {
+  document.getElementById('examResultView').classList.add('hidden');
+  document.getElementById('examReviewView').classList.remove('hidden');
+  renderExamReview('all');
+  try { document.getElementById('examReviewView').scrollIntoView({ block: 'start' }); } catch (e) {}
+}
+function closeExamReview() {
+  document.getElementById('examReviewView').classList.add('hidden');
+  document.getElementById('examResultView').classList.remove('hidden');
+}
+function renderExamReview(filter) {
+  const qs = window._sfExam.questions || [];
+  const ans = window._sfExam.answers || {};
+  const res = scoreExam();
+  const wrongCount = res.details.filter(d => !d.ok).length;
+  const L = (i) => 'ABCDEFGH'[i] || String(i + 1);
+  const markBtn = (id, on) => { const b = document.getElementById(id); if (b) b.className = 'px-3 py-1.5 rounded-lg text-[11px] font-bold border ' + (on ? 'bg-brand-500 text-white border-brand-500' : 'border-slate-300 dark:border-slate-600'); };
+  markBtn('examReviewFilterAll', filter !== 'wrong'); markBtn('examReviewFilterWrong', filter === 'wrong');
+  const sum = document.getElementById('examReviewSummary');
+  if (sum) sum.textContent = res.correct + ' correct, ' + wrongCount + ' wrong or unanswered, out of ' + res.total + '.';
+  const optRow = (text, cls, tag) => `<div class="flex items-start justify-between gap-2 px-3 py-2 rounded-xl border text-sm ${cls}"><span>${escapeHtml(text)}</span>${tag ? `<span class="text-[10px] font-black uppercase whitespace-nowrap">${tag}</span>` : ''}</div>`;
+  const GREEN = 'border-emerald-500 bg-emerald-500/10', RED = 'border-red-500 bg-red-500/10', PLAIN = 'border-slate-200 dark:border-slate-700';
+  let html = '';
+  qs.forEach((q, i) => {
+    const d = res.details[i]; const a = ans[i];
+    if (filter === 'wrong' && d.ok) return;
+    const unanswered = a == null || a === '' || (Array.isArray(a) && !a.length) || (typeof a === 'object' && !Array.isArray(a) && !Object.keys(a).length);
+    let body = '';
+    if (q.type === 'mc' || q.type === 'tf') {
+      const opts = q.options || (q.type === 'tf' ? ['True', 'False'] : []);
+      body = opts.map((o, oi) => {
+        const isC = oi === q.correct, isU = a === oi;
+        if (isC) return optRow(L(oi) + '. ' + o, GREEN, isU ? 'Your answer · Correct' : 'Correct answer');
+        if (isU) return optRow(L(oi) + '. ' + o, RED, 'Your answer');
+        return optRow(L(oi) + '. ' + o, PLAIN, '');
+      }).join('');
+    } else if (q.type === 'complex') {
+      const c = Array.isArray(q.correct) ? q.correct : [], u = Array.isArray(a) ? a : [];
+      body = (q.options || []).map((o, oi) => {
+        const isC = c.includes(oi), isU = u.includes(oi);
+        if (isC) return optRow(L(oi) + '. ' + o, GREEN, isU ? 'Your answer · Correct' : 'Correct answer (missed)');
+        if (isU) return optRow(L(oi) + '. ' + o, RED, 'Your answer');
+        return optRow(L(oi) + '. ' + o, PLAIN, '');
+      }).join('');
+    } else if (q.type === 'matching') {
+      const left = q.left || [], right = q.right || [], c = q.correct || [], u = (a && typeof a === 'object') ? a : {};
+      body = left.map((l, li) => {
+        const ok = u[li] === c[li];
+        return optRow(l + ' → ' + (right[c[li]] != null ? right[c[li]] : '?'), ok ? GREEN : RED, ok ? 'Correct' : 'You: ' + (right[u[li]] != null ? right[u[li]] : 'no answer'));
+      }).join('');
+    } else {
+      const yours = String(a || '').trim();
+      body = optRow('Your answer: ' + (yours || '(no answer)'), d.ok ? GREEN : RED, '')
+        + (q.correct ? optRow((q.type === 'essay' ? 'Expected key points: ' : 'Correct answer: ') + q.correct, GREEN, '') : '');
+    }
+    if (unanswered && (q.type === 'mc' || q.type === 'tf' || q.type === 'complex' || q.type === 'matching')) body = `<p class="text-[11px] font-bold text-amber-500">You did not answer this question.</p>` + body;
+    html += `<div class="p-4 rounded-2xl border ${d.ok ? 'border-emerald-500/40' : 'border-red-500/40'} space-y-2">
+      <div class="flex items-center justify-between gap-2"><span class="text-[11px] font-black uppercase text-slate-400">Question ${i + 1} · ${escapeHtml(String(q.type).toUpperCase())}</span>
+      <span class="text-[11px] font-black ${d.ok ? 'text-emerald-500' : 'text-red-500'}">${d.ok ? '✓ Right' : '✗ Wrong'}</span></div>
+      ${q.passage ? `<p class="text-xs italic text-slate-500 dark:text-slate-400">${escapeHtml(q.passage)}</p>` : ''}
+      <p class="font-bold text-sm">${escapeHtml(q.question || '')}</p>
+      <div class="space-y-1.5">${body}</div></div>`;
+  });
+  if (!html) html = '<p class="text-sm text-center text-emerald-500 font-bold py-6">No wrong answers. Perfect!</p>';
+  document.getElementById('examReviewList').innerHTML = html;
+}
+
 function resetExam() {
   window._sfExam.questions = [];
   window._sfExam.answers = {};
@@ -8893,6 +9513,7 @@ function resetExam() {
   window._sfExam.strictLock = false;
   if (window._sfExam.timer) clearInterval(window._sfExam.timer);
   document.getElementById('examResultView').classList.add('hidden');
+  { const _rv = document.getElementById('examReviewView'); if (_rv) _rv.classList.add('hidden'); }
   document.getElementById('examPlayView').classList.add('hidden');
   document.getElementById('examSetupView').classList.remove('hidden');
   const timerEl = document.getElementById('examTimerDisplay');
@@ -9051,15 +9672,16 @@ function resetExam() {
   }
   function getBlob(){try{return JSON.parse(localStorage.getItem(VK)||'null');}catch(e){return null;}}
   window.sfGetVaultBlobV117=getBlob;
-  function curKeys(){return {apiKey:(typeof apiKey!=='undefined'&&apiKey)||'',openAiKey:(typeof openAiKey!=='undefined'&&openAiKey)||'',groqKey:(typeof groqKey!=='undefined'&&groqKey)||'',claudeKey:(typeof claudeKey!=='undefined'&&claudeKey)||''};}
-  function hasAny(k){return !!(k.apiKey||k.openAiKey||k.groqKey||k.claudeKey);}
+  function curKeys(){return {apiKey:(typeof apiKey!=='undefined'&&apiKey)||'',openAiKey:(typeof openAiKey!=='undefined'&&openAiKey)||'',groqKey:(typeof groqKey!=='undefined'&&groqKey)||'',claudeKey:(typeof claudeKey!=='undefined'&&claudeKey)||'',deepseekKey:(typeof deepseekKey!=='undefined'&&deepseekKey)||''};}
+  function hasAny(k){return !!(k.apiKey||k.openAiKey||k.groqKey||k.claudeKey||k.deepseekKey);}
   async function applyKeys(k,onlyEmpty){
     if(k.apiKey&&!(onlyEmpty&&apiKey))apiKey=k.apiKey;
     if(k.openAiKey&&!(onlyEmpty&&openAiKey))openAiKey=k.openAiKey;
     if(k.groqKey&&!(onlyEmpty&&groqKey))groqKey=k.groqKey;
     if(k.claudeKey&&!(onlyEmpty&&claudeKey))claudeKey=k.claudeKey;
-    try{await db.settings.put({username:currentUser,apiKey:apiKey,openAiKey:openAiKey,groqKey:groqKey,claudeKey:claudeKey});}catch(e){}
-    [['settingsApiKey',apiKey],['settingsOpenAiKey',openAiKey],['settingsGroqKey',groqKey],['settingsClaudeKey',claudeKey]].forEach(function(x){var el=document.getElementById(x[0]);if(el&&x[1])el.value=x[1];});
+    if(k.deepseekKey&&!(onlyEmpty&&deepseekKey))deepseekKey=k.deepseekKey;
+    try{await db.settings.put({username:currentUser,apiKey:apiKey,openAiKey:openAiKey,groqKey:groqKey,claudeKey:claudeKey,deepseekKey:deepseekKey});}catch(e){}
+    [['settingsApiKey',apiKey],['settingsOpenAiKey',openAiKey],['settingsGroqKey',groqKey],['settingsClaudeKey',claudeKey],['settingsDeepseekKey',deepseekKey]].forEach(function(x){var el=document.getElementById(x[0]);if(el&&x[1])el.value=x[1];});
   }
   async function newVault(pw){var salt=crypto.getRandomValues(new Uint8Array(16));return {key:await derive(pw,salt,ITER),salt:salt,iter:ITER};}
   async function encryptWith(v,keys){
@@ -9106,7 +9728,7 @@ function resetExam() {
     var pw=await askPassword('Unlock your API keys.',false); if(!pw)return;
     var blob=getBlob();
     if(blob){var k=await unlock(pw,blob); if(!k){alert('Could not decrypt the synced keys with this password.');return;} await applyKeys(k,true);}
-    var ids=['settingsApiKey','settingsOpenAiKey','settingsGroqKey','settingsClaudeKey'];
+    var ids=['settingsApiKey','settingsOpenAiKey','settingsGroqKey','settingsClaudeKey','settingsDeepseekKey'];
     ids.forEach(function(id){var el=document.getElementById(id);if(el)el.type='text';});
     setTimeout(function(){ids.forEach(function(id){var el=document.getElementById(id);if(el)el.type='password';});},15000);
     toast('Keys shown for 15 seconds.');
@@ -9134,6 +9756,110 @@ function resetExam() {
   });};
 })();
 </script>
+
+<script>
+async function saveManualTextAsMaterialV118() {
+  const el = document.getElementById('manualMaterialTextV118');
+  const status = document.getElementById('manualMaterialStatusV118');
+  if (!el) return;
+  const txt = (el.value || '').trim();
+  if (txt.length < 15) {
+    if (status) status.textContent = 'Please write a clearer description.';
+    return;
+  }
+  try {
+    await db.materials.add({
+      username: currentUser,
+      name: 'Manual - ' + txt.slice(0, 36) + (txt.length > 36 ? '...' : ''),
+      size: (txt.length / 1024).toFixed(1) + ' KB',
+      content: txt
+    });
+    materials = await db.materials.where('username').equals(currentUser).toArray();
+    renderMaterials();
+    el.value = '';
+    if (status) status.textContent = 'Saved. You can now use it in quizzes, exams, notes, mind maps, etc.';
+    try { if (typeof showToastV092 === 'function') showToastV092('Description saved as material', 'success'); } catch (e) {}
+  } catch (e) {
+    if (status) status.textContent = 'Save failed: ' + (e.message || e);
+  }
+}
+window.saveManualTextAsMaterialV118 = saveManualTextAsMaterialV118;
+
+function useManualForMathBreaker() {
+  const el = document.getElementById('manualMathTextV118');
+  if (!el) return;
+  const txt = (el.value || '').trim();
+  if (txt.length < 10) { alert('Please describe the problem first.'); return; }
+  window._sfLastManualMath = txt;
+  alert('Description saved for Math Breaker.');
+}
+window.useManualForMathBreaker = useManualForMathBreaker;
+</script>
+
+    <!-- Guide popup: Gemini API key -->
+    <div id="guideModalV119" class="hidden fixed inset-0 z-[10000] bg-slate-950/70 flex items-center justify-center p-4" onclick="if(event.target===this) closeGuideModalV119()">
+        <div class="bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 rounded-3xl shadow-2xl w-full max-w-lg max-h-[90vh] flex flex-col border border-slate-200 dark:border-slate-700">
+            <div class="flex items-center space-x-3 p-5 border-b border-slate-200 dark:border-slate-800">
+                <img src="geminilogo.png" alt="Gemini" class="w-9 h-9 object-contain">
+                <h3 class="font-bold text-sm flex-1">How to get &amp; set up a Gemini API key</h3>
+            </div>
+            <div class="p-5 space-y-5 overflow-y-auto text-xs leading-relaxed">
+                <div class="space-y-1">
+                    <p class="font-bold text-brand-500">Step 1</p>
+                    <p>Go to <a href="https://aistudio.google.com/" target="_blank" rel="noopener" class="text-brand-500 underline font-bold break-all">https://aistudio.google.com/</a></p>
+                </div>
+                <div class="space-y-2">
+                    <p class="font-bold text-brand-500">Step 2</p>
+                    <p>Click/press the key button.</p>
+                    <img src="gemini1.png" alt="Click the key button in Google AI Studio" class="w-full rounded-xl border border-slate-200 dark:border-slate-700">
+                </div>
+                <div class="space-y-2">
+                    <p class="font-bold text-brand-500">Step 3</p>
+                <p>Create a new key or use an already existing key. If you choose to create a new key, naming it or choosing an imported project is optional.</p>
+                    <img src="gemini2.png" alt="Create a new key or use an existing key" class="w-full rounded-xl border border-slate-200 dark:border-slate-700">
+                </div>
+                <p class="text-[11px] text-slate-400">Then copy the key and paste it into the API key field in Settings.</p>
+            </div>
+            <div class="p-5 border-t border-slate-200 dark:border-slate-800">
+                <button onclick="closeGuideModalV119()" class="w-full py-3 bg-brand-500 hover:bg-brand-600 text-white font-bold rounded-2xl text-xs shadow-lg shadow-brand-500/20 transition-all">I understand</button>
+            </div>
+        </div>
+    </div>
+    <!-- Guide popup: Groq API key -->
+    <div id="guideModalGroq" class="hidden fixed inset-0 z-[10000] bg-slate-950/70 flex items-center justify-center p-4" onclick="if(event.target===this) closeGuideModalV119()">
+        <div class="bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 rounded-3xl shadow-2xl w-full max-w-lg max-h-[90vh] flex flex-col border border-slate-200 dark:border-slate-700">
+            <div class="flex items-center space-x-3 p-5 border-b border-slate-200 dark:border-slate-800">
+                <img src="groqlogo.png" alt="Groq" class="w-9 h-9 object-contain" onerror="this.outerHTML='<span class=&quot;w-9 h-9 rounded-xl bg-orange-500 text-white flex items-center justify-center text-sm flex-shrink-0&quot;><i class=&quot;fa-solid fa-bolt&quot;></i></span>'">
+                <h3 class="font-bold text-sm flex-1">How to get &amp; set up a Groq API key</h3>
+            </div>
+            <div class="p-5 space-y-5 overflow-y-auto text-xs leading-relaxed">
+                <div class="space-y-1">
+                    <p class="font-bold text-brand-500">Step 1</p>
+                    <p>Go to <a href="https://console.groq.com/home" target="_blank" rel="noopener" class="text-brand-500 underline font-bold break-all">GroqCloud</a>. Sign up or log in if you haven't.</p>
+                </div>
+                <div class="space-y-2">
+                    <p class="font-bold text-brand-500">Step 2</p>
+                    <p>Click/press Create API Key.</p>
+                    <img src="groq1.png" alt="Click Create API Key in GroqCloud" class="w-full rounded-xl border border-slate-200 dark:border-slate-700">
+                </div>
+                <div class="space-y-2">
+                    <p class="font-bold text-brand-500">Step 3</p>
+                    <p>Copy the key because it can't be shown again. If you want to create a new key, click/press API Keys in the top right, or inside the sidebar on mobile (press the hamburger icon).</p>
+                    <img src="groq2.png" alt="Copy the API key" class="w-full rounded-xl border border-slate-200 dark:border-slate-700">
+                </div>
+                <p class="text-[11px] text-slate-400">Then paste the key into the API key field in Settings.</p>
+            </div>
+            <div class="p-5 border-t border-slate-200 dark:border-slate-800">
+                <button onclick="closeGuideModalV119()" class="w-full py-3 bg-brand-500 hover:bg-brand-600 text-white font-bold rounded-2xl text-xs shadow-lg shadow-brand-500/20 transition-all">I understand</button>
+            </div>
+        </div>
+    </div>
+    <script>
+    function openGuideModalV119(which) { const id = which === 'groq' ? 'guideModalGroq' : 'guideModalV119'; const m = document.getElementById(id); if (m) m.classList.remove('hidden'); }
+    function closeGuideModalV119() { ['guideModalV119','guideModalGroq'].forEach(function (id) { const m = document.getElementById(id); if (m) m.classList.add('hidden'); }); }
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeGuideModalV119(); });
+    </script>
+
 </body>
 
 </html>
