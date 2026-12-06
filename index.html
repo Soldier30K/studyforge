@@ -13,6 +13,10 @@
     <script src="https://unpkg.com/dexie@3.2.4/dist/dexie.js"></script>
     <!-- Mammoth.js for .docx extraction -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+    <!-- V1.21: KaTeX renders LaTeX formulas ($...$) nicely instead of showing raw code -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
     <!-- PDF.js for .pdf extraction -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
     <!-- Cytoscape.js + Dagre for Mind Map -->
@@ -504,7 +508,7 @@
                 </div>
                 <div class="hidden sm:flex flex-col">
                     <span class="font-extrabold text-base tracking-wide"><span class="text-white">Study</span><span class="text-brand-500">Forge</span></span>
-                    <span class="text-[10px] font-semibold text-slate-400 -mt-0.5">V. 1.25</span>
+                    <span class="text-[10px] font-semibold text-slate-400 -mt-0.5">V. 1.23</span>
                 </div>
             </div>
             <div class="flex items-center space-x-2 sm:space-x-3">
@@ -635,7 +639,7 @@
                         <div class="lg:col-span-2 glass-panel p-5 sm:p-6 rounded-3xl shadow-xl space-y-3">
                             <div>
                                 <h3 class="font-bold text-sm">Subject Performance Analytics</h3>
-                                <p class="text-[10px] text-slate-400">Average scores grouped by broad subject areas</p>
+                                <p class="text-[10px] text-slate-400">Quizzes, flashcards &amp; exams use your score. Notes &amp; mind maps use a study-engagement score (time spent + scrolling/exploring). <span id="subjectPassNote" class="text-red-400 font-bold"></span></p>
                             </div>
                             <div id="subjectBarChartContainer" class="h-36 sm:h-40 flex items-end justify-between space-x-2 pt-4 px-2 border-b border-slate-200 dark:border-slate-800">
                                 <!-- Injected bars -->
@@ -646,6 +650,9 @@
                                 <span>Physics</span>
                                 <span>Biology</span>
                             </div>
+                            <!-- V1.24: 4-week period label + comparison with the previous period -->
+                            <p id="subjectPeriodNote" class="text-[10px] font-bold text-slate-400 pt-1"></p>
+                            <div id="subjectCompareList" class="space-y-1"></div>
                         </div>
 
                         <!-- Right column: 2 squares + storage rectangle -->
@@ -1859,7 +1866,7 @@
                 <!-- Custom Font Selector V1.09 -->
                 <div id="customFontBox" class="hidden glass-panel p-5 rounded-2xl space-y-3 border border-pink-500/30">
                     <h4 class="font-bold text-xs text-pink-500">Custom Font for Titles</h4>
-                    <select id="customFontSelect" onchange="applyCustomFont(this.value)" class="w-full px-3 py-2 rounded-xl border text-xs bg-white dark:bg-slate-900">
+                    <select id="customFontSelect" onchange="applyCustomFont(this.value, true)" class="w-full px-3 py-2 rounded-xl border text-xs bg-white dark:bg-slate-900">
                         <option value="Inter, sans-serif">Inter (Default)</option>
                         <option value="'Poppins', sans-serif">Poppins</option>
                         <option value="'Montserrat', sans-serif">Montserrat</option>
@@ -2234,6 +2241,7 @@ window.onload = async function() {
                         customWinAudioName: null,
                         customLoseAudioName: null,
                         quizHistoryRecords: [],
+                        activityRecords: [],
                         userGrade: '9',
                         equippedTitle: '🌱 Novice Scholar'
                     });
@@ -2477,6 +2485,8 @@ window.onload = async function() {
                 userProfile.unlockedItems.gif = userProfile.unlockedItems.font;
             }
             if (!userProfile.quizHistoryRecords) userProfile.quizHistoryRecords = [];
+            if (!userProfile.activityRecords) userProfile.activityRecords = [];
+            try { pruneStudyHistoryV122(); } catch (e) {}
 
             materials = await db.materials.where('username').equals(currentUser).toArray();
             decks = await db.decks.where('username').equals(currentUser).toArray();
@@ -2507,6 +2517,7 @@ window.onload = async function() {
             if (!currentUser) return;
             if (typeof showAutoSaveIndicatorV092 === 'function') showAutoSaveIndicatorV092();
             try {
+                try { pruneStudyHistoryV122(); } catch (e) {}
                 const existingProfile = await db.profiles.get(currentUser);
                 await db.profiles.put({
                     ...existingProfile,
@@ -2883,7 +2894,8 @@ window.onload = async function() {
         
 
 // ===== V1.09 New Features =====
-function applyCustomFont(fontFamily) {
+var _sfFontSyncTimer = null;
+function applyCustomFont(fontFamily, persist) {
     if (!userProfile.unlockedItems || !userProfile.unlockedItems.customFont) return;
     document.documentElement.style.setProperty('--app-font', fontFamily);
     // Apply to titles specifically
@@ -2891,6 +2903,15 @@ function applyCustomFont(fontFamily) {
         el.style.fontFamily = fontFamily;
     });
     localStorage.setItem('studyforge_custom_font', fontFamily);
+    // V1.24: font is saved in the profile (follows the account) and synced to the signed-in account (Gmail/Google login)
+    if (persist) {
+        userProfile.customFont = fontFamily;
+        clearTimeout(_sfFontSyncTimer);
+        _sfFontSyncTimer = setTimeout(async () => {
+            try { await saveAccountData(); } catch (e) {}
+            try { if (typeof saveUserToServerV092 === 'function') await saveUserToServerV092(); } catch (e) {}
+        }, 800);
+    }
     // font applied silently
 }
 
@@ -2947,7 +2968,7 @@ function updateShopUnlockUI() {
     const videoBox = document.getElementById('animatedWallpaperBox');
     if (videoBox && userProfile.unlockedItems && userProfile.unlockedItems.animatedWallpaper) videoBox.classList.remove('hidden');
     // Restore font
-    const savedFont = localStorage.getItem('studyforge_custom_font');
+    const savedFont = userProfile.customFont || localStorage.getItem('studyforge_custom_font');
     if (savedFont && userProfile.unlockedItems && userProfile.unlockedItems.customFont) {
         const sel = document.getElementById('customFontSelect');
         if (sel) sel.value = savedFont;
@@ -3617,6 +3638,32 @@ function updateCustomAudioShopUI() {
             if(t.includes("ekonomi")||t.includes("economics")||t.includes("inflasi")||t.includes("pasar bebas")) return "Economics";
             return null;
         }
+        // V1.21: every generator (quiz, flashcards, notes, mind map, exam) also asks the AI for the broad subject.
+        const _SF_SUBJECT_RULE_BODY = 'the ONE broad school subject these materials belong to, in English, 1 to 3 words. Use the broad subject, never the specific topic (algebra -> "Mathematics", photosynthesis -> "Biology", Pancasila -> "Civics", tenses -> "English"). Prefer one of these names when it fits: Mathematics, Physics, Chemistry, Biology, English, Indonesian Language, History, Geography, Economics, Civics, Computer Science, Art, Religion. If the materials do not point to a subject, use "General".';
+        const _SF_SUBJECT_RULE_OBJECT = '\n\nEXTRA REQUIRED FIELD: in the top-level JSON object also add a key "subject" with ' + _SF_SUBJECT_RULE_BODY;
+        const _SF_SUBJECT_RULE_ARRAY = '\n\nEXTRA REQUIRED FIELD: in EVERY object of the JSON array also add a key "subject" with ' + _SF_SUBJECT_RULE_BODY;
+        function _sfCleanSubject(v){
+            if(typeof v!=='string') return null;
+            let out=v.split("\n")[0].replace(/[^\p{L}\p{N} &-]/gu,"").replace(/\s+/g," ").trim();
+            if(out.length<2||out.length>28) return null;
+            out=out.toLowerCase().replace(/\b\p{L}/gu,c=>c.toUpperCase());
+            const alias={"Math":"Mathematics","Maths":"Mathematics","Matematika":"Mathematics","Bahasa Indonesia":"Indonesian Language","Bahasa Inggris":"English","Pkn":"Civics","Ppkn":"Civics","Ipa":"Science","Ips":"Social Studies","Sejarah":"History","Biologi":"Biology","Fisika":"Physics","Kimia":"Chemistry","Geografi":"Geography","Ekonomi":"Economics"};
+            out=alias[out]||out;
+            if(["General","Other","Unknown","None","Na"].includes(out)) return null;
+            return out;
+        }
+        // Reads (and removes) the "subject" key from an AI result. Works for an array of objects or a single object.
+        function _sfRememberSubject(data){
+            let raw=null;
+            try{
+                if(Array.isArray(data)){
+                    for(const it of data){ if(it&&typeof it==='object'){ if(!raw&&it.subject) raw=it.subject; delete it.subject; } }
+                }else if(data&&typeof data==='object'){ raw=data.subject; delete data.subject; }
+            }catch(e){}
+            const sub=_sfCleanSubject(raw);
+            if(sub) window._sfCurrentSubject=sub;
+            return sub;
+        }
         // V1.21: ask the AI to name the subject when the keyword list can't. Returns null on any failure.
         async function classifySubjectWithAI(text){
             try{
@@ -3625,20 +3672,18 @@ function updateCustomAudioShopUI() {
                 if(sample.length<20) return null;
                 const prompt="What school subject is this study material about? Answer with ONLY the subject name in English, 1 to 3 words (for example: Biology, Civics, Computer Science, Art, Indonesian Language). No punctuation, no explanation.\n\nMaterial:\n"+sample;
                 const r=await callGeminiApi(prompt,null,null,{timeoutMs:15000,maxAttempts:1});
-                let out=(r&&r.text||"").split("\n")[0].replace(/[^\p{L}\p{N} &-]/gu,"").trim();
-                if(!out||out.length>28) return null;
-                return out.replace(/\b\p{L}/gu,c=>c.toUpperCase());
+                return _sfCleanSubject(r&&r.text||"");
             }catch(e){ return null; }
         }
         // Fills in "General" subjects using AI, for the new record plus up to 3 older unchecked ones. Each record is checked only once.
         async function refineSubjectsWithAI(){
             try{
-                const recs=(userProfile&&userProfile.quizHistoryRecords)||[];
+                const recs=((userProfile&&userProfile.quizHistoryRecords)||[]).concat((userProfile&&userProfile.activityRecords)||[]);
                 const todo=recs.filter(r=>(!r.subject||r.subject==="General")&&!r.aiChecked).slice(-4);
                 if(!todo.length) return;
                 let changed=false;
                 for(const r of todo){
-                    const sub=await classifySubjectWithAI(r.materialContent||r.topic||"");
+                    const sub=await classifySubjectWithAI(r.materialContent||r.sample||r.topic||"");
                     r.aiChecked=true;
                     if(sub){ r.subject=sub; changed=true; }
                 }
@@ -3648,48 +3693,88 @@ function updateCustomAudioShopUI() {
         function renderSubjectBarChart() {
             const container = document.getElementById('subjectBarChartContainer');
             const labelsEl = document.getElementById('subjectChartLabels');
+            const periodEl = document.getElementById('subjectPeriodNote');
+            const cmpEl = document.getElementById('subjectCompareList');
             if (!container) return;
-            const records = userProfile.quizHistoryRecords || [];
-            const subjectMap = {};
-            records.forEach(record => {
-                // FIX: NEVER use filename / materialName / Kisi-Kisi PH as subject.
-                // ONLY use material CONTENT stored in record.materialContent (full text), or if missing, use question text content (not filename).
-                const contentOnly = (record.materialContent || record.materialText || "") ;
-                // If no content, try question text but strip filename-like patterns
-                let fallback = (record.topic || "");
-                // Remove filename patterns from fallback: Kisi-Kisi, PH, Bab, Kelas, .pdf, .docx etc.
-                fallback = fallback.replace(/kisi-kisi|\bph\b|bab \d+|kelas \w+|\.pdf|\.docx|\.pptx/gi, "");
-                const toDetect = contentOnly ? contentOnly : fallback;
-                let subject = record.subject;
-                // If stored subject looks like a filename (contains Kisi, PH, Bab, Kelas, .pdf, etc) -> ignore it, re-detect from content
-                if(subject && /kisi|\bph\b|bab|kelas|\.pdf|\.docx|\.pptx|chapter/i.test(subject)) subject = null;
-                if(!subject) subject = detectSubjectFromContentOnly(toDetect);
-                if(!subject) subject = "General"; // unknown content goes to a General bucket instead of being dropped
-                if(!subjectMap[subject]) subjectMap[subject]={totalScore:0,count:0};
-                subjectMap[subject].totalScore += record.scorePercent;
-                subjectMap[subject].count += 1;
-            });
+            // V1.24: 4-week periods. Chart = top 5 subjects of the current period; text compares with the previous period.
+            try { if (typeof _sfRollPeriodIfNeeded === 'function') _sfRollPeriodIfNeeded(); } catch (e) {}
             container.innerHTML = '';
-            if(labelsEl) labelsEl.innerHTML='';
-            if(Object.keys(subjectMap).length===0){
+            if (labelsEl) labelsEl.innerHTML = '';
+            if (cmpEl) cmpEl.innerHTML = '';
+            if (periodEl) periodEl.textContent = '';
+            const cur = (userProfile && userProfile.subjectStats) ? userProfile.subjectStats : {};
+            const prev = (userProfile && userProfile.prevPeriod) ? userProfile.prevPeriod : {};
+            const curKeys = Object.keys(cur).filter(k => (cur[k].count || 0) > 0);
+            const prevKeys = Object.keys(prev);
+
+            // Build the rows to draw: {subject, avg, count, kinds}
+            let rows = [], showingPrev = false, hiddenCount = 0;
+            if (curKeys.length) {
+                const ranked = curKeys.map(k => ({ subject: k, avg: Math.round(cur[k].totalScore / cur[k].count), count: cur[k].count, kinds: cur[k].kinds || {} }))
+                    .sort((x, y) => (y.count - x.count) || (y.avg - x.avg));
+                hiddenCount = Math.max(0, ranked.length - SF_TOP_SUBJECTS);
+                rows = ranked.slice(0, SF_TOP_SUBJECTS);
+            } else if (prevKeys.length) {
+                // Case: new period just started and nothing logged yet -> keep showing last period's bars
+                showingPrev = true;
+                rows = prevKeys.map(k => ({ subject: k, avg: prev[k].avg, count: prev[k].count, kinds: {} })).sort((x, y) => (y.count - x.count) || (y.avg - x.avg));
+            }
+            if (!rows.length) {
                 container.innerHTML = '<p class="text-xs text-slate-400 w-full text-center py-8">No quiz data yet — take a quiz to see real analytics.</p>';
-                if(labelsEl) labelsEl.innerHTML='<span>No data</span>';
+                if (labelsEl) labelsEl.innerHTML = '<span>No data</span>';
+                try { sfDrawPassLineV121(); } catch (e) {}
                 return;
             }
-            Object.keys(subjectMap).forEach(subject => {
-                const data = subjectMap[subject];
-                const avgScore = Math.round(data.totalScore / data.count);
+            const _kindNames = { quiz: 'Quiz', flashcards: 'Flashcards', exam: 'Exam', notes: 'Notes', mindmap: 'Mind map' };
+            rows.forEach(r => {
+                const kindText = Object.keys(r.kinds).map(k => (_kindNames[k] || k) + ' ' + r.kinds[k]).join(' · ');
                 const barWrapper = document.createElement('div');
+                barWrapper.title = r.subject + (kindText ? ': ' + kindText : '');
                 barWrapper.className = "flex-1 flex flex-col items-center h-full justify-end group relative";
                 barWrapper.innerHTML = `
-                    <span class="absolute -top-6 text-[10px] font-bold opacity-0 group-hover:opacity-100 transition-opacity bg-slate-800 text-white px-1.5 py-0.5 rounded shadow">${avgScore}% • ${data.count}</span>
-                    <div class="w-full bg-brand-500/20 rounded-t-xl overflow-hidden h-full flex items-end">
-                        <div class="w-full bg-gradient-to-t from-emerald-700 to-emerald-400 transition-all duration-1000 rounded-t-xl" style="height: ${avgScore}%"></div>
+                    <span class="absolute -top-6 text-[10px] font-bold opacity-0 group-hover:opacity-100 transition-opacity bg-slate-800 text-white px-1.5 py-0.5 rounded shadow">${r.avg}% • ${r.count}</span>
+                    <div class="sf-bar-track w-full bg-brand-500/20 rounded-t-xl overflow-hidden h-full flex items-end">
+                        <div class="w-full bg-gradient-to-t ${showingPrev ? 'from-slate-600 to-slate-400' : 'from-emerald-700 to-emerald-400'} transition-all duration-1000 rounded-t-xl" style="height: ${r.avg}%"></div>
                     </div>
-                    <span class="text-[10px] font-bold mt-1">${avgScore}%</span>`;
+                    <span class="text-[10px] font-bold mt-1">${r.avg}%</span>`;
                 container.appendChild(barWrapper);
-                if(labelsEl){ const lab=document.createElement('span'); lab.textContent=subject+" ("+data.count+")"; labelsEl.appendChild(lab); }
+                if (labelsEl) { const lab = document.createElement('span'); lab.textContent = r.subject + " (" + r.count + ")"; labelsEl.appendChild(lab); }
             });
+
+            // Period label
+            if (periodEl) {
+                const start = userProfile.periodStart || Date.now();
+                const daysLeft = Math.max(0, Math.ceil((start + SF_PERIOD_MS - Date.now()) / 86400000));
+                if (showingPrev) periodEl.textContent = 'Showing your last 4 weeks. New period started — take a quiz to fill it. (' + daysLeft + ' days left)';
+                else periodEl.textContent = 'Current 4-week period · ' + daysLeft + ' day' + (daysLeft === 1 ? '' : 's') + ' left' + (hiddenCount ? ' · top ' + SF_TOP_SUBJECTS + ' of ' + (SF_TOP_SUBJECTS + hiddenCount) + ' subjects shown (only these are kept for next period)' : '');
+            }
+
+            // Comparison text (only for the current period)
+            if (cmpEl && !showingPrev) {
+                const hasAnyPrev = prevKeys.length > 0;
+                rows.forEach(r => {
+                    const line = document.createElement('p');
+                    line.className = 'text-[11px] font-semibold';
+                    const p = prev[r.subject];
+                    let txt, cls = 'text-slate-400';
+                    if (!hasAnyPrev) {
+                        txt = r.subject + ': first month — keep going, we\'ll compare next period!';
+                    } else if (!p) {
+                        txt = r.subject + ': new subject this period!';
+                    } else if (r.count < SF_MIN_SAMPLES || p.count < SF_MIN_SAMPLES) {
+                        txt = r.subject + ': not enough scores yet to compare (need ' + SF_MIN_SAMPLES + '+ in each period).';
+                    } else {
+                        const diff = r.avg - p.avg;
+                        if (diff > 0) { txt = r.subject + ': ' + diff + ' point' + (diff === 1 ? '' : 's') + ' better than last month! 🎉'; cls = 'text-emerald-500'; }
+                        else if (diff < 0) { txt = r.subject + ': down ' + Math.abs(diff) + ' point' + (Math.abs(diff) === 1 ? '' : 's') + ' from last month — you\'ve got this! 💪'; cls = 'text-amber-500'; }
+                        else { txt = r.subject + ': same as last month — steady!'; cls = 'text-slate-500'; }
+                    }
+                    line.classList.add(...cls.split(' '));
+                    line.textContent = txt;
+                    cmpEl.appendChild(line);
+                });
+            }
+            try { sfDrawPassLineV121(); } catch (e) {}
         }
 
         function checkAndVerifyStreak() {
@@ -5226,12 +5311,13 @@ IMPORTANT: Questions must be open-ended recall questions only. Do NOT create mul
                 }
 
                 setDeckGenProgress(40, 'Generating flashcards, please wait...');
-                const res = await callGeminiApi(promptText);
+                const res = await callGeminiApi(promptText + _SF_SUBJECT_RULE_ARRAY);
 
                 setDeckGenProgress(75, 'Parsing flashcards...');
                 await new Promise(r => setTimeout(r, 150));
 
                 let cards = parseAiJson(res.text);
+                window._sfLastDeckSubject = _sfRememberSubject(cards);
                 if (!Array.isArray(cards)) {
                     throw new Error("AI did not return a valid array of flashcards");
                 }
@@ -5269,6 +5355,7 @@ IMPORTANT: Questions must be open-ended recall questions only. Do NOT create mul
                     username: currentUser,
                     title: deckTitle,
                     desc: materials.length > 0 ? 'Generated from uploaded materials' : 'General Study Deck', mode: (typeof _deckMode !== 'undefined' ? _deckMode : (window._sfFlashV092 && window._sfFlashV092.mode) || 'no'),
+                    subject: window._sfLastDeckSubject || null,
                     cards
                 };
 
@@ -5406,6 +5493,12 @@ alert("✨ Flashcard deck generated successfully!");
                      } catch(e){}
 
                     document.getElementById('deckScorePercentText').textContent = `${Math.round((cardMasteredCount/activeReviewDeck.cards.length)*100)}%`;
+                    try {
+                        const _pct = Math.round((cardMasteredCount/activeReviewDeck.cards.length)*100);
+                        const _txt = activeReviewDeck.cards.map(c => (c.q || '') + ' ' + (c.a || '')).join(' ').slice(0, 1500);
+                        const _sub = _sfPickSubject(activeReviewDeck.subject, _txt);
+                        _sfLogActivity('flashcards', _sub, _pct, { deck: activeReviewDeck.title || '', sample: _sub === 'General' ? _txt.slice(0, 600) : undefined });
+                    } catch (e) { console.warn('flashcard analytics failed', e); }
                     const completionBonusXp = 30;
 const completionBonusCoins = 30;
 
@@ -5512,8 +5605,9 @@ ${materialContext}`;
                     promptText = `Generate a JSON array of ${qty} multiple-choice questions. Keys: "q", "options" (array of 4 strings), "correct" (index 0-3), "readingText" (null or passage string if applicable).`;
                 }
 
-                const res = await callGeminiApi(promptText);
+                const res = await callGeminiApi(promptText + _SF_SUBJECT_RULE_ARRAY);
                 activeQuizQuestions = parseAiJson(res.text);
+                window._sfQuizSubject = _sfRememberSubject(activeQuizQuestions);
                 if (!Array.isArray(activeQuizQuestions)) {
                     throw new Error("AI did not return a valid array of quiz questions");
                 }
@@ -5633,17 +5727,11 @@ ${materialContext}`;
                 userProfile.coins += quizScore * 10; 
                 userProfile.quizzesCompleted++;
 
-                if (!userProfile.quizHistoryRecords) userProfile.quizHistoryRecords = [];
-                // V0.92 FIX: store material CONTENT for analytics, NEVER filename
+                // V1.23: fold the score into the running number, then discard the raw quiz data
                 let _matContent = "";
                 try{ _matContent = (typeof materials!=='undefined' ? materials.map(m=>m.content||"").join("\n\n") : "") || ""; }catch(e){}
-                userProfile.quizHistoryRecords.push({
-                    topic: currentQ.q || "General Quiz",
-                    subject: detectSubjectFromContentOnly(_matContent || currentQ.q || "") || "General",
-                    materialContent: _matContent.slice(0, 2000),
-                    scorePercent: finalPercent,
-                    timestamp: Date.now()
-                });
+                const _qSub = window._sfQuizSubject || detectSubjectFromContentOnly(_matContent || currentQ.q || "") || window._sfCurrentSubject || "General";
+                try { _sfFoldScore("quiz", _qSub, finalPercent); } catch (e) {}
 
                 await saveAccountData(); 
                 registerGameCompletionStreak();
@@ -5962,11 +6050,14 @@ Return ONLY valid JSON with exact structure:
 Content:
 ${content.slice(0, 12000)}`;
 
-                const res = await callGeminiApi(prompt);
+                const res = await callGeminiApi(prompt + _SF_SUBJECT_RULE_OBJECT);
                 document.getElementById('mindMapProgressBar').style.width = '80%';
                 document.getElementById('mindMapProgressText').textContent = 'Rendering with Cytoscape.js V0.75...';
 
                 const data = parseAiJson(res.text);
+                window._sfMindMapSubject = _sfRememberSubject(data);
+                window._sfMindMapGen = Date.now();
+                window._sfMindMapSize = _sfCountMindMapNodes(data);
                 mindMapGeneratedText = JSON.stringify(data, null, 2);
 
                 let rootObj = data.root || { label: "Mind Map", explanation: "" };
@@ -6592,11 +6683,13 @@ Study Material:
 ${content}`;
                 }
 
-                const res = await callGeminiApi(prompt);
+                const res = await callGeminiApi(prompt + _SF_SUBJECT_RULE_OBJECT);
                 clearInterval(stageTimer);
                 setNoteProgress(100, "100% - Notes generated!");
 
                 const data = parseAiJson(res.text);
+                window._sfNotesSubject = _sfRememberSubject(data);
+                window._sfNotesGen = Date.now();
                 let html = "";
                 let plain = "";
 
@@ -7562,7 +7655,7 @@ function saveProfileExtraV092(){
 }
 
 function getGradeLevelV092(){ try{ var auto=parseInt(localStorage.getItem('studyforge_grade_auto')||'',10); if(auto>=1 && auto<=12) return auto; var legacy=parseInt(localStorage.getItem('studyforge_grade')||'1',10); if(legacy>=1 && legacy<=12) return legacy; return 1; }catch(e){ return 1; } } // APP DETERMINES GRADE - user cannot update it manually
-function getAvgScoreV092(){ try{ const r=userProfile?.quizHistoryRecords||[]; if(!r.length) return 0; return r.reduce((a,x)=>a+(x.scorePercent||0),0)/r.length; }catch(e){ return 0; } }
+function getAvgScoreV092(){ try{ if(typeof _sfOverallAvgFromStats==="function") return _sfOverallAvgFromStats(); const r=userProfile?.quizHistoryRecords||[]; if(!r.length) return 0; return r.reduce((a,x)=>a+(x.scorePercent||0),0)/r.length; }catch(e){ return 0; } }
 function sortLeaderboardV092(l){ return l.sort((a,b)=>{ if(a.grade!==b.grade){ const d=a.avg-b.avg; if(a.grade<b.grade&&d>70) return -1; if(b.grade<a.grade&&(b.avg-a.avg)>70) return 1; return b.grade-a.grade; } if(Math.abs(a.avg-b.avg)>0.001) return b.avg-a.avg; return (a.firstLearned||0)-(b.firstLearned||0); }); }
 function sendFriendRequestV092(){ const inp=document.getElementById('friendSearchInput'); const st=document.getElementById('friendStatus'); const name=(inp?.value||'').trim(); if(!name){ if(st) st.textContent="Type a username to search."; return; } let friends=JSON.parse(localStorage.getItem('studyforge_friends_v092')||'[]'); if(friends.find(f=>f.username.toLowerCase()===name.toLowerCase())){ if(st) st.textContent="Already friends with "+name; return; } let reqs=JSON.parse(localStorage.getItem('studyforge_friend_requests_v092')||'[]'); reqs.push({username:name, at:Date.now(), status:'pending'}); localStorage.setItem('studyforge_friend_requests_v092', JSON.stringify(reqs)); if(st) st.textContent="Request sent to "+name+" — waiting for accept."; if(inp) inp.value=''; renderLeaderboardV092(); }
 function renderFriendRequestsV092(){ const box=document.getElementById('friendRequestsList'); if(!box) return; let reqs=JSON.parse(localStorage.getItem('studyforge_friend_requests_v092')||'[]'); let incoming=JSON.parse(localStorage.getItem('studyforge_friend_incoming_v092')||'[]'); if(!reqs.length&&!incoming.length){ box.innerHTML='<p class="text-[11px] text-slate-400">No requests.</p>'; return; } let h=''; reqs.forEach((r,i)=>{ h+=`<div class="flex justify-between p-2 rounded-xl bg-slate-100 dark:bg-slate-800"><span class="text-xs">To ${sfEscV117(r.username)} • Pending...</span><button onclick="cancelFriendRequestV092(${i})" class="px-2 py-1 rounded-lg border text-[11px]">Cancel</button></div>`; }); incoming.forEach((r,i)=>{ h+=`<div class="flex justify-between p-2 rounded-xl bg-brand-500/10 border border-brand-500"><span class="text-xs font-bold">${sfEscV117(r.username)} wants to be friends</span><div class="flex gap-1"><button onclick="acceptFriendRequestV092(${i})" class="px-2 py-1 rounded-lg bg-brand-500 text-white text-[11px] font-bold">Accept</button><button onclick="declineFriendRequestV092(${i})" class="px-2 py-1 rounded-lg border text-[11px]">Decline</button></div></div>`; }); box.innerHTML=h; }
@@ -7708,7 +7801,16 @@ async function applyCloudDataV092(val){
   try{ if(val.apiVault && val.apiVault.ct) localStorage.setItem('studyforge_vault', JSON.stringify(val.apiVault)); }catch(e){}
   try{
     if(val.profile && typeof userProfile !== 'undefined'){
+      /* V1.24 FIX: the cloud copy can be older than this device (it only syncs now and then), and it used to overwrite
+         the analytics saved locally every time the app reopened. Keep whichever side has more recorded scores. */
+      const _sfCnt = function(pr){ try{ if(!pr) return 0; if(pr.lifetime && pr.lifetime.count) return pr.lifetime.count; let n=0; Object.values(pr.subjectStats||{}).forEach(x=>{ n += (x.count||0); }); return n; }catch(e){ return 0; } };
+      const _sfLTs = userProfile.statsUpdatedAt || 0, _sfCTs = (val.profile && val.profile.statsUpdatedAt) || 0;
+      /* newest save wins (the device you actually used last); older data without a timestamp falls back to the score count */
+      const _sfKeepLocal = (_sfLTs || _sfCTs) ? (_sfLTs >= _sfCTs && _sfCnt(userProfile) > 0) : (_sfCnt(userProfile) > _sfCnt(val.profile));
+      try{ localStorage.setItem('sf_sync_debug', JSON.stringify({ at: new Date().toISOString(), localCount: _sfCnt(userProfile), cloudCount: _sfCnt(val.profile), localTs: _sfLTs, cloudTs: _sfCTs, keptLocal: _sfKeepLocal })); }catch(e){}
+      const _sfLocalKeep = _sfKeepLocal ? { subjectStats: userProfile.subjectStats, prevPeriod: userProfile.prevPeriod, lifetime: userProfile.lifetime, periodStart: userProfile.periodStart, statsUpdatedAt: userProfile.statsUpdatedAt } : null;
       Object.assign(userProfile, sfPublicProfileV117(val.profile));
+      if (_sfLocalKeep) { Object.keys(_sfLocalKeep).forEach(k => { if (_sfLocalKeep[k] !== undefined) userProfile[k] = _sfLocalKeep[k]; }); try{ saveAccountData(); }catch(e){} try{ setTimeout(function(){ if(typeof saveUserToServerV092==='function') saveUserToServerV092(); }, 1500); }catch(e){} }
      try{ const _cg = (userProfile && userProfile.gender) || ''; const _cge = document.getElementById('profileGender'); if(_cge && _cg) _cge.value = _cg; }catch(e){}
      try{ const _cb = (userProfile && userProfile.birthday) || ''; const _cbe = document.getElementById('profileBirthday'); if(_cbe && _cb) _cbe.value = _cb; }catch(e){}
     }
@@ -7853,6 +7955,8 @@ function fixGeminiLeakV092(){
 function getWinRateV092(){
   try{
     var total=0, wins=0;
+    var lt=(typeof _sfEnsureLifetime==='function') ? _sfEnsureLifetime() : null;
+    if(lt){ total += (lt.count||0); wins += (lt.wins||0); }
     var quiz=(typeof userProfile!=='undefined' && userProfile && userProfile.quizHistoryRecords) ? userProfile.quizHistoryRecords : [];
     quiz.forEach(function(r){ total++; if((r.scorePercent||0)>=70) wins++; });
     (window._sfWordGameHistoryV092||[]).forEach(function(r){ total++; if(r.won) wins++; });
@@ -8460,6 +8564,15 @@ setTimeout(function(){ try{ addFlashCancelButtonsV092(); fixGeminiLeakV092(); en
                 <label class="block text-xs font-semibold text-slate-400">Website / Social Link</label>
                 <input type="url" id="editProfileWebsite" class="w-full px-3 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 border text-xs" placeholder="https://...">
             </div>
+            <div class="space-y-2">
+                <label class="block text-xs font-semibold text-slate-400">Country (sets your passing grade)</label>
+                <select id="editProfileCountry" onchange="sfCountryChangedV121()" class="w-full px-3 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 border text-xs"></select>
+                <div class="flex items-center gap-2">
+                    <label for="editProfilePassMark" class="text-[11px] font-semibold text-slate-400 whitespace-nowrap">Passing grade (%)</label>
+                    <input type="number" id="editProfilePassMark" min="1" max="100" step="1" placeholder="e.g. 75" class="w-24 px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-900 border text-xs">
+                </div>
+                <p class="text-[10px] text-slate-400">Shown as a red line on your Subject Performance chart. Pass marks differ between schools, so you can change the number.</p>
+            </div>
             <div class="flex gap-2 pt-2">
                 <button type="button" onclick="closeEditProfileModal()" class="flex-1 py-2.5 rounded-xl bg-slate-200 dark:bg-slate-800 text-xs font-bold">Cancel</button>
                 <button type="button" onclick="confirmEditProfile()" class="flex-1 py-2.5 rounded-xl bg-brand-500 text-white text-xs font-bold">Confirm</button>
@@ -8468,10 +8581,10 @@ setTimeout(function(){ try{ addFlashCancelButtonsV092(); fixGeminiLeakV092(); en
     </div>
 <script>
 let _editProfilePendingPfp=null;
-function openEditProfileModal(){const m=document.getElementById('editProfileModal');if(m)m.classList.remove('hidden');document.getElementById('editProfileUsername').value=currentUser||'';document.getElementById('editProfileAbout').value=userProfile.about||'';document.getElementById('editProfileWebsite').value=userProfile.website||'';document.getElementById('editProfilePassword').value='';const p=document.getElementById('editProfilePfpPreview');if(userProfile.pfp){p.style.backgroundImage=`url(${sfSafeImgV117(userProfile.pfp)})`;p.innerHTML='';}else{p.style.backgroundImage='';p.innerHTML='<i class="fa-solid fa-user"></i>';}_editProfilePendingPfp=null;const last=parseInt(localStorage.getItem('studyforge_password_last_change')||'0',10)||0;const now=Date.now();const T=3*86400000;const st=document.getElementById('editProfilePasswordStatus');const pe=document.getElementById('editProfilePassword');if(last&&(now-last)<T){const left=Math.ceil((T-(now-last))/86400000);st.textContent=`Password change available in ~${left} day(s).`;pe.disabled=true;}else{st.textContent='You can change password now (once / 3 days).';pe.disabled=false;}}
+function openEditProfileModal(){const m=document.getElementById('editProfileModal');if(m)m.classList.remove('hidden');document.getElementById('editProfileUsername').value=currentUser||'';document.getElementById('editProfileAbout').value=userProfile.about||'';document.getElementById('editProfileWebsite').value=userProfile.website||'';document.getElementById('editProfilePassword').value='';const p=document.getElementById('editProfilePfpPreview');if(userProfile.pfp){p.style.backgroundImage=`url(${sfSafeImgV117(userProfile.pfp)})`;p.innerHTML='';}else{p.style.backgroundImage='';p.innerHTML='<i class="fa-solid fa-user"></i>';}_editProfilePendingPfp=null;try{sfFillCountryFieldV121();}catch(e){}const last=parseInt(localStorage.getItem('studyforge_password_last_change')||'0',10)||0;const now=Date.now();const T=3*86400000;const st=document.getElementById('editProfilePasswordStatus');const pe=document.getElementById('editProfilePassword');if(last&&(now-last)<T){const left=Math.ceil((T-(now-last))/86400000);st.textContent=`Password change available in ~${left} day(s).`;pe.disabled=true;}else{st.textContent='You can change password now (once / 3 days).';pe.disabled=false;}}
 function closeEditProfileModal(){document.getElementById('editProfileModal').classList.add('hidden');_editProfilePendingPfp=null;}
 function previewEditProfilePfp(e){const f=e.target.files[0];if(!f)return;const gif=f.type==='image/gif'||f.name.toLowerCase().endsWith('.gif');if(gif&&(!userProfile.unlockedItems||!userProfile.unlockedItems.gif)){alert('GIF PFP needs shop unlock');e.target.value='';return;}const r=new FileReader();r.onload=ev=>{_editProfilePendingPfp=ev.target.result;const p=document.getElementById('editProfilePfpPreview');p.style.backgroundImage=`url(${_editProfilePendingPfp})`;p.innerHTML='';};r.readAsDataURL(f);}
-async function confirmEditProfile(){const nu=document.getElementById('editProfileUsername').value.trim();const na=document.getElementById('editProfileAbout').value.trim();const nw=document.getElementById('editProfileWebsite').value.trim();const np=document.getElementById('editProfilePassword').value.trim();if(!nu){alert('Username required');return;}if(nu!==currentUser){currentUser=nu;localStorage.setItem('studyforge_session',currentUser);const d=document.getElementById('profileUsernameDisplay');if(d)d.textContent=currentUser;}userProfile.about=na;userProfile.website=nw;if(_editProfilePendingPfp)userProfile.pfp=_editProfilePendingPfp;if(np){const last=parseInt(localStorage.getItem('studyforge_password_last_change')||'0',10)||0;const now=Date.now();const T=3*86400000;if(last&&(now-last)<T){alert('Password only once every 3 days');}else{if(np.length<8){alert('Password must be at least 8 characters.');}else{userProfile.passwordHash=await sfHashPasswordV117(np);delete userProfile.password;try{if(window.sfRekeyVaultV117)await window.sfRekeyVaultV117(np);}catch(e){}localStorage.setItem('studyforge_password_last_change',String(now));}}}try{await saveAccountData();}catch(e){}try{if(typeof saveUserToServerV092==='function')await saveUserToServerV092();}catch(e){}try{applyUserPfp();}catch(e){}try{if(typeof updateStats==='function')updateStats();}catch(e){}/* Floppy disk shows save progress */closeEditProfileModal();}
+async function confirmEditProfile(){const nu=document.getElementById('editProfileUsername').value.trim();const na=document.getElementById('editProfileAbout').value.trim();const nw=document.getElementById('editProfileWebsite').value.trim();const np=document.getElementById('editProfilePassword').value.trim();if(!nu){alert('Username required');return;}if(nu!==currentUser){currentUser=nu;localStorage.setItem('studyforge_session',currentUser);const d=document.getElementById('profileUsernameDisplay');if(d)d.textContent=currentUser;}userProfile.about=na;userProfile.website=nw;try{sfSaveCountryFieldV121();}catch(e){}if(_editProfilePendingPfp)userProfile.pfp=_editProfilePendingPfp;if(np){const last=parseInt(localStorage.getItem('studyforge_password_last_change')||'0',10)||0;const now=Date.now();const T=3*86400000;if(last&&(now-last)<T){alert('Password only once every 3 days');}else{if(np.length<8){alert('Password must be at least 8 characters.');}else{userProfile.passwordHash=await sfHashPasswordV117(np);delete userProfile.password;try{if(window.sfRekeyVaultV117)await window.sfRekeyVaultV117(np);}catch(e){}localStorage.setItem('studyforge_password_last_change',String(now));}}}try{await saveAccountData();}catch(e){}try{if(typeof saveUserToServerV092==='function')await saveUserToServerV092();}catch(e){}try{applyUserPfp();}catch(e){}try{if(typeof updateStats==='function')updateStats();}catch(e){}/* Floppy disk shows save progress */closeEditProfileModal();}
 </script>
 
 
@@ -8564,6 +8677,7 @@ function setExamMode(mode) {
 }
 
 function startExamFlow(customConfirmed) {
+  window._sfExam.subject = null; // new exam: forget the previous subject
   const mats = (typeof materials !== 'undefined' && materials.length) ? materials : [];
   if (!mats.length) { alert('Upload materials first on the Materials page.'); return; }
   if (!apiKey && !openAiKey && !groqKey && !claudeKey && !deepseekKey) { alert('Configure your API Key in Settings first!'); if (typeof openSettingsModal === 'function') openSettingsModal(); return; }
@@ -9086,8 +9200,9 @@ Rules:
 Materials:
 ${mats}`;
 
-    const res = await callGeminiApi(prompt);
+    const res = await callGeminiApi(prompt + _SF_SUBJECT_RULE_OBJECT);
     const data = parseAiJson(res.text);
+    { const _es = _sfRememberSubject(data); if (_es) window._sfExam.subject = _es; }
     let qs = Array.isArray(data.questions) ? data.questions : [];
     qs = _sfSanitizeExamQs(qs);
     if (window._sfExam.mode === 'custom' && Array.isArray(window._sfExam.customTypes)) { qs = qs.filter(q => window._sfExam.customTypes.includes(q.type)); const _limits = {}; _sfExamSelectedTypes().forEach(m => { _limits[m.type] = m.count; }); const _seen = {}; qs = qs.filter(q => { _seen[q.type] = (_seen[q.type] || 0) + 1; return _seen[q.type] <= (_limits[q.type] ?? 50); }); }
@@ -9452,6 +9567,12 @@ async function finishExam() {
   const detailEl = document.getElementById('examScoreDetail');
   if (scoreEl) scoreEl.textContent = result.percent + '%';
   if (detailEl) detailEl.textContent = result.correct + ' / ' + result.total + ' questions correct';
+
+  try {
+    const _qt = (window._sfExam.questions || []).map(q => q.question || '').join(' ').slice(0, 1500);
+    const _sub = _sfPickSubject(window._sfExam.subject, _qt);
+    _sfLogActivity('exam', _sub, result.percent, { resigned: !!window._sfExam.resigned, sample: _sub === 'General' ? _qt.slice(0, 600) : undefined });
+  } catch (e) { console.warn('exam analytics failed', e); }
 
   // Optional: award XP / coins similar to other features
   try {
@@ -9890,6 +10011,361 @@ window.useManualForMathBreaker = useManualForMathBreaker;
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeGuideModalV119(); });
     </script>
 
+<script>
+/* V1.21: automatically turn LaTeX like $V = \frac{1}{3} \times L_a \times t$ into real formulas, anywhere in the app. */
+(function(){
+  var timer=null, obs=null;
+  var opts={
+    delimiters:[
+      {left:'$$',right:'$$',display:true},
+      {left:'\\[',right:'\\]',display:true},
+      {left:'\\(',right:'\\)',display:false},
+      {left:'$',right:'$',display:false}
+    ],
+    throwOnError:false,
+    ignoredClasses:['katex','no-math']
+  };
+  function watch(){ if(obs) obs.observe(document.body,{childList:true,subtree:true,characterData:true}); }
+  function run(){
+    if(typeof renderMathInElement!=='function') return;
+    if(obs) obs.disconnect();           // don't react to our own changes
+    try{ renderMathInElement(document.body,opts); }catch(e){ console.warn('math render failed',e); }
+    watch();
+  }
+  function schedule(){ clearTimeout(timer); timer=setTimeout(run,60); }
+  function start(){
+    obs=new MutationObserver(schedule);
+    watch();
+    run();
+  }
+  if(document.readyState==='complete') start(); else window.addEventListener('load',start);
+})();
+</script>
+<script>
+/* V1.21 study analytics: flashcards + exams log a score; notes + mind maps log an "engagement" score
+   (time actually spent + scrolling/exploring). Opening and leaving quickly scores near 0. */
+function _sfPickSubject(primary, text){
+  return primary || detectSubjectFromContentOnly(text || "") || window._sfCurrentSubject || "General";
+}
+/* V1.23: pure running numbers only.
+   Each new score updates a saved number (totalScore + count per subject).
+   The raw record is deleted immediately — only the number stays, and it changes when the next score arrives. */
+/* V1.24: 4-week periods. subjectStats = current period only. At rollover the top 5 subjects' averages are saved as
+   prevPeriod and the rest is deleted, so storage is fixed (max 5 subjects x 2 numbers). Lifetime totals live in
+   userProfile.lifetime so profile win-rate / average never reset. */
+var SF_PERIOD_MS = 28 * 86400000, SF_TOP_SUBJECTS = 5, SF_MIN_SAMPLES = 3;
+window.SF_PERIOD_MS = SF_PERIOD_MS; window.SF_TOP_SUBJECTS = SF_TOP_SUBJECTS; window.SF_MIN_SAMPLES = SF_MIN_SAMPLES;
+function _sfEnsureLifetime() {
+  if (typeof userProfile === "undefined" || !userProfile) return null;
+  if (!userProfile.lifetime || typeof userProfile.lifetime !== "object") {
+    // first run on V1.24: seed lifetime from the existing running numbers
+    const lt = { totalScore: 0, count: 0, wins: 0 };
+    const st = userProfile.subjectStats;
+    if (st && typeof st === "object" && !Array.isArray(st)) Object.values(st).forEach(x => { lt.totalScore += (x.totalScore || 0); lt.count += (x.count || 0); lt.wins += (x.wins || 0); });
+    userProfile.lifetime = lt;
+  }
+  return userProfile.lifetime;
+}
+function _sfRollPeriodIfNeeded() {
+  if (typeof userProfile === "undefined" || !userProfile) return false;
+  _sfEnsureLifetime();
+  if (!userProfile.subjectStats || typeof userProfile.subjectStats !== "object" || Array.isArray(userProfile.subjectStats)) userProfile.subjectStats = {};
+  const now = Date.now();
+  if (!userProfile.periodStart) { userProfile.periodStart = now; return false; }   // existing data becomes the first period
+  const elapsed = now - userProfile.periodStart;
+  if (elapsed < SF_PERIOD_MS) return false;
+  const periods = Math.floor(elapsed / SF_PERIOD_MS);
+  const cur = userProfile.subjectStats;
+  const top = Object.keys(cur).filter(k => (cur[k].count || 0) > 0)
+    .map(k => ({ k, count: cur[k].count, avg: Math.round(cur[k].totalScore / cur[k].count) }))
+    .sort((a, b) => (b.count - a.count) || (b.avg - a.avg)).slice(0, SF_TOP_SUBJECTS);
+  // Case: user skipped a whole period or more -> the saved period is no longer "last month", so don't compare against it
+  const prev = {};
+  if (periods === 1) top.forEach(t => { prev[t.k] = { avg: t.avg, count: t.count }; });
+  userProfile.prevPeriod = prev;
+  userProfile.subjectStats = {};
+  userProfile.periodStart = userProfile.periodStart + periods * SF_PERIOD_MS;
+  try { saveAccountData(); } catch (e) {}
+  return true;
+}
+window._sfRollPeriodIfNeeded = _sfRollPeriodIfNeeded;
+function _sfEnsureStats() {
+  if (typeof userProfile === "undefined" || !userProfile) return null;
+  _sfRollPeriodIfNeeded();
+  return userProfile.subjectStats;
+}
+function _sfCleanSub(subject) {
+  if (!subject || /kisi|\bph\b|\bbab\b|\bkelas\b|\.pdf|\.docx|\.pptx|\bchapter\b/i.test(subject)) return "General";
+  return subject;
+}
+function _sfFoldScore(kind, subject, scorePercent) {
+  const stats = _sfEnsureStats(); if (!stats) return;
+  const sub = _sfCleanSub(subject || "General");
+  const sc = Math.max(0, Math.min(100, Math.round(Number(scorePercent) || 0)));
+  if (!stats[sub]) stats[sub] = { totalScore: 0, count: 0, kinds: {}, wins: 0 };
+  stats[sub].totalScore += sc;
+  stats[sub].count += 1;
+  const k = kind || "quiz";
+  if (!stats[sub].kinds) stats[sub].kinds = {};
+  stats[sub].kinds[k] = (stats[sub].kinds[k] || 0) + 1;
+  if (sc >= 70) stats[sub].wins = (stats[sub].wins || 0) + 1;
+  const lt = _sfEnsureLifetime();
+  if (lt) { lt.totalScore += sc; lt.count += 1; if (sc >= 70) lt.wins += 1; }
+  userProfile.statsUpdatedAt = Date.now();
+  _sfQueueCloudSync();
+}
+/* V1.24: push the profile to the online account a few seconds after a score is recorded, so the cloud copy is never far behind */
+var _sfCloudSyncTimer = null;
+function _sfQueueCloudSync() {
+  clearTimeout(_sfCloudSyncTimer);
+  _sfCloudSyncTimer = setTimeout(async () => {
+    try { await saveAccountData(); } catch (e) {}
+    try { if (typeof saveUserToServerV092 === "function") await saveUserToServerV092(); } catch (e) {}
+  }, 3000);
+}
+function _sfAdjustFold(kind, subject, oldScore, newScore) {
+  // Live sessions (notes / mind map) update the same number instead of stacking a new one.
+  const stats = _sfEnsureStats(); if (!stats) return;
+  const sub = _sfCleanSub(subject || "General");
+  const n = Math.max(0, Math.min(100, Math.round(Number(newScore) || 0)));
+  if (!stats[sub]) stats[sub] = { totalScore: 0, count: 0, kinds: {}, wins: 0 };
+  const lt = _sfEnsureLifetime();
+  // Case: a period rolled over mid-session, so the old score is no longer in this period -> count it as a new entry (avoids count 0 / NaN%)
+  if (oldScore != null && !(stats[sub].count > 0)) oldScore = null;
+  if (oldScore == null) {
+    stats[sub].totalScore += n;
+    stats[sub].count += 1;
+    const k = kind || "notes";
+    if (!stats[sub].kinds) stats[sub].kinds = {};
+    stats[sub].kinds[k] = (stats[sub].kinds[k] || 0) + 1;
+    if (n >= 70) stats[sub].wins = (stats[sub].wins || 0) + 1;
+    if (lt) { lt.totalScore += n; lt.count += 1; if (n >= 70) lt.wins += 1; }
+  } else {
+    const o = Math.max(0, Math.min(100, Math.round(Number(oldScore) || 0)));
+    stats[sub].totalScore += (n - o);
+    if (o < 70 && n >= 70) stats[sub].wins = (stats[sub].wins || 0) + 1;
+    else if (o >= 70 && n < 70) stats[sub].wins = Math.max(0, (stats[sub].wins || 0) - 1);
+    if (lt) { lt.totalScore += (n - o); if (o < 70 && n >= 70) lt.wins += 1; else if (o >= 70 && n < 70) lt.wins = Math.max(0, lt.wins - 1); }
+  }
+}
+function _sfMigrateHistoryToStats() {
+  if (typeof userProfile === "undefined" || !userProfile) return;
+  _sfEnsureStats();
+  const foldArr = (arr, defaultKind) => {
+    (arr || []).forEach(r => {
+      if (!r) return;
+      let subject = r.subject;
+      if (!subject && typeof detectSubjectFromContentOnly === "function") {
+        subject = detectSubjectFromContentOnly(r.materialContent || r.sample || r.topic || "");
+      }
+      _sfFoldScore(r.kind || defaultKind, subject || "General", r.scorePercent);
+    });
+  };
+  if (Array.isArray(userProfile.quizHistoryRecords) && userProfile.quizHistoryRecords.length) {
+    foldArr(userProfile.quizHistoryRecords, "quiz");
+    userProfile.quizHistoryRecords = [];
+  }
+  if (Array.isArray(userProfile.activityRecords) && userProfile.activityRecords.length) {
+    foldArr(userProfile.activityRecords, "activity");
+    userProfile.activityRecords = [];
+  }
+}
+function _sfOverallAvgFromStats() {
+  // V1.24: lifetime numbers (never reset by the 4-week rollover)
+  const lt = (typeof _sfEnsureLifetime === "function") ? _sfEnsureLifetime() : null;
+  if (lt) return lt.count ? lt.totalScore / lt.count : 0;
+  return 0;
+}
+function pruneStudyHistoryV122() { try { _sfMigrateHistoryToStats(); } catch (e) {} }
+window.pruneStudyHistoryV122 = pruneStudyHistoryV122;
+window._sfFoldScore = _sfFoldScore;
+
+function _sfLogActivity(kind, subject, scorePercent, extra){
+  if (typeof userProfile === 'undefined' || !userProfile) return;
+  const sc = Math.max(0, Math.min(100, Math.round(scorePercent) || 0));
+  const sub = subject || "General";
+  try { _sfFoldScore(kind || "activity", sub, sc); } catch (e) {}
+  // raw record is not kept — only the updated number in subjectStats
+  try { saveAccountData(); renderSubjectBarChart(); } catch (e) {}
+}
+function _sfCountMindMapNodes(data){
+  try {
+    let n = 1; const br = Array.isArray(data && data.branches) ? data.branches : [];
+    br.forEach(b => { n++; (Array.isArray(b.children) ? b.children : []).forEach(c => { n++; n += (Array.isArray(c.children) ? c.children.length : 0); }); });
+    return n;
+  } catch (e) { return 15; }
+}
+/* 0-100. Time is 65%, exploring (scroll depth / taps) is 35%. Under 10s active = ~0, under 30s = capped at 30. */
+function _sfEngScore(activeSec, expectedSec, explore){
+  const timeR = Math.min(1, activeSec / Math.max(1, expectedSec));
+  let sc = 100 * (0.65 * timeR + 0.35 * Math.min(1, Math.max(0, explore)));
+  if (activeSec < 10) sc = Math.min(sc, 5);
+  else if (activeSec < 30) sc = Math.min(sc, 30);
+  return Math.round(sc);
+}
+(function(){
+  const IDLE_MS = 45000, MIN_WALL_MS = 3000, COMMIT_MS = 30000, SAVE_MS = 180000;
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  const kinds = {
+    notes: {
+      tab: 'content-notemaker', out: 'noteMakerOutputWrapper',
+      gen: () => window._sfNotesGen, subject: () => window._sfNotesSubject,
+      text: () => { const o = document.getElementById('noteMakerOutput'); return o ? (o.innerText || '') : ''; },
+      expected: t => clamp(Math.round(t.trim().split(/\s+/).filter(Boolean).length * 0.4), 45, 480),
+      explore: (d, i) => 0.7 * d + 0.3 * Math.min(1, i / 10)
+    },
+    mindmap: {
+      tab: 'content-mindmap', out: 'mindMapOutput',
+      gen: () => window._sfMindMapGen, subject: () => window._sfMindMapSubject,
+      text: () => (typeof mindMapGeneratedText !== 'undefined' ? mindMapGeneratedText : ''),
+      expected: () => clamp(Math.round((window._sfMindMapSize || 15) * 6), 60, 300),
+      explore: (d, i) => Math.min(1, i / 20)
+    }
+  };
+  const sessions = { notes: null, mindmap: null };
+  const shown = id => { const e = document.getElementById(id); return !!e && !e.classList.contains('hidden'); };
+  const viewing = c => !!c.gen() && shown(c.tab) && shown(c.out);
+  function notesDepth(){
+    const o = document.getElementById('noteMakerOutput'); if (!o) return 0;
+    if (o.scrollHeight - o.clientHeight <= 8) return 1;
+    return Math.min(1, (o.scrollTop + o.clientHeight) / o.scrollHeight);
+  }
+  function commit(k, s, save){
+    const c = kinds[k];
+    if (!s.committed && Date.now() - s.startWall < MIN_WALL_MS) return;
+    if (typeof userProfile === 'undefined' || !userProfile) return;
+    const txt = c.text();
+    if (!s.subject) s.subject = _sfPickSubject(c.subject(), txt);
+    s.flushedMs = s.activeMs; s.flushedInter = s.interactions; s.committed = true;
+    const activeSec = (s.activeMs || 0) / 1000;
+    const expected = c.expected(txt);
+    const newScore = _sfEngScore(activeSec, expected, c.explore(s.depth || 0, s.interactions || 0));
+    try { _sfAdjustFold(k, s.subject, s.foldedScore, newScore); } catch (e) {}
+    s.foldedScore = newScore;
+    if (save) {
+      try { saveAccountData(); renderSubjectBarChart(); } catch (e) {}
+      s.lastSave = Date.now();
+    }
+  }
+  function endSession(k, save){
+    const s = sessions[k]; if (!s) return;
+    try { commit(k, s, save); } catch (e) { console.warn('engagement save failed', e); }
+    sessions[k] = null;
+  }
+  function endAll(){ Object.keys(kinds).forEach(k => endSession(k, true)); }
+
+  let lastMove = 0;
+  function touched(counted){
+    const now = Date.now();
+    Object.keys(sessions).forEach(k => {
+      const s = sessions[k]; if (!s) return;
+      s.lastAct = now;
+      if (counted && now - s.lastCount > 300) { s.interactions++; s.lastCount = now; }
+    });
+  }
+  ['scroll', 'wheel', 'touchmove'].forEach(t => document.addEventListener(t, () => touched(true), { capture: true, passive: true }));
+  document.addEventListener('pointerdown', () => touched(true), true);
+  document.addEventListener('keydown', () => touched(false), true);
+  document.addEventListener('pointermove', () => { const n = Date.now(); if (n - lastMove > 500) { lastMove = n; touched(false); } }, { capture: true, passive: true });
+
+  setInterval(function(){
+    const now = Date.now();
+    Object.keys(kinds).forEach(k => {
+      const c = kinds[k]; let s = sessions[k];
+      const v = viewing(c);
+      if (s && (!v || s.gen !== c.gen())) { endSession(k, true); s = null; }   // left the screen, or a new one was generated
+      if (!s && v) s = sessions[k] = { gen: c.gen(), startWall: now, lastAct: now, lastTick: now, lastCount: 0, activeMs: 0, interactions: 0, depth: 0, flushedMs: 0, flushedInter: 0, lastCommit: now, lastSave: now, committed: false };
+      if (!s) return;
+      const dt = Math.min(2000, now - s.lastTick); s.lastTick = now;
+      if (k === 'notes') s.depth = Math.max(s.depth, notesDepth());
+      if (!document.hidden && now - s.lastAct < IDLE_MS) s.activeMs += dt;
+      if (now - s.lastCommit >= COMMIT_MS) { s.lastCommit = now; commit(k, s, now - s.lastSave >= SAVE_MS); }
+    });
+  }, 1000);
+
+  document.addEventListener('visibilitychange', () => { if (document.hidden) Object.keys(sessions).forEach(k => { const s = sessions[k]; if (s) commit(k, s, true); }); });
+  window.addEventListener('pagehide', () => Object.keys(sessions).forEach(k => { const s = sessions[k]; if (s) commit(k, s, true); }));
+  window._sfEngTest = { kinds: kinds, sessions: sessions, endAll: endAll };
+})();
+</script>
+<script>
+/* V1.21 country + passing grade. Pick a country in Edit Profile and the analytics chart shows a red line at its pass mark. */
+const SF_COUNTRY_PASS_V121 = [
+  ["Australia",50],["Brazil",60],["Canada",50],["China",60],["Egypt",50],["France",50],["Germany",50],["India",33],
+  ["Indonesia",75],["Italy",60],["Japan",60],["Malaysia",40],["Mexico",60],["Netherlands",55],["Nigeria",40],["Pakistan",33],
+  ["Philippines",75],["Saudi Arabia",50],["Singapore",50],["South Africa",50],["South Korea",60],["Spain",50],["Thailand",50],
+  ["Turkey",50],["United Arab Emirates",50],["United Kingdom",40],["United States",60],["Vietnam",50]
+];
+const SF_COUNTRY_OTHER_V121 = "Other (set my own)";
+function sfGetPassInfoV121(){
+  let country = "", mark = null;
+  try{
+    country = (typeof userProfile!=='undefined' && userProfile && userProfile.country) || localStorage.getItem('studyforge_country') || "";
+    let m = (typeof userProfile!=='undefined' && userProfile && userProfile.passMark);
+    if(m===undefined || m===null || m==="") m = localStorage.getItem('studyforge_passmark');
+    m = parseFloat(m);
+    if(isFinite(m) && m>=1 && m<=100) mark = Math.round(m);
+  }catch(e){}
+  return { country: country, mark: country ? mark : null };
+}
+function sfFillCountryFieldV121(){
+  const sel = document.getElementById('editProfileCountry'), inp = document.getElementById('editProfilePassMark');
+  if(!sel || !inp) return;
+  const info = sfGetPassInfoV121();
+  sel.innerHTML = '<option value="">Not set (no red line)</option>' +
+    SF_COUNTRY_PASS_V121.map(c => '<option value="'+c[0]+'">'+c[0]+'</option>').join('') +
+    '<option value="'+SF_COUNTRY_OTHER_V121+'">'+SF_COUNTRY_OTHER_V121+'</option>';
+  sel.value = info.country || "";
+  if(sel.value !== (info.country || "")) sel.value = "";
+  inp.value = info.mark || "";
+}
+function sfCountryChangedV121(){
+  const sel = document.getElementById('editProfileCountry'), inp = document.getElementById('editProfilePassMark');
+  if(!sel || !inp) return;
+  const hit = SF_COUNTRY_PASS_V121.find(c => c[0] === sel.value);
+  inp.value = hit ? hit[1] : "";
+}
+function sfSaveCountryFieldV121(){
+  const sel = document.getElementById('editProfileCountry'), inp = document.getElementById('editProfilePassMark');
+  if(!sel || !inp || typeof userProfile==='undefined' || !userProfile) return;
+  const country = sel.value || "";
+  let mark = parseFloat(inp.value);
+  mark = (country && isFinite(mark) && mark>=1 && mark<=100) ? Math.round(mark) : null;
+  userProfile.country = country;
+  userProfile.passMark = mark;
+  try{
+    if(country) localStorage.setItem('studyforge_country', country); else localStorage.removeItem('studyforge_country');
+    if(mark) localStorage.setItem('studyforge_passmark', String(mark)); else localStorage.removeItem('studyforge_passmark');
+  }catch(e){}
+  try{ renderSubjectBarChart(); }catch(e){}
+}
+function sfDrawPassLineV121(){
+  const cont = document.getElementById('subjectBarChartContainer'); if(!cont) return;
+  const old = document.getElementById('sfPassLineV121'); if(old) old.remove();
+  const note = document.getElementById('subjectPassNote');
+  const info = sfGetPassInfoV121();
+  if(note) note.textContent = info.mark ? ('Red line = passing grade' + (info.country && info.country!==SF_COUNTRY_OTHER_V121 ? ' in ' + info.country : '') + ' (' + info.mark + '%).') : '';
+  if(!info.mark) return;
+  const track = cont.querySelector('.sf-bar-track'); if(!track) return;
+  const cr = cont.getBoundingClientRect(), tr = track.getBoundingClientRect();
+  if(!tr.height || !cr.height) return;               // hidden tab: the resize observer redraws it when shown
+  cont.style.position = 'relative';
+  const y = (tr.top - cr.top - cont.clientTop) + tr.height * (1 - info.mark / 100);
+  const line = document.createElement('div');
+  line.id = 'sfPassLineV121';
+  line.style.cssText = 'position:absolute;left:0;right:0;top:' + y.toFixed(1) + 'px;height:0;border-top:2px dashed #ef4444;pointer-events:none;z-index:5;';
+  const tag = document.createElement('span');
+  tag.textContent = 'Pass ' + info.mark + '%';
+  tag.style.cssText = 'position:absolute;right:4px;' + (y < 16 ? 'top:2px;' : 'top:-14px;') + 'font-size:10px;font-weight:700;color:#ef4444;line-height:12px;';
+  line.appendChild(tag);
+  cont.appendChild(line);
+}
+(function(){
+  const cont = document.getElementById('subjectBarChartContainer');
+  if(cont && typeof ResizeObserver !== 'undefined') new ResizeObserver(() => { try{ sfDrawPassLineV121(); }catch(e){} }).observe(cont);
+  window.addEventListener('resize', () => { try{ sfDrawPassLineV121(); }catch(e){} });
+})();
+</script>
 </body>
 
 </html>
