@@ -6,7 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.tailwindcss.com https://unpkg.com https://cdnjs.cloudflare.com https://cdn.sheetjs.com https://cdn.jsdelivr.net https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' data: https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; connect-src 'self' blob: data: https://generativelanguage.googleapis.com https://api.openai.com https://api.groq.com https://api.anthropic.com https://api.deepseek.com https://*.googleapis.com https://*.firebasedatabase.app wss://*.firebasedatabase.app https://*.firebaseio.com wss://*.firebaseio.com https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://cdnjs.cloudflare.com; frame-src https://*.firebaseapp.com https://accounts.google.com https://apis.google.com; worker-src 'self' blob: https://cdnjs.cloudflare.com; object-src 'none'; base-uri 'none'; form-action 'self'">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=5.0, user-scalable=yes">
     <title>StudyForge</title>
-    <link rel="icon" type="image/png" href="StudyForge_Icon.png">
+    <link rel="icon" type="image/png" href="assets/images/StudyForge_Icon.png">
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com/3.4.17"></script>
     <!-- Dexie.js for IndexedDB -->
@@ -1394,7 +1394,7 @@
                         </div>
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <button onclick="openGuideModalV119('gemini')" class="glass-panel p-5 rounded-2xl flex items-center space-x-4 text-left hover:border-brand-500 border border-transparent hover:shadow-lg transition-all">
-                                <img src="geminilogo.png" alt="Gemini" class="w-12 h-12 object-contain flex-shrink-0">
+                                <img src="assets/images/geminilogo.png" alt="Gemini" class="w-12 h-12 object-contain flex-shrink-0">
                                 <div class="min-w-0">
                                     <h4 class="font-bold text-sm">How to get &amp; set up a Gemini API key</h4>
                                     <p class="text-[11px] text-slate-400 mt-0.5">Free key from Google AI Studio</p>
@@ -1402,7 +1402,7 @@
                                 <i class="fa-solid fa-chevron-right text-slate-400 text-xs ml-auto"></i>
                             </button>
                             <button onclick="openGuideModalV119('groq')" class="glass-panel p-5 rounded-2xl flex items-center space-x-4 text-left hover:border-brand-500 border border-transparent hover:shadow-lg transition-all">
-                                <img src="groqlogo.png" alt="Groq" class="w-12 h-12 object-contain flex-shrink-0" onerror="this.outerHTML='<span class=&quot;w-12 h-12 rounded-2xl bg-orange-500 text-white flex items-center justify-center text-xl flex-shrink-0&quot;><i class=&quot;fa-solid fa-bolt&quot;></i></span>'">
+                                <img src="assets/images/groqlogo.png" alt="Groq" class="w-12 h-12 object-contain flex-shrink-0" onerror="this.outerHTML='<span class=&quot;w-12 h-12 rounded-2xl bg-orange-500 text-white flex items-center justify-center text-xl flex-shrink-0&quot;><i class=&quot;fa-solid fa-bolt&quot;></i></span>'">
                                 <div class="min-w-0">
                                     <h4 class="font-bold text-sm">How to get &amp; set up a Groq API key</h4>
                                     <p class="text-[11px] text-slate-400 mt-0.5">Free key from GroqCloud</p>
@@ -3087,9 +3087,9 @@ function applyMindMapPattern() {
     if (!wrapper || !cyEl) return;
 
     // Clear previous pattern styles & native grid
-    // NOTE: .cy-wrapper in generateMindMap() has Pattern.png in a STYLESHEET rule.
+    // NOTE: .cy-wrapper in generateMindMap() has assets/images/Pattern.png in a STYLESHEET rule.
     // Clearing inline backgroundImage ('') does NOT beat that rule, so 'none'/'cy-grid'
-    // used to fall through and still show Pattern.png. They must set inline 'none'.
+    // used to fall through and still show assets/images/Pattern.png. They must set inline 'none'.
     wrapper.classList.remove('cy-pattern-png', 'cy-pattern-blueprint', 'cy-pattern-dots', 'cy-pattern-cy-grid', 'cy-pattern-none');
     wrapper.style.backgroundImage = '';
     wrapper.style.backgroundRepeat = '';
@@ -3105,7 +3105,7 @@ function applyMindMapPattern() {
     if (pattern === 'pattern-png') {
         // Endless Shapes: fit without stretching, tile/repeat seamlessly with overlay / opacity effect
         wrapper.style.backgroundColor = bgColor;
-        wrapper.style.backgroundImage = "url('Pattern.png')";
+        wrapper.style.backgroundImage = "url('assets/images/Pattern.png')";
         wrapper.style.backgroundRepeat = 'repeat';
         wrapper.style.backgroundSize = 'contain';
         wrapper.style.backgroundPosition = 'top left';
@@ -3116,7 +3116,7 @@ function applyMindMapPattern() {
     } else if (pattern === 'dots') {
         wrapper.classList.add('cy-pattern-dots');
     } else if (pattern === 'none') {
-        // Solid Color: inline 'none' beats the .cy-wrapper stylesheet Pattern.png rule.
+        // Solid Color: inline 'none' beats the .cy-wrapper stylesheet assets/images/Pattern.png rule.
         wrapper.classList.add('cy-pattern-none');
         wrapper.style.backgroundImage = 'none';
         wrapper.style.backgroundBlendMode = 'normal';
@@ -6159,7 +6159,7 @@ ${content.slice(0, 12000)}`;
                     #mindMapCanvas { padding: 0 !important; background: transparent !important; border: none !important; overflow: visible !important; }
                     .cy-wrapper {
                         background-color: #1d63b8;
-                        background-image: url('Pattern.png');
+                        background-image: url('assets/images/Pattern.png');
                         background-repeat: repeat;
                         background-size: auto;
                         background-position: top left;
@@ -6321,7 +6321,7 @@ ${content.slice(0, 12000)}`;
                             .update();
                     }
 
-                    // V1.10 Surroundings Barriers & Pattern.png Tiled Background
+                    // V1.10 Surroundings Barriers & assets/images/Pattern.png Tiled Background
                     setupMindMapBarriers(cy);
                     applyMindMapPattern();
 
@@ -9922,10 +9922,10 @@ function resetExam() {
 
 <script id="sf-stickers-js">
 /* Answer stickers: NICE -> NICE -> SICK on correct streak, OOF -> BAD on wrong streak.
-   Put NICE.png, SICK.png, OOF.png, BAD.png in the same folder as this HTML file. */
+   Put assets/images/NICE.png, assets/images/SICK.png, assets/images/OOF.png, assets/images/BAD.png in the same folder as this HTML file. */
 (function(){
   const streak = { quiz:{good:0,bad:0}, flash:{good:0,bad:0} };
-  const FALLBACK = { 'NICE.png':'👍', 'SICK.png':'🔥', 'OOF.png':'😬', 'BAD.png':'💀' };
+  const FALLBACK = { 'assets/images/NICE.png':'👍', 'assets/images/SICK.png':'🔥', 'assets/images/OOF.png':'😬', 'assets/images/BAD.png':'💀' };
   let layer = null, live = 0, raf = 0;
 
   function getLayer(){
@@ -9978,10 +9978,10 @@ function resetExam() {
     let file;
     if (correct){
       s.good++; s.bad = 0;
-      file = s.good >= 3 ? 'SICK.png' : 'NICE.png';
+      file = s.good >= 3 ? 'assets/images/SICK.png' : 'assets/images/NICE.png';
     } else {
       s.bad++; s.good = 0;
-      file = s.bad >= 2 ? 'BAD.png' : 'OOF.png';
+      file = s.bad >= 2 ? 'assets/images/BAD.png' : 'assets/images/OOF.png';
     }
     spawn(file);
   };
@@ -10131,7 +10131,7 @@ window.useManualForMathBreaker = useManualForMathBreaker;
     <div id="guideModalV119" class="hidden fixed inset-0 z-[10000] bg-slate-950/70 flex items-center justify-center p-4" onclick="if(event.target===this) closeGuideModalV119()">
         <div class="bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 rounded-3xl shadow-2xl w-full max-w-lg max-h-[90vh] flex flex-col border border-slate-200 dark:border-slate-700">
             <div class="flex items-center space-x-3 p-5 border-b border-slate-200 dark:border-slate-800">
-                <img src="geminilogo.png" alt="Gemini" class="w-9 h-9 object-contain">
+                <img src="assets/images/geminilogo.png" alt="Gemini" class="w-9 h-9 object-contain">
                 <h3 class="font-bold text-sm flex-1">How to get &amp; set up a Gemini API key</h3>
             </div>
             <div class="p-5 space-y-5 overflow-y-auto text-xs leading-relaxed">
@@ -10142,12 +10142,12 @@ window.useManualForMathBreaker = useManualForMathBreaker;
                 <div class="space-y-2">
                     <p class="font-bold text-brand-500">Step 2</p>
                     <p>Click/press the key button.</p>
-                    <img src="gemini1.png" alt="Click the key button in Google AI Studio" class="w-full rounded-xl border border-slate-200 dark:border-slate-700">
+                    <img src="assets/images/gemini1.png" alt="Click the key button in Google AI Studio" class="w-full rounded-xl border border-slate-200 dark:border-slate-700">
                 </div>
                 <div class="space-y-2">
                     <p class="font-bold text-brand-500">Step 3</p>
                 <p>Create a new key or use an already existing key. If you choose to create a new key, naming it or choosing an imported project is optional.</p>
-                    <img src="gemini2.png" alt="Create a new key or use an existing key" class="w-full rounded-xl border border-slate-200 dark:border-slate-700">
+                    <img src="assets/images/gemini2.png" alt="Create a new key or use an existing key" class="w-full rounded-xl border border-slate-200 dark:border-slate-700">
                 </div>
                 <p class="text-[11px] text-slate-400">Then copy the key and paste it into the API key field in Settings.</p>
             </div>
@@ -10160,7 +10160,7 @@ window.useManualForMathBreaker = useManualForMathBreaker;
     <div id="guideModalGroq" class="hidden fixed inset-0 z-[10000] bg-slate-950/70 flex items-center justify-center p-4" onclick="if(event.target===this) closeGuideModalV119()">
         <div class="bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 rounded-3xl shadow-2xl w-full max-w-lg max-h-[90vh] flex flex-col border border-slate-200 dark:border-slate-700">
             <div class="flex items-center space-x-3 p-5 border-b border-slate-200 dark:border-slate-800">
-                <img src="groqlogo.png" alt="Groq" class="w-9 h-9 object-contain" onerror="this.outerHTML='<span class=&quot;w-9 h-9 rounded-xl bg-orange-500 text-white flex items-center justify-center text-sm flex-shrink-0&quot;><i class=&quot;fa-solid fa-bolt&quot;></i></span>'">
+                <img src="assets/images/groqlogo.png" alt="Groq" class="w-9 h-9 object-contain" onerror="this.outerHTML='<span class=&quot;w-9 h-9 rounded-xl bg-orange-500 text-white flex items-center justify-center text-sm flex-shrink-0&quot;><i class=&quot;fa-solid fa-bolt&quot;></i></span>'">
                 <h3 class="font-bold text-sm flex-1">How to get &amp; set up a Groq API key</h3>
             </div>
             <div class="p-5 space-y-5 overflow-y-auto text-xs leading-relaxed">
@@ -10171,12 +10171,12 @@ window.useManualForMathBreaker = useManualForMathBreaker;
                 <div class="space-y-2">
                     <p class="font-bold text-brand-500">Step 2</p>
                     <p>Click/press Create API Key.</p>
-                    <img src="groq1.png" alt="Click Create API Key in GroqCloud" class="w-full rounded-xl border border-slate-200 dark:border-slate-700">
+                    <img src="assets/images/groq1.png" alt="Click Create API Key in GroqCloud" class="w-full rounded-xl border border-slate-200 dark:border-slate-700">
                 </div>
                 <div class="space-y-2">
                     <p class="font-bold text-brand-500">Step 3</p>
                     <p>Copy the key because it can't be shown again. If you want to create a new key, click/press API Keys in the top right, or inside the sidebar on mobile (press the hamburger icon).</p>
-                    <img src="groq2.png" alt="Copy the API key" class="w-full rounded-xl border border-slate-200 dark:border-slate-700">
+                    <img src="assets/images/groq2.png" alt="Copy the API key" class="w-full rounded-xl border border-slate-200 dark:border-slate-700">
                 </div>
                 <p class="text-[11px] text-slate-400">Then paste the key into the API key field in Settings.</p>
             </div>
