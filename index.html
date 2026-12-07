@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
 <!-- V1.17 CSP: if a feature breaks, the browser console shows "Refused to ... Content Security Policy" with the blocked host. Delete this one tag to turn the policy off. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.tailwindcss.com https://unpkg.com https://cdnjs.cloudflare.com https://cdn.sheetjs.com https://cdn.jsdelivr.net https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' data: https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; connect-src 'self' blob: data: https: http: https://generativelanguage.googleapis.com https://api.openai.com https://api.groq.com https://api.anthropic.com https://api.deepseek.com https://*.googleapis.com https://*.firebasedatabase.app wss://*.firebasedatabase.app https://*.firebaseio.com wss://*.firebaseio.com https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://cdnjs.cloudflare.com; frame-src https://*.firebaseapp.com https://accounts.google.com https://apis.google.com; worker-src 'self' blob: https://cdnjs.cloudflare.com; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.tailwindcss.com https://unpkg.com https://cdnjs.cloudflare.com https://cdn.sheetjs.com https://cdn.jsdelivr.net https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' data: https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; connect-src 'self' blob: data: https://generativelanguage.googleapis.com https://api.openai.com https://api.groq.com https://api.anthropic.com https://api.deepseek.com https://*.googleapis.com https://*.firebasedatabase.app wss://*.firebasedatabase.app https://*.firebaseio.com wss://*.firebaseio.com https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://cdnjs.cloudflare.com; frame-src https://*.firebaseapp.com https://accounts.google.com https://apis.google.com; worker-src 'self' blob: https://cdnjs.cloudflare.com; object-src 'none'; base-uri 'none'; form-action 'self'">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=5.0, user-scalable=yes">
     <title>StudyForge</title>
     <link rel="icon" type="image/png" href="StudyForge_Icon.png">
@@ -550,7 +550,7 @@
                 </div>
                 <div class="hidden sm:flex flex-col">
                     <span class="font-extrabold text-base tracking-wide"><span class="text-white">Study</span><span class="text-brand-500">Forge</span></span>
-                    <span class="text-[10px] font-semibold text-slate-400 -mt-0.5">V. 1.25</span>
+                    <span class="text-[10px] font-semibold text-slate-400 -mt-0.5">V. 1.44</span>
                 </div>
             </div>
             <div class="flex items-center space-x-2 sm:space-x-3">
@@ -740,6 +740,7 @@
                             <div class="w-12 h-12 rounded-2xl bg-brand-500/10 text-brand-500 flex items-center justify-center text-lg mb-3 shadow-inner"><i class="fa-solid fa-cloud-arrow-up"></i></div>
                             <span class="font-bold text-xs mb-1">Click to upload files (.docx, .txt, .pdf, .pptx, images)</span>
                             <span class="text-[10px] text-slate-400">Supports DOCX, DOC, TXT, CSV, PDF (scanned too), PPTX, XLSX, XLS + Image OCR + Audio/Video Transcript</span>
+                            <span class="text-[10px] text-brand-500 mt-1 font-semibold">Tip: copy an image and paste it here with Ctrl/Cmd+V</span>
                             <input type="file" multiple accept=".docx,.doc,.txt,.csv,.pdf,.pptx,.xlsx,.xls,.mp3,.wav,.mp4,.mov,image/*" onchange="handleGeneralMaterialUpload(event)" class="hidden">
                         </label>
 
@@ -984,18 +985,12 @@
 
                         <div id="quizLoadingContainer" class="hidden space-y-4 py-8">
                             <div class="animate-spin w-10 h-10 border-4 border-brand-500 border-t-transparent rounded-full mx-auto"></div>
-                            <p class="text-xs font-semibold text-slate-400">Synthesizing quiz questions with the AI...</p>
+                            <p class="text-xs font-semibold text-slate-400">Synthesizing quiz questions with Gemini...</p>
                         </div>
 
                         <div id="quizActiveContainer" class="hidden space-y-6 text-left">
                             <div class="flex justify-between items-center text-xs">
                                 <div class="flex items-center gap-2">
-                                    <button onclick="prevQuizQuestion()" id="quizPrevBtn" class="px-3 py-1 bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 font-bold rounded-xl text-xs transition-all">
-                                        Previous
-                                    </button>
-                                    <button onclick="nextQuizQuestion()" id="quizNextBtn" class="px-3 py-1 bg-brand-500 hover:bg-brand-600 text-white font-bold rounded-xl text-xs transition-all">
-                                        Next
-                                    </button>
                                     <span id="quizQuestionNumber" class="font-bold text-brand-500">Question 1 of 5</span>
                                 </div>
                                 <div class="flex items-center space-x-3">
@@ -1054,7 +1049,7 @@
 
                         <div id="wordGameLoading" class="hidden space-y-4 py-8">
                             <div class="animate-spin w-10 h-10 border-4 border-brand-500 border-t-transparent rounded-full mx-auto"></div>
-                            <p class="text-xs font-semibold text-slate-400">The AI is thinking of a word...</p>
+                            <p class="text-xs font-semibold text-slate-400">Gemini is thinking of a word...</p>
                         </div>
 
                         <div id="wordGamePlay" class="hidden space-y-6 text-left">
@@ -1447,6 +1442,18 @@
                         </div>
 
                         
+                        <!-- Sticky Notes panel -->
+                        <div class="p-4 rounded-2xl bg-slate-100/50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-800 space-y-3">
+                            <div class="flex items-center justify-between gap-3 flex-wrap">
+                                <div>
+                                    <h4 class="font-bold text-xs uppercase tracking-widest text-slate-400">Sticky Notes</h4>
+                                    <p class="text-[11px] text-slate-500">Drag them anywhere on screen. Notes you save stay here, and can become study materials.</p>
+                                </div>
+                                <button onclick="sfStickyCreate()" class="px-4 py-2 rounded-xl text-xs font-bold shadow-md" style="background:#facc15;color:#1e293b">+ Create sticky note</button>
+                            </div>
+                            <div id="sfStickySaved" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+                        </div>
+
                         <!-- Note Type Selector -->
                         <div class="space-y-2">
                             <label class="block text-xs font-semibold text-slate-400">Note Type</label>
@@ -1878,32 +1885,6 @@
                     <input type="password" id="settingsDeepseekKey" onchange="saveDeepseekKey(this.value)" placeholder="sk-..." class="w-full px-4 py-3 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs focus:outline-none focus:border-brand-500">
                      <p class="text-[11px] text-slate-400 mt-1">Get it at platform.deepseek.com. The loop tries DeepSeek models (deepseek-flash, then deepseek-v4-pro) after other providers. OpenAI-compatible API. Saved the same way as your other keys.</p>
                 </div>
-                <div class="md:col-span-2 p-4 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-3">
-                    <div class="flex items-center gap-2 flex-wrap">
-                        <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400">Custom OpenAI-Compatible Endpoint</label>
-                        <span class="text-[10px] px-2 py-0.5 rounded-full bg-brand-500/15 text-brand-500 font-bold">Any provider</span>
-                    </div>
-                    <div class="grid md:grid-cols-2 gap-3">
-                        <div>
-                            <label class="block text-[11px] font-semibold mb-1 text-slate-500 dark:text-slate-400">Base URL</label>
-                            <input type="text" id="settingsCustomAiBaseUrl" onchange="saveCustomAiConfigV126()" placeholder="https://api.example.com/v1" class="w-full px-4 py-3 rounded-xl bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-xs focus:outline-none focus:border-brand-500">
-                            <p class="text-[10px] text-slate-400 mt-1">Root or /v1 base. /chat/completions is appended automatically.</p>
-                        </div>
-                        <div>
-                            <label class="block text-[11px] font-semibold mb-1 text-slate-500 dark:text-slate-400">Model name</label>
-                            <input type="text" id="settingsCustomAiModel" onchange="saveCustomAiConfigV126()" placeholder="e.g. llama-3.1-70b-instruct" class="w-full px-4 py-3 rounded-xl bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-xs focus:outline-none focus:border-brand-500">
-                            <p class="text-[10px] text-slate-400 mt-1">Exact model ID the endpoint expects.</p>
-                        </div>
-                    </div>
-                    <div>
-                        <label class="block text-[11px] font-semibold mb-1 text-slate-500 dark:text-slate-400">API Key (optional for local servers)</label>
-                        <input type="password" id="settingsCustomAiKey" onchange="saveCustomAiConfigV126()" placeholder="sk-... (leave blank if none)" class="w-full px-4 py-3 rounded-xl bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-xs focus:outline-none focus:border-brand-500">
-                    </div>
-                    <div class="flex gap-2 flex-wrap items-center">
-                        <button type="button" onclick="_sfTestKey('custom')" class="px-3 py-1.5 rounded-lg bg-brand-500 text-white text-[11px] font-bold">Test Custom Endpoint</button>
-                        <span class="text-[10px] text-slate-400">Works with Ollama, LM Studio, OpenRouter, Together, vLLM, and any OpenAI-compatible API.</span>
-                    </div>
-                </div>
                 <!-- V115: Warn setting - own row ABOVE Custom Brand Color -->
                 <div class="flex items-center justify-between gap-3 w-full p-3 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 self-start">
                     <div>
@@ -2039,71 +2020,6 @@
         let groqKey = '';
         let claudeKey = '';
         let deepseekKey = '';
-        // V1.26: Any OpenAI-compatible endpoint (custom base URL + key + model).
-        let customAiKey = '';
-        let customAiBaseUrl = '';
-        let customAiModel = '';
-
-        // Single source of truth for the IndexedDB settings record, so every
-        // save path keeps the custom-provider fields in sync automatically.
-        function sfSettingsRecordV126(extra) {
-            return Object.assign({
-                username: currentUser,
-                apiKey: apiKey,
-                openAiKey: openAiKey,
-                groqKey: groqKey,
-                claudeKey: claudeKey,
-                deepseekKey: deepseekKey,
-                customAiKey: customAiKey,
-                customAiBaseUrl: customAiBaseUrl,
-                customAiModel: customAiModel
-            }, extra || {});
-        }
-        async function sfPutSettingsV126(extra) {
-            return db.settings.put(sfSettingsRecordV126(extra));
-        }
-        // True when at least one AI provider is configured.
-        function sfHasAnyAiKeyV126() {
-            return !!(apiKey || openAiKey || groqKey || claudeKey || deepseekKey || customAiKey);
-        }
-        // Friendly name of the provider/model that produced the last successful AI reply.
-        // Reads window._sfLastAiTrace (e.g. "OK openai/gpt-oss-120b") and falls back to
-        // "the AI" when nothing has run yet.
-        function sfLastModelNameV126() {
-            try {
-                var t = window._sfLastAiTrace;
-                if (t) {
-                    var order = ['custom', 'gemini', 'openai', 'groq', 'deepseek', 'claude'];
-                    for (var i = 0; i < order.length; i++) {
-                        var v = t[order[i]];
-                        if (typeof v === 'string' && v.indexOf('OK') === 0) {
-                            return v.slice(2).trim();
-                        }
-                    }
-                }
-            } catch (e) {}
-            return 'the AI';
-        }
-        // Label for the provider/model that will be attempted first, based on which
-        // keys are configured. Used on loading screens shown before the request runs.
-        function sfNextModelLabelV126() {
-            if (apiKey) return 'Gemini';
-            if (openAiKey) return 'OpenAI';
-            if (groqKey) return 'Groq';
-            if (deepseekKey) return 'DeepSeek';
-            if (customAiKey && customAiModel) return customAiModel;
-            if (claudeKey) return 'Claude';
-            return 'the AI';
-        }
-        // Normalize a user-entered base URL into an OpenAI-compatible /chat/completions endpoint.
-        function sfCustomChatUrlV126() {
-            var u = String(customAiBaseUrl || '').trim();
-            if (!u) return '';
-            if (!/^https?:\/\//i.test(u)) u = 'https://' + u;
-            u = u.replace(/\/+$/, '');
-            if (/\/chat\/completions$/i.test(u)) return u;
-            return u + '/chat/completions';
-        }
 
         let activeReviewDeck = null;
         let currentCardIndex = 0;
@@ -2170,7 +2086,19 @@
         // ===== V1.17 SECURITY HELPERS =====
         const SF_SECRET_KEY_RE_V117 = /(pass|pwd|secret|token|vault|api[_-]?key|(openai|groq|claude|gemini|deepseek)[_-]?key|auth(?!or))/i;
         function sfIsSecretKeyV117(k){ return SF_SECRET_KEY_RE_V117.test(String(k||'')); }
-        function sfPublicProfileV117(p){ const o = Object.assign({}, p || {}); ['password','passwordHash','passwordSalt','plainPass'].forEach(k => delete o[k]); return o; }
+        /* V1.28: Firebase refuses keys containing . # $ / [ ] — a subject like "Math/Physics" would make the whole cloud save fail silently.
+   Only the copy sent to / read from the cloud is sanitized; the local analytics keys are left as they are. */
+function sfCloudKeysV128(m){
+  if (!m || typeof m !== 'object' || Array.isArray(m)) return m;
+  const out = {};
+  Object.keys(m).forEach(k => {
+    let nk = String(k).replace(/[.#$\/\[\]]/g, '-') || 'General';
+    while (Object.prototype.hasOwnProperty.call(out, nk)) nk += '_';
+    out[nk] = m[k];
+  });
+  return out;
+}
+function sfPublicProfileV117(p){ const o = Object.assign({}, p || {}); ['password','passwordHash','passwordSalt','plainPass'].forEach(k => delete o[k]); try { if (o.subjectStats) o.subjectStats = sfCloudKeysV128(o.subjectStats); if (o.prevPeriod) o.prevPeriod = sfCloudKeysV128(o.prevPeriod); } catch (e) {} return o; }
         function sfB64V117(buf){ return btoa(String.fromCharCode.apply(null, new Uint8Array(buf))); }
         function sfUnB64V117(t){ return Uint8Array.from(atob(t), c => c.charCodeAt(0)); }
         async function sfPbkdf2V117(pass, salt, iter){
@@ -2638,9 +2566,6 @@ window.onload = async function() {
             groqKey = setDoc ? setDoc.groqKey || '' : '';
             claudeKey = setDoc ? setDoc.claudeKey || '' : '';
             deepseekKey = setDoc ? setDoc.deepseekKey || '' : '';
-            customAiKey = setDoc ? setDoc.customAiKey || '' : '';
-            customAiBaseUrl = setDoc ? setDoc.customAiBaseUrl || '' : '';
-            customAiModel = setDoc ? setDoc.customAiModel || '' : '';
              // FIX: fill Gender + Birthday inputs from saved profile, otherwise they show Select/empty and wipe each other on next save
              try{ const _g = (userProfile && userProfile.gender) || localStorage.getItem('studyforge_gender') || ''; const _ge = document.getElementById('profileGender'); if(_ge && _g) _ge.value = _g; }catch(e){}
              try{ const _b = (userProfile && userProfile.birthday) || localStorage.getItem('studyforge_birthday') || ''; const _be = document.getElementById('profileBirthday'); if(_be && _b) _be.value = _b; }catch(e){}
@@ -2653,9 +2578,6 @@ window.onload = async function() {
             if (groqKey) { var _g = document.getElementById('settingsGroqKey'); if(_g) _g.value = groqKey; }
             if (claudeKey) { var _cl = document.getElementById('settingsClaudeKey'); if(_cl) _cl.value = claudeKey; }
             if (deepseekKey) { var _ds = document.getElementById('settingsDeepseekKey'); if(_ds) _ds.value = deepseekKey; }
-            if (customAiKey) { var _cak = document.getElementById('settingsCustomAiKey'); if(_cak) _cak.value = customAiKey; }
-            if (customAiBaseUrl) { var _cab = document.getElementById('settingsCustomAiBaseUrl'); if(_cab) _cab.value = customAiBaseUrl; }
-            if (customAiModel) { var _cam = document.getElementById('settingsCustomAiModel'); if(_cam) _cam.value = customAiModel; }
             applyUserPfp();
             renderSubjectBarChart();
             updateAudioDisplays();
@@ -2723,21 +2645,6 @@ window.onload = async function() {
             try {
                 deepseekKey = (keyVal || '').trim();
                 await db.settings.put({ username: currentUser, apiKey: apiKey, openAiKey: openAiKey, groqKey: groqKey, claudeKey: claudeKey, deepseekKey: deepseekKey });
-                try{ if(window.sfSyncVaultV117) await window.sfSyncVaultV117(); }catch(e){} try{ if(typeof saveUserToServerV092 === 'function') await saveUserToServerV092(); }catch(e){}
-            } finally {
-                if (typeof hideAutoSaveIndicatorV092 === 'function') setTimeout(hideAutoSaveIndicatorV092, 300);
-            }
-        }
-        async function saveCustomAiConfigV126() {
-            if (typeof showAutoSaveIndicatorV092 === 'function') showAutoSaveIndicatorV092();
-            try {
-                var kEl = document.getElementById('settingsCustomAiKey');
-                var bEl = document.getElementById('settingsCustomAiBaseUrl');
-                var mEl = document.getElementById('settingsCustomAiModel');
-                if (kEl) customAiKey = (kEl.value || '').trim();
-                if (bEl) customAiBaseUrl = (bEl.value || '').trim();
-                if (mEl) customAiModel = (mEl.value || '').trim();
-                await sfPutSettingsV126();
                 try{ if(window.sfSyncVaultV117) await window.sfSyncVaultV117(); }catch(e){} try{ if(typeof saveUserToServerV092 === 'function') await saveUserToServerV092(); }catch(e){}
             } finally {
                 if (typeof hideAutoSaveIndicatorV092 === 'function') setTimeout(hideAutoSaveIndicatorV092, 300);
@@ -3831,7 +3738,7 @@ function updateCustomAudioShopUI() {
         // V1.21: ask the AI to name the subject when the keyword list can't. Returns null on any failure.
         async function classifySubjectWithAI(text){
             try{
-                if(!sfHasAnyAiKeyV126()) return null;
+                if(!(apiKey||openAiKey||groqKey||claudeKey||deepseekKey)) return null;
                 const sample=(text||"").trim().slice(0,1500);
                 if(sample.length<20) return null;
                 const prompt="What school subject is this study material about? Answer with ONLY the subject name in English, 1 to 3 words (for example: Biology, Civics, Computer Science, Art, Indonesian Language). No punctuation, no explanation.\n\nMaterial:\n"+sample;
@@ -3861,7 +3768,12 @@ function updateCustomAudioShopUI() {
             const cmpEl = document.getElementById('subjectCompareList');
             if (!container) return;
             // V1.24: 4-week periods. Chart = top 5 subjects of the current period; text compares with the previous period.
-            try { if (typeof _sfRollPeriodIfNeeded === 'function') _sfRollPeriodIfNeeded(); } catch (e) {}
+            try {
+              if (typeof _sfRollPeriodIfNeeded === 'function' && _sfRollPeriodIfNeeded()) {
+                // Rollover happened with no new score yet — persist the clean period.
+                if (typeof _sfQueueCloudSync === 'function') _sfQueueCloudSync();
+              }
+            } catch (e) {}
             container.innerHTML = '';
             if (labelsEl) labelsEl.innerHTML = '';
             if (cmpEl) cmpEl.innerHTML = '';
@@ -3875,16 +3787,16 @@ function updateCustomAudioShopUI() {
             let rows = [], showingPrev = false, hiddenCount = 0;
             if (curKeys.length) {
                 const ranked = curKeys.map(k => ({ subject: k, avg: Math.round(cur[k].totalScore / cur[k].count), count: cur[k].count, kinds: cur[k].kinds || {} }))
-                    .sort((x, y) => (y.count - x.count) || (y.avg - x.avg));
+                    .sort((x, y) => (y.avg - x.avg) || (y.count - x.count));
                 hiddenCount = Math.max(0, ranked.length - SF_TOP_SUBJECTS);
                 rows = ranked.slice(0, SF_TOP_SUBJECTS);
             } else if (prevKeys.length) {
                 // Case: new period just started and nothing logged yet -> keep showing last period's bars
                 showingPrev = true;
-                rows = prevKeys.map(k => ({ subject: k, avg: prev[k].avg, count: prev[k].count, kinds: {} })).sort((x, y) => (y.count - x.count) || (y.avg - x.avg));
+                rows = prevKeys.map(k => ({ subject: k, avg: prev[k].avg, count: prev[k].count, kinds: {} })).sort((x, y) => (y.avg - x.avg) || (y.count - x.count));
             }
             if (!rows.length) {
-                container.innerHTML = '<p class="text-xs text-slate-400 w-full text-center py-8">No quiz data yet — take a quiz to see real analytics.</p>';
+                container.innerHTML = '<p class="text-xs text-slate-400 w-full text-center py-8">There\'s nothing to see here until you start studying...</p>';
                 if (labelsEl) labelsEl.innerHTML = '<span>No data</span>';
                 try { sfDrawPassLineV121(); } catch (e) {}
                 return;
@@ -3909,7 +3821,7 @@ function updateCustomAudioShopUI() {
             if (periodEl) {
                 const start = userProfile.periodStart || Date.now();
                 const daysLeft = Math.max(0, Math.ceil((start + SF_PERIOD_MS - Date.now()) / 86400000));
-                if (showingPrev) periodEl.textContent = 'Showing your last 4 weeks. New period started — take a quiz to fill it. (' + daysLeft + ' days left)';
+                if (showingPrev) periodEl.textContent = (sfPrevLabelV130() === 'last month' ? 'Showing your last 4 weeks. ' : (sfPrevLabelV130() === 'your last active month' ? 'Showing your last active period. ' : 'Showing your ' + sfPrevLabelV130() + ' results. ')) + 'New period started — take a quiz to fill it. (' + daysLeft + ' days left)';
                 else periodEl.textContent = 'Current 4-week period · ' + daysLeft + ' day' + (daysLeft === 1 ? '' : 's') + ' left' + (hiddenCount ? ' · top ' + SF_TOP_SUBJECTS + ' of ' + (SF_TOP_SUBJECTS + hiddenCount) + ' subjects shown (only these are kept for next period)' : '');
             }
 
@@ -3921,15 +3833,16 @@ function updateCustomAudioShopUI() {
                 const line = document.createElement('p');
                 line.className = 'text-[12px] font-bold';
                 let txt, cls = 'text-slate-400';
+                const _than = sfPrevLabelV130();
                 if (!prevKeys.length) {
                     txt = 'First month — keep going, we\'ll compare next period!';
                 } else if (curAll.n < SF_MIN_SAMPLES || prevAll.n < SF_MIN_SAMPLES) {
-                    txt = 'Not enough scores yet to compare with last month — keep going!';
+                    txt = 'Not enough scores yet to compare with ' + _than + ' — keep going!';
                 } else {
                     const diff = curAll.avg - prevAll.avg;
-                    if (diff > 0) { txt = diff + ' point' + (diff === 1 ? '' : 's') + ' better than last month! 🎉'; cls = 'text-emerald-500'; }
-                    else if (diff < 0) { txt = 'Down ' + Math.abs(diff) + ' point' + (Math.abs(diff) === 1 ? '' : 's') + ' from last month — you\'ve got this! 💪'; cls = 'text-amber-500'; }
-                    else { txt = 'Same as last month — steady!'; cls = 'text-slate-500'; }
+                    if (diff > 0) { txt = 'You got ' + diff + '% higher than ' + _than + ', keep it up! 🎉'; cls = 'text-emerald-500'; }
+                    else if (diff < 0) { txt = 'You got ' + Math.abs(diff) + '% lower than ' + _than + ' — you\'ve got this! 💪'; cls = 'text-amber-500'; }
+                    else { txt = 'Same as ' + _than + ' — steady!'; cls = 'text-slate-500'; }
                 }
                 line.classList.add(cls);
                 line.textContent = txt;
@@ -3972,7 +3885,7 @@ function updateCustomAudioShopUI() {
         }
 
         async function startWordGame() {
-            if (!sfHasAnyAiKeyV126()) {
+            if (!(apiKey || openAiKey || groqKey || claudeKey)) {
                 alert("Add an AI API key (Gemini, OpenAI, Groq or Claude) in Settings first!");
                 openSettingsModal();
                 return;
@@ -3982,10 +3895,6 @@ function updateCustomAudioShopUI() {
             document.getElementById('wordGameResult').classList.add('hidden');
             document.getElementById('wordGamePlay').classList.add('hidden');
             document.getElementById('wordGameLoading').classList.remove('hidden');
-            try {
-                var _wgl = document.querySelector('#wordGameLoading p');
-                if (_wgl) _wgl.textContent = 'The AI (' + sfNextModelLabelV126() + ') is thinking of a word...';
-            } catch (_) {}
 
             try {
                 let difficultyGuide = "";
@@ -4040,7 +3949,7 @@ Do not include any other text.`;
                 document.getElementById('wordGamePlay').classList.remove('hidden');
             } catch (err) {
                 console.error(err);
-                alert("Failed to generate word with the AI: " + (err.message || err));
+                alert("Failed to generate word with Gemini: " + (err.message || err));
                 document.getElementById('wordGameLoading').classList.add('hidden');
                 document.getElementById('wordGameSetup').classList.remove('hidden');
             }
@@ -4133,12 +4042,12 @@ Do not include any other text.`;
             // Dedup: hashes of images already scanned in THIS batch.
             // (Added after success only — if the 1st copy fails, the 2nd copy still gets a chance.)
             window._sfBatchHashes = new Set();
-            if (!apiKey && !openAiKey && !groqKey && !claudeKey && !deepseekKey && !customAiKey) console.warn('SF: No OpenAI, Groq or Claude key saved — Gemini-only mode.');
+            if (!openAiKey && !groqKey && !claudeKey) console.warn('SF: No OpenAI, Groq or Claude key saved — Gemini-only mode.');
             // Hashes of images already saved in an EARLIER batch (loaded from your saved materials).
             const _sfExistingHashes = new Set((typeof materials !== 'undefined' ? materials : []).map(m => m._sfHash).filter(Boolean));
             const listContainer = document.getElementById('materialListContainer');
             const originalHtml = listContainer.innerHTML;
-            if (!openAiKey && !groqKey && !claudeKey && !deepseekKey && !customAiKey) { try { listContainer.innerHTML = `<p class="text-xs text-amber-600 col-span-2 font-semibold">Note: No backup keys (OpenAI/Groq) saved — running Gemini-only. Paste them in Settings to enable fallback.</p>`; } catch(e){} }
+            if (!openAiKey && !groqKey && !claudeKey) { try { listContainer.innerHTML = `<p class="text-xs text-amber-600 col-span-2 font-semibold">Note: No backup keys (OpenAI/Groq) saved — running Gemini-only. Paste them in Settings to enable fallback.</p>`; } catch(e){} }
 
             // Soft check against 100 MB limit
             try {
@@ -4166,7 +4075,7 @@ Do not include any other text.`;
 
                 try {
                     if (isImage) {
-                        if (!sfHasAnyAiKeyV126()) {
+                        if (!apiKey && !openAiKey && !groqKey && !claudeKey && !deepseekKey) {
                             alert("Image OCR requires an API Key — Gemini or OpenAI. Please set one in Settings first.");
                             openSettingsModal();
                             continue;
@@ -4407,7 +4316,7 @@ Do not include any other text.`;
         async function handleMathBreakerUpload(event) {
             const file = event.target.files[0];
             if (!file) return;
-            if (!sfHasAnyAiKeyV126()) { alert("Add an AI API key (Gemini, OpenAI, Groq or Claude) in Settings first!"); openSettingsModal(); return; }
+            if (!(apiKey || openAiKey || groqKey || claudeKey)) { alert("Add an AI API key (Gemini, OpenAI, Groq or Claude) in Settings first!"); openSettingsModal(); return; }
 
             document.getElementById('hwUploadSection').classList.add('hidden');
             document.getElementById('hwLoadingSection').classList.remove('hidden');
@@ -4721,7 +4630,7 @@ Rules:
         }
 
         function openCreateDeckModal() {
-            if (!sfHasAnyAiKeyV126()) { alert("API Key required! Add a Gemini, OpenAI, Groq or Claude key in Settings."); openSettingsModal(); return; }
+            if (!(apiKey || openAiKey || groqKey || claudeKey)) { alert("API Key required! Add a Gemini, OpenAI, Groq or Claude key in Settings."); openSettingsModal(); return; }
             triggerPreGenFlow('deck');
         }
 
@@ -4927,14 +4836,6 @@ Rules:
                     const txt = await r.text();
                     if (!r.ok) return say('DeepSeek FAILED: HTTP ' + r.status + ' — ' + txt.slice(0, 250), false);
                     return say('DeepSeek OK — key works.', true);
-                } else if (which === 'custom') {
-                    const url = sfCustomChatUrlV126();
-                    if (!url) return say('Custom: add a Base URL in Settings first.', false);
-                    if (!customAiModel) return say('Custom: add a Model name in Settings first.', false);
-                    const r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + customAiKey }, body: JSON.stringify({ model: customAiModel, messages: [{ role: 'user', content: 'Reply with just the word OK' }], max_tokens: 5 }) });
-                    const txt = await r.text();
-                    if (!r.ok) return say('Custom FAILED: HTTP ' + r.status + ' — ' + txt.slice(0, 250), false);
-                    return say('Custom OK — endpoint works.', true);
                 } else {
                     return say('Unknown test target.', false);
                 }
@@ -4984,9 +4885,10 @@ async function callGeminiApi(promptText, imageBase64 = null, mimeType = null, op
   }
 }
 async function _sfCallAiCore(promptText, imageBase64 = null, mimeType = null, options = {}) {
-            if (!apiKey && !openAiKey && !groqKey && !claudeKey && !deepseekKey && !customAiKey) throw new Error("API Key is missing.");
+            if (!apiKey && !openAiKey && !groqKey && !claudeKey && !deepseekKey) throw new Error("API Key is missing.");
             const timeoutMs = options.timeoutMs || 45000;
             const maxAttempts = options.maxAttempts || 2;
+            const _sfOnly = options.only || null; const _sfOk = (p) => !_sfOnly || _sfOnly === p;
             // Prefer current fast model first, then one stable backup
             const models = ["gemini-3.8-flash", "gemini-3.6-flash"];
             const parts = [{ text: promptText }];
@@ -4996,7 +4898,7 @@ async function _sfCallAiCore(promptText, imageBase64 = null, mimeType = null, op
             }
 
             let lastError = null;
-            window._sfLastAiTrace = { gemini: apiKey ? 'not tried' : 'no key', openai: openAiKey ? 'not tried' : 'NO KEY SAVED IN THIS FILE', groq: groqKey ? 'not tried' : 'NO KEY SAVED IN THIS FILE', claude: claudeKey ? 'not tried' : 'NO KEY SAVED IN THIS FILE', deepseek: deepseekKey ? 'not tried' : 'NO KEY SAVED IN THIS FILE', custom: customAiKey ? 'not tried' : 'no key', at: new Date().toISOString() };
+            window._sfLastAiTrace = { gemini: apiKey ? 'not tried' : 'no key', openai: openAiKey ? 'not tried' : 'NO KEY SAVED IN THIS FILE', groq: groqKey ? 'not tried' : 'NO KEY SAVED IN THIS FILE', claude: claudeKey ? 'not tried' : 'NO KEY SAVED IN THIS FILE', deepseek: deepseekKey ? 'not tried' : 'NO KEY SAVED IN THIS FILE', at: new Date().toISOString() };
 
             async function fetchWithTimeout(url, init) {
                 const controller = new AbortController();
@@ -5014,7 +4916,7 @@ async function _sfCallAiCore(promptText, imageBase64 = null, mimeType = null, op
 
             for (let attempt = 0; attempt < maxAttempts; attempt++) {
                 // No Gemini key? Skip Gemini entirely — go straight to OpenAI below.
-                for (const modelName of (apiKey ? models : [])) {
+                for (const modelName of (apiKey && _sfOk('gemini') ? models : [])) {
                     try {
                         const res = await fetchWithTimeout(
                             `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${apiKey}`,
@@ -5035,7 +4937,7 @@ async function _sfCallAiCore(promptText, imageBase64 = null, mimeType = null, op
                         const data = await res.json();
                         window._sfLastAiTrace.gemini = 'OK ' + modelName;
                         const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-                        if (text) { if (options.requireJson && !_sfJsonCheck(text, 'gemini', modelName)) continue; window._sfLastModel = modelName; return { text }; }
+                        if (text) { if (options.requireJson && !_sfJsonCheck(text, 'gemini', modelName)) continue; return { text }; }
                         throw new Error(`Gemini ${modelName}: empty response`);
                     } catch (err) {
                         lastError = err;
@@ -5053,7 +4955,7 @@ async function _sfCallAiCore(promptText, imageBase64 = null, mimeType = null, op
                 // instead of failing the whole batch. Only if OpenAI ALSO fails
                 // do we throw (see end of loop) and let the batch back off.
                 // Limited OpenAI fallback (once per attempt)
-                if (openAiKey) {
+                if (openAiKey && _sfOk('openai')) {
                     const oaiModels = ["gpt-4o-mini", "gpt-4o"];
                     for (const oaiModel of oaiModels) {
                         try {
@@ -5076,7 +4978,7 @@ async function _sfCallAiCore(promptText, imageBase64 = null, mimeType = null, op
                             const oaiData = await oaiRes.json();
                             window._sfLastAiTrace.openai = 'OK ' + oaiModel;
                             const text = oaiData?.choices?.[0]?.message?.content;
-                            if (text) { if (options.requireJson && !_sfJsonCheck(text, 'openai', oaiModel)) continue; window._sfLastModel = oaiModel; return { text }; }
+                            if (text) { if (options.requireJson && !_sfJsonCheck(text, 'openai', oaiModel)) continue; return { text }; }
                         } catch (err) {
                             lastError = err;
                             window._sfLastAiTrace.openai = 'FAIL ' + oaiModel + ': ' + String(err.message || err).slice(0,160);
@@ -5086,7 +4988,7 @@ async function _sfCallAiCore(promptText, imageBase64 = null, mimeType = null, op
                 }
 
                 // Groq fallback (OpenAI-compatible API, very fast)
-                if (groqKey) {
+                if (groqKey && _sfOk('groq')) {
                     // Use vision model for image/OCR, currently supported text models otherwise
                     const groqModels = imageBase64
                         ? ["qwen/qwen3.8-27b"]
@@ -5112,7 +5014,7 @@ async function _sfCallAiCore(promptText, imageBase64 = null, mimeType = null, op
                             const groqData = await groqRes.json();
                             window._sfLastAiTrace.groq = 'OK ' + groqModel;
                             const text = groqData?.choices?.[0]?.message?.content;
-                            if (text) { if (options.requireJson && !_sfJsonCheck(text, 'groq', groqModel)) continue; window._sfLastModel = groqModel; return { text }; }
+                            if (text) { if (options.requireJson && !_sfJsonCheck(text, 'groq', groqModel)) continue; return { text }; }
                         } catch (err) {
                             lastError = err;
                             window._sfLastAiTrace.groq = 'FAIL ' + groqModel + ': ' + String(err.message || err).slice(0,160);
@@ -5122,7 +5024,7 @@ async function _sfCallAiCore(promptText, imageBase64 = null, mimeType = null, op
                 }
 
                 // DeepSeek fallback (OpenAI-compatible API)
-                if (deepseekKey) {
+                if (deepseekKey && _sfOk('deepseek')) {
                     const dsModels = ["deepseek-flash", "deepseek-v4-pro"];
                     for (const dsModel of dsModels) {
                         try {
@@ -5145,7 +5047,7 @@ async function _sfCallAiCore(promptText, imageBase64 = null, mimeType = null, op
                             const dsData = await dsRes.json();
                             window._sfLastAiTrace.deepseek = 'OK ' + dsModel;
                             const text = dsData?.choices?.[0]?.message?.content;
-                            if (text) { if (options.requireJson && !_sfJsonCheck(text, 'deepseek', dsModel)) continue; window._sfLastModel = dsModel; return { text }; }
+                            if (text) { if (options.requireJson && !_sfJsonCheck(text, 'deepseek', dsModel)) continue; return { text }; }
                         } catch (err) {
                             lastError = err;
                             window._sfLastAiTrace.deepseek = 'FAIL ' + dsModel + ': ' + String(err.message || err).slice(0,160);
@@ -5154,44 +5056,9 @@ async function _sfCallAiCore(promptText, imageBase64 = null, mimeType = null, op
                     }
                 }
 
-                // Custom OpenAI-compatible endpoint (user-supplied base URL + model).
-                // Placed after the named providers so it acts as another fallback.
-                if (customAiKey && customAiModel) {
-                    const customUrl = sfCustomChatUrlV126();
-                    if (customUrl) {
-                        try {
-                            const customContent = [{ type: "text", text: promptText }];
-                            if (imageBase64) customContent.push({ type: "image_url", image_url: { url: imageBase64 } });
-                            const customRes = await fetchWithTimeout(customUrl, {
-                                method: "POST",
-                                headers: { "Content-Type": "application/json", "Authorization": "Bearer " + customAiKey },
-                                body: JSON.stringify(options.requireJson ? { model: customAiModel, response_format: { type: "json_object" }, messages: [{ role: "system", content: "You are a JSON-only API. Respond with exactly one valid JSON object. No markdown, no code fences, no explanations, no text before or after the JSON." }, { role: "user", content: customContent }] } : { model: customAiModel, messages: [{ role: "user", content: customContent }] })
-                            });
-                            if (!customRes.ok) {
-                                const errText = await customRes.text().catch(() => '');
-                                const status = customRes.status;
-                                window._sfLastAiTrace.custom = 'FAIL ' + customAiModel + ' HTTP ' + status + ': ' + errText.slice(0,120);
-                                if (status === 401 || status === 403) {
-                                    throw new Error(`API key error (HTTP ${status}): ${errText.slice(0, 200)}`);
-                                }
-                                throw new Error(`Custom ${customAiModel} HTTP ${status}: ${errText.slice(0, 280)}`);
-                            }
-                            const customData = await customRes.json();
-                            window._sfLastAiTrace.custom = 'OK ' + customAiModel;
-                            const text = customData?.choices?.[0]?.message?.content;
-                            if (text) { if (options.requireJson && !_sfJsonCheck(text, 'custom', customAiModel)) continue; window._sfLastModel = customAiModel; return { text }; }
-                            throw new Error(`Custom ${customAiModel}: empty response`);
-                        } catch (err) {
-                            lastError = err;
-                            window._sfLastAiTrace.custom = 'FAIL ' + customAiModel + ': ' + String(err.message || err).slice(0,160);
-                            console.warn(customAiModel + " failed", err.message || err);
-                        }
-                    }
-                }
-
                 // Claude fallback (Anthropic Messages API, called straight from the browser - BYOK)
                 // Claude accepts jpeg/png/gif/webp images only, so other image types skip this provider.
-                if (claudeKey && (!imageBase64 || /^image\/(jpeg|png|gif|webp)$/i.test(mimeType || ''))) {
+                if (claudeKey && _sfOk('claude') && (!imageBase64 || /^image\/(jpeg|png|gif|webp)$/i.test(mimeType || ''))) {
                     const claudeModels = ["claude-haiku-5-5", "claude-sonnet-5-5"];
                     for (const claudeModel of claudeModels) {
                         try {
@@ -5223,7 +5090,7 @@ async function _sfCallAiCore(promptText, imageBase64 = null, mimeType = null, op
                             const claudeData = await claudeRes.json();
                             window._sfLastAiTrace.claude = 'OK ' + claudeModel;
                             const text = (claudeData?.content || []).filter(b => b && b.type === 'text').map(b => b.text).join('');
-                            if (text) { if (options.requireJson && !_sfJsonCheck(text, 'claude', claudeModel)) continue; window._sfLastModel = claudeModel; return { text }; }
+                            if (text) { if (options.requireJson && !_sfJsonCheck(text, 'claude', claudeModel)) continue; return { text }; }
                             throw new Error(`Claude ${claudeModel}: empty response`);
                         } catch (err) {
                             lastError = err;
@@ -5233,10 +5100,10 @@ async function _sfCallAiCore(promptText, imageBase64 = null, mimeType = null, op
                     }
                 }
 
-                // If Gemini was 429 AND OpenAI/Groq/DeepSeek/Custom didn't save it, fail fast so the
+                // If Gemini was 429 AND OpenAI didn't save it, fail fast so the
                 // batch loop can back off (15s/30s/60s) instead of looping.
-                if (String(lastError && lastError.message || '').includes('429') && !openAiKey && !groqKey && !deepseekKey && !customAiKey) {
-                    throw new Error('Gemini quota exhausted (429) and no OpenAI/Groq/DeepSeek/Custom key saved in THIS file, so there was no fallback. Wait for Gemini reset, or paste another provider key with credits in Settings in THIS file.');
+                if (String(lastError && lastError.message || '').includes('429') && !openAiKey && !claudeKey) {
+                    throw new Error('Gemini quota exhausted (429) and no OpenAI key saved in THIS file, so there was no fallback. Wait for Gemini reset, or paste an OpenAI key with credits in Settings in THIS file.');
                 }
                 if (attempt < maxAttempts - 1) {
                     const status = document.getElementById('deckGenStatusText');
@@ -5374,7 +5241,7 @@ function isAudioVideoFileV092(file) {
             // and only if EVERY provider fails / is unavailable use free offline OCR (Tesseract).
             const OCR_MAX_PAGES = 30;
             const total = Math.min(pdf.numPages, OCR_MAX_PAGES);
-            let aiOn = !!sfHasAnyAiKeyV126();
+            let aiOn = !!(apiKey || openAiKey || groqKey || claudeKey || deepseekKey);
             let failStreak = 0, aiPages = 0, offlinePages = 0;
             const showMsg = (html) => { try { const lc = document.getElementById('materialListContainer'); if (lc) lc.innerHTML = html; } catch (e) {} };
             const prompt = "Transcribe ALL visible text exactly as written. Preserve equations, labels, line breaks, and readable handwriting. Return only the transcription.";
@@ -5785,10 +5652,6 @@ updateStats();
             const qty = document.getElementById('quizQuantitySelect').value;
             document.getElementById('quizStartContainer').classList.add('hidden');
             document.getElementById('quizLoadingContainer').classList.remove('hidden');
-            try {
-                var _ql = document.querySelector('#quizLoadingContainer p');
-                if (_ql) _ql.textContent = 'Synthesizing quiz questions with the AI (' + sfNextModelLabelV126() + ')...';
-            } catch (_) {}
 
             try {
                 /* Extract text from uploaded IndexedDB materials */
@@ -5823,14 +5686,11 @@ ${materialContext}`;
                 if (!Array.isArray(activeQuizQuestions)) {
                     throw new Error("AI did not return a valid array of quiz questions");
                 }
-                currentQuizQuestionIndex = 0;
+                currentQuizQuestionIndex = 0; 
                 quizScore = 0;
                 quizUserAnswers = new Array(activeQuizQuestions.length).fill(null);
                 document.getElementById('quizLoadingContainer').classList.add('hidden');
                 document.getElementById('quizActiveContainer').classList.remove('hidden');
-                // Update the model badge to show the actual model used
-                var _qb = document.getElementById('quizModelBadge');
-                if (_qb) _qb.textContent = 'Model: ' + sfLastModelNameV126();
                 loadQuizQuestion();
             } catch (e) {
                 const msg = "Quiz generation failed: " + (e.message || e) + (window._sfLastAiTrace ? " | Gemini: " + window._sfLastAiTrace.gemini + " | OpenAI: " + window._sfLastAiTrace.openai + " | Groq: " + (window._sfLastAiTrace.groq || "n/a") + " | Claude: " + (window._sfLastAiTrace.claude || "n/a") : "");
@@ -5840,7 +5700,7 @@ ${materialContext}`;
                     if (sc) { let err = document.getElementById('_sfQuizError'); if (!err) { err = document.createElement('p'); err.id = '_sfQuizError'; err.className = 'text-xs font-bold text-red-500'; sc.prepend(err); } err.textContent = msg; }
                 } catch (_) {}
                 resetQuiz();
-                if (!sfHasAnyAiKeyV126() && typeof openSettingsModal === 'function') openSettingsModal();
+                if (!apiKey && !openAiKey && !groqKey && !claudeKey && !deepseekKey && typeof openSettingsModal === 'function') openSettingsModal();
             }
         }
 
@@ -6142,7 +6002,7 @@ ${materialContext}`;
             try {
                 let extracted = "";
                 if (isImage) {
-                    if (!sfHasAnyAiKeyV126()) {
+                    if (!apiKey && !openAiKey && !groqKey && !claudeKey && !deepseekKey) {
                         alert("Image OCR requires an API Key — Gemini or OpenAI. Please set one in Settings first.");
                         openSettingsModal();
                         if (status) status.textContent = "Upload cancelled — API key required for images.";
@@ -6208,7 +6068,7 @@ ${materialContext}`;
                 if (typeof switchTab === 'function') switchTab('upload');
                 return;
             }
-            if (!sfHasAnyAiKeyV126()) {
+            if (!(apiKey || openAiKey || groqKey || claudeKey)) {
                 alert("Add an AI API key (Gemini, OpenAI, Groq or Claude) in Settings first!");
                 openSettingsModal();
                 return;
@@ -6702,7 +6562,7 @@ ${content.slice(0, 12000)}`;
             try {
                 let extracted = "";
                 if (isImage) {
-                    if (!sfHasAnyAiKeyV126()) {
+                    if (!apiKey && !openAiKey && !groqKey && !claudeKey && !deepseekKey) {
                         alert("Image OCR requires an API Key — Gemini or OpenAI. Please set one in Settings first.");
                         openSettingsModal();
                         if (status) status.textContent = "Upload cancelled — API key required for images.";
@@ -6780,7 +6640,7 @@ ${content.slice(0, 12000)}`;
                 if (typeof switchTab === 'function') switchTab('upload');
                 return;
             }
-            if (!sfHasAnyAiKeyV126()) {
+            if (!(apiKey || openAiKey || groqKey || claudeKey)) {
                 alert("Add an AI API key (Gemini, OpenAI, Groq or Claude) in Settings first!");
                 openSettingsModal();
                 return;
@@ -7655,7 +7515,7 @@ async function handleYouTubeLinkMindMap(){
 </script>
 
 <script>
-// ===== V. 0.92 Flashcards: Recall / Fix Gaps / Repetition / Regenerate =====
+// ===== Flashcards: Recall / Fix Gaps / Repetition / Regenerate =====
 window._sfFlashV092 = { mode: null, recallStep: 0, recallIntervals: [10,15,20,25], wrongList: [] };
 function getFlashWantedCount(){ const el=document.getElementById('deckModeCardsV092') || document.getElementById('flashWantedCountV092'); return parseInt(el?.value||'10',10)||10; }
 function startFlashModeV092(mode){
@@ -7967,11 +7827,11 @@ function isGameStartedV092(tabId){ try{
   return false; }catch(e){ return false; } }
 function updateGeminiChatVisibilityV092(tabId){ const allowed=['decks','mindmap','notemaker','homework','quizzes','wordgame']; const tab=tabId||window._sfCurrentTabV092||'overview'; const show=allowed.includes(tab)&&isGameStartedV092(tab); const fab=document.getElementById('geminiChatFabV092'); if(fab) fab.style.display=show?'block':'none'; if(!show){ const p=document.getElementById('geminiChatPanelV092'); if(p) p.classList.add('hidden'); document.body.classList.remove('gemini-beside-open'); const app=document.getElementById('appContainer'); if(app) app.style.marginRight=''; } window._sfCurrentTabV092=tab; return show; }
 function clearGeminiChatHistoryV092(){ window._sfChatHistoryV092=[]; const box=document.getElementById('geminiChatMessagesV092'); if(box) box.innerHTML=''; }
-function openGeminiChatV092(){ const allowed=['decks','mindmap','notemaker','homework','quizzes','wordgame']; const cur=window._sfCurrentTabV092||'overview'; if(!allowed.includes(cur)){ alert('AI Assistant Chat is only available in Flashcards, Mind Map, Notes, Math Breaker, Quiz, and Guess the Word.'); return; } if(!isGameStartedV092(cur)){ alert('Start a game first — then Gemini Chat will appear.'); return; } let panel=document.getElementById('geminiChatPanelV092'); if(panel){ const willShow=panel.classList.contains('hidden'); panel.classList.toggle('hidden'); if(willShow&&window.innerWidth>=768){ document.body.classList.add('gemini-beside-open'); const app=document.getElementById('appContainer'); if(app) app.style.marginRight='380px'; } else { document.body.classList.remove('gemini-beside-open'); const app=document.getElementById('appContainer'); if(app) app.style.marginRight=''; } return; } panel=document.createElement('div'); panel.id='geminiChatPanelV092'; panel.className='fixed z-[9999] bg-white dark:bg-slate-900 border shadow-2xl flex flex-col'; if(window.innerWidth>=768){ panel.style.cssText='top:0; right:0; width:380px; height:100vh;'; document.body.classList.add('gemini-beside-open'); const app=document.getElementById('appContainer'); if(app) app.style.marginRight='380px'; } else { panel.style.cssText='top:0; left:0; width:100vw; height:100vh;'; } panel.innerHTML=`<div class="flex justify-between p-3 border-b"><b class="text-sm">💡 AI Assistant Chat</b><button onclick="closeGeminiChatPanelV092()" class="px-2 py-1 rounded-lg border text-xs">✕ Close</button></div><div id="geminiChatMessagesV092" class="flex-1 overflow-y-auto p-3 space-y-2 text-xs"></div><div class="p-2 border-t flex gap-2"><input id="geminiChatInputV092" placeholder="Ask about materials / current question..." class="flex-1 px-3 py-2 rounded-xl border text-xs bg-white dark:bg-slate-900"><button onclick="sendGeminiChatV092()" class="px-3 py-2 rounded-xl bg-brand-500 text-white text-xs font-bold">Send</button></div><p class="text-[10px] text-slate-400 px-3 pb-2">Only about materials / current question. 8s cooldown. History deleted after game ends.</p>`; document.body.appendChild(panel); renderGeminiChatV092(); }
+function openGeminiChatV092(){ const allowed=['decks','mindmap','notemaker','homework','quizzes','wordgame']; const cur=window._sfCurrentTabV092||'overview'; if(!allowed.includes(cur)){ alert('AI Chat is only available in Flashcards, Mind Map, Notes, Math Breaker, Quiz, and Guess the Word.'); return; } if(!isGameStartedV092(cur)){ alert('Start a game first — then AI Chat will appear.'); return; } let panel=document.getElementById('geminiChatPanelV092'); if(panel){ const willShow=panel.classList.contains('hidden'); panel.classList.toggle('hidden'); if(willShow&&window.innerWidth>=768){ document.body.classList.add('gemini-beside-open'); const app=document.getElementById('appContainer'); if(app) app.style.marginRight='380px'; } else { document.body.classList.remove('gemini-beside-open'); const app=document.getElementById('appContainer'); if(app) app.style.marginRight=''; } return; } panel=document.createElement('div'); panel.id='geminiChatPanelV092'; panel.className='fixed z-[9999] bg-white dark:bg-slate-900 border shadow-2xl flex flex-col'; if(window.innerWidth>=768){ panel.style.cssText='top:0; right:0; width:380px; height:100vh;'; document.body.classList.add('gemini-beside-open'); const app=document.getElementById('appContainer'); if(app) app.style.marginRight='380px'; } else { panel.style.cssText='top:0; left:0; width:100vw; height:100vh;'; } panel.innerHTML=`<div class="flex justify-between p-3 border-b"><b class="text-sm">💡 AI Chat</b><button onclick="closeGeminiChatPanelV092()" class="px-2 py-1 rounded-lg border text-xs">✕ Close</button></div><div id="geminiChatMessagesV092" class="flex-1 overflow-y-auto p-3 space-y-2 text-xs"></div><div class="p-2 border-t flex gap-2"><input id="geminiChatInputV092" placeholder="Ask about materials / current question..." class="flex-1 px-3 py-2 rounded-xl border text-xs bg-white dark:bg-slate-900"><button onclick="sendGeminiChatV092()" class="px-3 py-2 rounded-xl bg-brand-500 text-white text-xs font-bold">Send</button></div><p class="text-[10px] text-slate-400 px-3 pb-2">Only about materials / current question. 8s cooldown. History deleted after game ends.</p>`; document.body.appendChild(panel); renderGeminiChatV092(); }
 function closeGeminiChatPanelV092(){ const p=document.getElementById('geminiChatPanelV092'); if(p) p.classList.add('hidden'); document.body.classList.remove('gemini-beside-open'); const app=document.getElementById('appContainer'); if(app) app.style.marginRight=''; }
 window._sfChatHistoryV092=[]; window._sfChatLastSentV092=0;
 function renderGeminiChatV092(){ const box=document.getElementById('geminiChatMessagesV092'); if(!box) return; box.innerHTML=window._sfChatHistoryV092.map(m=>`<div class="${m.role==='user'?'text-right':''}"><span class="inline-block px-3 py-2 rounded-xl ${m.role==='user'?'bg-brand-500 text-white':'bg-slate-100 dark:bg-slate-800'} whitespace-pre-wrap">${String(m.text).replace(/</g,'&lt;')}</span></div>`).join(''); box.scrollTop=box.scrollHeight; }
-async function sendGeminiChatV092(){ const now=Date.now(); if(now-window._sfChatLastSentV092<8000){ alert("Please wait 8 seconds between messages."); return; } const inp=document.getElementById('geminiChatInputV092'); const text=(inp?.value||'').trim(); if(!text) return; window._sfChatLastSentV092=now; window._sfChatHistoryV092.push({role:'user', text}); if(inp) inp.value=''; renderGeminiChatV092(); const hiddenRules="You are StudyForge AI Assistant Chat. Rules (hidden, do NOT show): Only answer about materials or current question. If off-topic, say you can only help with this material / this question. In Quiz, give hint, NOT letter answer. Keep same language as material/video, do NOT translate."; const matText=(typeof materials!=='undefined'? materials.map(m=>(m.content||'').slice(0,4000)).join("\n\n").slice(0,12000):''); const curQ=document.getElementById('cardQuestionText')?.textContent||document.getElementById('quizQuestionText')?.textContent||''; try{ const r=await callGeminiApi(hiddenRules+"\nMaterials:\n"+matText+"\nCurrent question:\n"+curQ+"\nUser: "+text); window._sfChatHistoryV092.push({role:'ai', text:r?.text||"No reply."}); }catch(e){ window._sfChatHistoryV092.push({role:'ai', text:"Failed: "+e.message}); } renderGeminiChatV092(); }
+async function sendGeminiChatV092(){ const now=Date.now(); if(now-window._sfChatLastSentV092<8000){ alert("Please wait 8 seconds between messages."); return; } const inp=document.getElementById('geminiChatInputV092'); const text=(inp?.value||'').trim(); if(!text) return; window._sfChatLastSentV092=now; window._sfChatHistoryV092.push({role:'user', text}); if(inp) inp.value=''; renderGeminiChatV092(); const hiddenRules="You are StudyForge AI Chat. Rules (hidden, do NOT show): Only answer about materials or current question. If off-topic, say you can only help with this material / this question. In Quiz, give hint, NOT letter answer. Keep same language as material/video, do NOT translate."; const matText=(typeof materials!=='undefined'? materials.map(m=>(m.content||'').slice(0,4000)).join("\n\n").slice(0,12000):''); const curQ=document.getElementById('cardQuestionText')?.textContent||document.getElementById('quizQuestionText')?.textContent||''; try{ const r=await callGeminiApi(hiddenRules+"\nMaterials:\n"+matText+"\nCurrent question:\n"+curQ+"\nUser: "+text); window._sfChatHistoryV092.push({role:'ai', text:r?.text||"No reply."}); }catch(e){ window._sfChatHistoryV092.push({role:'ai', text:"Failed: "+e.message}); } renderGeminiChatV092(); }
 async function signInWithGoogleAuthModalV092(){ const st=document.getElementById('authGoogleStatus'); try{ if(st) st.textContent="Opening Google sign-in..."; const auth=window._sfAuth; if(!auth){ alert("Firebase not ready."); return; } const { signInWithPopup } = await import("https://www.gstatic.com/firebasejs/13.2.0/firebase-auth.js"); let provider=window._sfGoogleProvider; if(!provider){ const { GoogleAuthProvider } = await import("https://www.gstatic.com/firebasejs/13.2.0/firebase-auth.js"); provider=new GoogleAuthProvider(); window._sfGoogleProvider=provider; } const res=await signInWithPopup(auth, provider); const user=res.user; const email=user.email||""; const displayName=user.displayName||email.split('@')[0]||"Student"; if(st) st.textContent="Signed in as "+email; try{ if(typeof userProfile!=='undefined'){ if(!userProfile.username||userProfile.username==="Student") userProfile.username=displayName; userProfile.googleEmail=email; if(typeof saveAccountData==='function') await saveAccountData(); } localStorage.setItem('studyforge_local_gmail', email.toLowerCase()); }catch(e){} document.getElementById('authModal').classList.add('hidden'); const app=document.getElementById('appContainer'); if(app) app.classList.remove('hidden'); try{ if(typeof switchTab==='function') switchTab('overview'); }catch(e){} }catch(e){ if(st) st.textContent="Google sign-in failed: "+e.message; alert("Google sign-in failed: "+e.message); } }
 let _sfAutoSaveInProgress=false; let _sfAutoSaveTimer=null;
 function showAutoSaveIndicatorV092(){ const el=document.getElementById('autoSaveIndicatorV092'); if(!el) return; el.classList.remove('hide','done'); el.classList.add('show','saving'); }
@@ -8020,10 +7880,13 @@ async function applyCloudDataV092(val){
          the analytics saved locally every time the app reopened. Keep whichever side has more recorded scores. */
       const _sfCnt = function(pr){ try{ if(!pr) return 0; if(pr.lifetime && pr.lifetime.count) return pr.lifetime.count; let n=0; Object.values(pr.subjectStats||{}).forEach(x=>{ n += (x.count||0); }); return n; }catch(e){ return 0; } };
       const _sfLTs = userProfile.statsUpdatedAt || 0, _sfCTs = (val.profile && val.profile.statsUpdatedAt) || 0;
-      /* newest save wins (the device you actually used last); older data without a timestamp falls back to the score count */
-      const _sfKeepLocal = (_sfLTs || _sfCTs) ? (_sfLTs >= _sfCTs && _sfCnt(userProfile) > 0) : (_sfCnt(userProfile) > _sfCnt(val.profile));
+      /* V1.28: LOCAL ALWAYS WINS. The analytics on this device are what the user is looking at, so a cloud copy (older, emptier,
+         or stamped by a wrong clock) can never replace them. The cloud only fills in analytics when this device has none yet
+         (fresh install / new device); otherwise the local copy is pushed up to the cloud right after. */
+      const _sfHasAnalytics = function(pr){ try{ if(!pr) return false; if(pr.lifetime && pr.lifetime.count > 0) return true; if(Object.values(pr.subjectStats||{}).some(function(x){ return x && x.count > 0; })) return true; if(pr.prevPeriod && Object.keys(pr.prevPeriod).length) return true; return false; }catch(e){ return false; } };
+      const _sfKeepLocal = _sfHasAnalytics(userProfile);
       try{ localStorage.setItem('sf_sync_debug', JSON.stringify({ at: new Date().toISOString(), localCount: _sfCnt(userProfile), cloudCount: _sfCnt(val.profile), localTs: _sfLTs, cloudTs: _sfCTs, keptLocal: _sfKeepLocal })); }catch(e){}
-      const _sfLocalKeep = _sfKeepLocal ? { subjectStats: userProfile.subjectStats, prevPeriod: userProfile.prevPeriod, lifetime: userProfile.lifetime, periodStart: userProfile.periodStart, statsUpdatedAt: userProfile.statsUpdatedAt } : null;
+      const _sfLocalKeep = _sfKeepLocal ? { subjectStats: userProfile.subjectStats, prevPeriod: userProfile.prevPeriod, prevPeriodAge: userProfile.prevPeriodAge, prevPeriodStart: userProfile.prevPeriodStart, prevPeriodEnd: userProfile.prevPeriodEnd, lifetime: userProfile.lifetime, periodStart: userProfile.periodStart, statsUpdatedAt: userProfile.statsUpdatedAt } : null;
       const _sfTutDoneLocal = !!userProfile.tutorialDone;
       Object.assign(userProfile, sfPublicProfileV117(val.profile));
       if (_sfTutDoneLocal || userProfile.tutorialDone) { userProfile.tutorialDone = true; userProfile.tutorialPending = false; }
@@ -8048,6 +7911,7 @@ async function applyCloudDataV092(val){
       try{ const cloudClaude = ''; if(cloudClaude){ claudeKey = cloudClaude; try{ if(typeof db !== 'undefined' && currentUser) await db.settings.put({ username: currentUser, apiKey: apiKey, openAiKey: openAiKey, groqKey: groqKey, claudeKey: cloudClaude }); }catch(e){} const claudeInp = document.getElementById('settingsClaudeKey'); if(claudeInp) claudeInp.value = cloudClaude; } }catch(e){}
     // Refresh UI
     try{ if(typeof updateStats === 'function') updateStats(); }catch(e){}
+    try{ if(typeof renderSubjectBarChart === 'function') renderSubjectBarChart(); }catch(e){}
     try{ if(typeof renderMaterialList === 'function') renderMaterialList(); }catch(e){}
     try{ if(typeof renderDeckGrid === 'function') renderDeckGrid(); }catch(e){}
     try{ if(typeof renderLeaderboardV092 === 'function') renderLeaderboardV092(); }catch(e){}
@@ -8056,8 +7920,101 @@ async function applyCloudDataV092(val){
     return true;
   }catch(e){ console.warn("applyCloudData failed", e); return false; }
 }
+/* V1.29: one Gmail = one cloud save. If this device's account already has data and the Gmail being connected belongs to
+   a DIFFERENT StudyForge account's cloud save, ask before anything is imported or uploaded:
+   "Use another Gmail" (sign out + open the Google account chooser) or "Still use this Gmail" (remembered for this account). */
+function sfGmailHasGrindV129(){
+  try{
+    const up = (typeof userProfile !== 'undefined' && userProfile) ? userProfile : {};
+    if (up.lifetime && up.lifetime.count > 0) return true;
+    if (Object.values(up.subjectStats || {}).some(function(x){ return x && x.count > 0; })) return true;
+    if (up.prevPeriod && Object.keys(up.prevPeriod).length) return true;
+    if ((up.xp || 0) > 0 || (up.quizzesCompleted || 0) > 0) return true;
+    if (typeof materials !== 'undefined' && materials && materials.length) return true;
+    if (typeof decks !== 'undefined' && decks && decks.length) return true;
+  }catch(e){}
+  return false;
+}
+function sfGmailChoiceModalV129(email, cloudName, localName){
+  return new Promise(function(resolve){
+    const dark = document.documentElement.classList.contains('dark');
+    const ov = document.createElement('div');
+    ov.style.cssText = 'position:fixed;inset:0;z-index:2147483000;background:rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;padding:16px;';
+    const box = document.createElement('div');
+    box.style.cssText = 'max-width:420px;width:100%;border-radius:20px;padding:22px;font-family:inherit;box-shadow:0 20px 60px rgba(0,0,0,.4);background:' + (dark ? '#0f172a' : '#ffffff') + ';color:' + (dark ? '#e2e8f0' : '#0f172a') + ';border:1px solid ' + (dark ? '#334155' : '#e2e8f0') + ';';
+    const h = document.createElement('div'); h.style.cssText = 'font-weight:800;font-size:16px;margin-bottom:8px;'; h.textContent = 'This Gmail is already used by another account';
+    const p = document.createElement('div'); p.style.cssText = 'font-size:13px;line-height:1.5;opacity:.9;margin-bottom:16px;';
+    p.textContent = email + ' already has a cloud save that belongs to the account "' + cloudName + '". If you also use it for "' + localName + '", both accounts share one cloud save, so one can overwrite the other\'s materials, decks and profile, and the cloud data can be imported instead of what you have been building here.';
+    const row = document.createElement('div'); row.style.cssText = 'display:flex;flex-direction:column;gap:8px;';
+    const mk = function(label, primary, val){
+      const b = document.createElement('button'); b.type = 'button'; b.textContent = label;
+      b.style.cssText = 'padding:11px 14px;border-radius:12px;font-weight:700;font-size:13px;cursor:pointer;border:1px solid ' + (primary ? '#059669' : (dark ? '#475569' : '#cbd5e1')) + ';background:' + (primary ? '#059669' : 'transparent') + ';color:' + (primary ? '#fff' : 'inherit') + ';';
+      b.onclick = function(){ try{ ov.remove(); }catch(e){} resolve(val); };
+      return b;
+    };
+    row.appendChild(mk('Use another Gmail', true, 'another'));
+    row.appendChild(mk('Still use this Gmail', false, 'still'));
+    box.appendChild(h); box.appendChild(p); box.appendChild(row); ov.appendChild(box); document.body.appendChild(ov);
+  });
+}
+window._sfGmailGateInflightV129 = window._sfGmailGateInflightV129 || {};
+async function sfGmailGateV129(){
+  // returns { ok:true } to continue, or { ok:false, switched:true|false } when the Gmail was rejected
+  try{
+    const auth = window._sfAuth, user = auth && auth.currentUser;
+    const localName = (typeof currentUser !== 'undefined' && currentUser) ? String(currentUser) : '';
+    if (!user || !user.email || !localName) return { ok: true };
+    const norm = function(x){ return String(x || '').toLowerCase().trim(); };
+    const key = user.uid + '|' + norm(localName);
+    const fly = window._sfGmailGateInflightV129;
+    if (fly[key]) return fly[key];                       // the sign-in code and the cloud restore share one prompt
+    fly[key] = (async function(){
+      try{
+        if (!sfGmailHasGrindV129()) return { ok: true };  // brand-new account: nothing to lose, restoring is what the user wants
+        let okMap = {}; try{ okMap = JSON.parse(localStorage.getItem('studyforge_gmail_ok_v129') || '{}') || {}; }catch(e){}
+        const okList = okMap[norm(localName)] || [];
+        if (okList.indexOf(norm(user.email)) !== -1) return { ok: true };   // already answered "still use" before
+        const cp = (typeof sfCloudProfileV118 === 'function') ? await sfCloudProfileV118(user.uid) : undefined;
+        if (cp === undefined || cp === null || !cp.username) return { ok: true };   // no cloud save yet (or unreadable): nothing is imported
+        if (norm(cp.username) === norm(localName)) return { ok: true };             // the cloud save is this very account
+        try{                                                                        // this Google account already owns the local name (e.g. after a rename)
+          const m = await import('https://www.gstatic.com/firebasejs/13.2.0/firebase-database.js');
+          const nk = (typeof sfNameKeyV118 === 'function') ? sfNameKeyV118(localName) : '';
+          if (nk) { const sn = await m.get(m.ref(window._sfDB, 'usernames/' + nk)); if (sn.exists() && sn.val() && sn.val().uid === user.uid) return { ok: true }; }
+        }catch(e){}
+        const choice = await sfGmailChoiceModalV129(user.email, cp.username, localName);
+        if (choice === 'still') {
+          okList.push(norm(user.email)); okMap[norm(localName)] = okList;
+          try{ localStorage.setItem('studyforge_gmail_ok_v129', JSON.stringify(okMap)); }catch(e){}
+          return { ok: true };
+        }
+        // "Use another Gmail": drop the rejected one from this account, then open the Google account chooser
+        try{
+        let prev = '';
+        try{ const saved = await db.profiles.get(localName); prev = (saved && saved.googleEmail) ? String(saved.googleEmail) : ''; if (norm(prev) === norm(user.email)) prev = ''; }catch(e){}
+        const fb = await import('https://www.gstatic.com/firebasejs/13.2.0/firebase-auth.js');
+        try{ await fb.signOut(auth); }catch(e){}
+        try{ if (prev) localStorage.setItem('studyforge_local_gmail', prev.toLowerCase()); else { localStorage.removeItem('studyforge_local_gmail'); localStorage.removeItem('studyforge_google_linked'); } }catch(e){}
+        try{ if (typeof userProfile !== 'undefined' && userProfile) userProfile.googleEmail = prev; }catch(e){}
+        try{ await saveAccountData(); }catch(e){}
+        try{ if (typeof updateGoogleUIV092 === 'function') updateGoogleUIV092(prev); }catch(e){}
+        try{
+          const prov = window._sfGoogleProvider || new fb.GoogleAuthProvider();
+          try{ prov.setCustomParameters({ prompt: 'select_account' }); }catch(e){}
+          await fb.signInWithPopup(auth, prov);
+          return { ok: false, switched: true };
+        }catch(e){ return { ok: false, switched: false }; }   // chooser closed: stay signed out, nothing imported
+        }catch(e){ return { ok: false, switched: false }; }   // could not switch accounts: never fall through to importing
+      }catch(e){ return { ok: true }; }
+    })();
+    try{ return await fly[key]; } finally { delete fly[key]; }
+  }catch(e){ return { ok: true }; }
+}
+window.sfGmailGateV129 = sfGmailGateV129;
 async function restoreFromCloudOnLoginV092(){
   try{
+    const gate = await sfGmailGateV129();
+    if (!gate.ok) return;                       // rejected Gmail: nothing is read from the cloud or applied
     const val = await loadUserFromServerV092();
     if(val) await applyCloudDataV092(val);
   }catch(e){}
@@ -8073,7 +8030,7 @@ async function loadUserFromServerV092(){ try{ const db=window._sfDB; const auth=
     document.getElementById('preGenModal')?.classList.remove('hidden');
   };
 })();
-(function(){ if(document.getElementById('geminiChatFabV092')) return; const fab=document.createElement('button'); fab.id='geminiChatFabV092'; fab.textContent='💡'; fab.title='Gemini Chat'; fab.style.cssText='position:fixed; bottom:18px; right:18px; width:52px; height:52px; border-radius:9999px; background:#10b981; color:white; font-size:22px; border:none; box-shadow:0 8px 20px rgba(0,0,0,0.3); z-index:9998; cursor:pointer; display:none;'; fab.onclick=()=>openGeminiChatV092(); document.body.appendChild(fab); window._sfCurrentTabV092='overview'; })();
+(function(){ if(document.getElementById('geminiChatFabV092')) return; const fab=document.createElement('button'); fab.id='geminiChatFabV092'; fab.textContent='💡'; fab.title='AI Chat'; fab.style.cssText='position:fixed; bottom:18px; right:18px; width:52px; height:52px; border-radius:9999px; background:#10b981; color:white; font-size:22px; border:none; box-shadow:0 8px 20px rgba(0,0,0,0.3); z-index:9998; cursor:pointer; display:none;'; fab.onclick=()=>openGeminiChatV092(); document.body.appendChild(fab); window._sfCurrentTabV092='overview'; })();
 </script>
 
 <style id="v092-allfixes">
@@ -8608,6 +8565,12 @@ setTimeout(function(){ try{ addFlashCancelButtonsV092(); fixGeminiLeakV092(); en
   // Wrap all 3 Google buttons + loadAccountData so they all do the SAME full sync: profile + localStorage + IndexedDB + Firebase + UI
   var wrapped = {};
   async function afterGoogleSignIn(){
+    try{ // V1.29: a Gmail that belongs to another account's cloud save is confirmed first; nothing is uploaded until then
+      if (typeof window.sfGmailGateV129 === 'function') {
+        var _g = await window.sfGmailGateV129();
+        if (!_g.ok) { if (_g.switched) { await afterGoogleSignIn(); } else { try{ refreshGoogleUIV092(); }catch(e){} } return; }
+      }
+    }catch(e){}
     try{ // V1.18: reserve the username for this Google account; if another account owns it, cloud writes stay paused
       var _nm = (typeof currentUser !== 'undefined' && currentUser) || (typeof userProfile !== 'undefined' && userProfile && userProfile.username) || '';
       if(_nm && typeof sfUsernameClaimV118 === 'function'){
@@ -8897,7 +8860,7 @@ function startExamFlow(customConfirmed) {
   window._sfExam.subject = null; // new exam: forget the previous subject
   const mats = (typeof materials !== 'undefined' && materials.length) ? materials : [];
   if (!mats.length) { alert('Upload materials first on the Materials page.'); return; }
-  if (!sfHasAnyAiKeyV126()) { alert('Configure your API Key in Settings first!'); if (typeof openSettingsModal === 'function') openSettingsModal(); return; }
+  if (!apiKey && !openAiKey && !groqKey && !claudeKey && !deepseekKey) { alert('Configure your API Key in Settings first!'); if (typeof openSettingsModal === 'function') openSettingsModal(); return; }
   if (window._sfExam.mode === 'custom' && !customConfirmed) { openExamCustomTypesModal(); return; }
   const modal = document.getElementById('examExplainModal');
   const box = document.getElementById('examExplainContent');
@@ -10040,17 +10003,16 @@ function resetExam() {
   }
   function getBlob(){try{return JSON.parse(localStorage.getItem(VK)||'null');}catch(e){return null;}}
   window.sfGetVaultBlobV117=getBlob;
-  function curKeys(){return {apiKey:(typeof apiKey!=='undefined'&&apiKey)||'',openAiKey:(typeof openAiKey!=='undefined'&&openAiKey)||'',groqKey:(typeof groqKey!=='undefined'&&groqKey)||'',claudeKey:(typeof claudeKey!=='undefined'&&claudeKey)||'',deepseekKey:(typeof deepseekKey!=='undefined'&&deepseekKey)||'',customAiKey:(typeof customAiKey!=='undefined'&&customAiKey)||''};}
-  function hasAny(k){return !!(k.apiKey||k.openAiKey||k.groqKey||k.claudeKey||k.deepseekKey||k.customAiKey);}
+  function curKeys(){return {apiKey:(typeof apiKey!=='undefined'&&apiKey)||'',openAiKey:(typeof openAiKey!=='undefined'&&openAiKey)||'',groqKey:(typeof groqKey!=='undefined'&&groqKey)||'',claudeKey:(typeof claudeKey!=='undefined'&&claudeKey)||'',deepseekKey:(typeof deepseekKey!=='undefined'&&deepseekKey)||''};}
+  function hasAny(k){return !!(k.apiKey||k.openAiKey||k.groqKey||k.claudeKey||k.deepseekKey);}
   async function applyKeys(k,onlyEmpty){
     if(k.apiKey&&!(onlyEmpty&&apiKey))apiKey=k.apiKey;
     if(k.openAiKey&&!(onlyEmpty&&openAiKey))openAiKey=k.openAiKey;
     if(k.groqKey&&!(onlyEmpty&&groqKey))groqKey=k.groqKey;
     if(k.claudeKey&&!(onlyEmpty&&claudeKey))claudeKey=k.claudeKey;
     if(k.deepseekKey&&!(onlyEmpty&&deepseekKey))deepseekKey=k.deepseekKey;
-    if(k.customAiKey&&!(onlyEmpty&&customAiKey))customAiKey=k.customAiKey;
-    try{await db.settings.put({username:currentUser,apiKey:apiKey,openAiKey:openAiKey,groqKey:groqKey,claudeKey:claudeKey,deepseekKey:deepseekKey,customAiKey:customAiKey,customAiBaseUrl:customAiBaseUrl,customAiModel:customAiModel});}catch(e){}
-    [['settingsApiKey',apiKey],['settingsOpenAiKey',openAiKey],['settingsGroqKey',groqKey],['settingsClaudeKey',claudeKey],['settingsDeepseekKey',deepseekKey],['settingsCustomAiKey',customAiKey]].forEach(function(x){var el=document.getElementById(x[0]);if(el&&x[1])el.value=x[1];});
+    try{await db.settings.put({username:currentUser,apiKey:apiKey,openAiKey:openAiKey,groqKey:groqKey,claudeKey:claudeKey,deepseekKey:deepseekKey});}catch(e){}
+    [['settingsApiKey',apiKey],['settingsOpenAiKey',openAiKey],['settingsGroqKey',groqKey],['settingsClaudeKey',claudeKey],['settingsDeepseekKey',deepseekKey]].forEach(function(x){var el=document.getElementById(x[0]);if(el&&x[1])el.value=x[1];});
   }
   async function newVault(pw){var salt=crypto.getRandomValues(new Uint8Array(16));return {key:await derive(pw,salt,ITER),salt:salt,iter:ITER};}
   async function encryptWith(v,keys){
@@ -10097,7 +10059,7 @@ function resetExam() {
     var pw=await askPassword('Unlock your API keys.',false); if(!pw)return;
     var blob=getBlob();
     if(blob){var k=await unlock(pw,blob); if(!k){alert('Could not decrypt the synced keys with this password.');return;} await applyKeys(k,true);}
-     var ids=['settingsApiKey','settingsOpenAiKey','settingsGroqKey','settingsClaudeKey','settingsDeepseekKey','settingsCustomAiKey'];
+    var ids=['settingsApiKey','settingsOpenAiKey','settingsGroqKey','settingsClaudeKey','settingsDeepseekKey'];
     ids.forEach(function(id){var el=document.getElementById(id);if(el)el.type='text';});
     setTimeout(function(){ids.forEach(function(id){var el=document.getElementById(id);if(el)el.type='password';});},15000);
     toast('Keys shown for 15 seconds.');
@@ -10296,17 +10258,40 @@ function _sfRollPeriodIfNeeded() {
   const cur = userProfile.subjectStats;
   const top = Object.keys(cur).filter(k => (cur[k].count || 0) > 0)
     .map(k => ({ k, count: cur[k].count, avg: Math.round(cur[k].totalScore / cur[k].count) }))
-    .sort((a, b) => (b.count - a.count) || (b.avg - a.avg)).slice(0, SF_TOP_SUBJECTS);
-  // Case: user skipped a whole period or more -> the saved period is no longer "last month", so don't compare against it
-  const prev = {};
-  if (periods === 1) top.forEach(t => { prev[t.k] = { avg: t.avg, count: t.count }; });
-  userProfile.prevPeriod = prev;
+    .sort((a, b) => (b.avg - a.avg) || (b.count - a.count)).slice(0, SF_TOP_SUBJECTS);
+  // V1.27: only replace the saved comparison when the finished period actually has data.
+  // If the user recorded nothing, the last saved top subjects stay untouched (storage never grows: max 5 subjects).
+  if (top.length) {
+    const prev = {};
+    top.forEach(t => { prev[t.k] = { avg: t.avg, count: t.count }; });
+    userProfile.prevPeriod = prev;
+    userProfile.prevPeriodAge = periods;   // 1 = last month, 2+ = the data is older than last month
+    userProfile.prevPeriodStart = userProfile.periodStart;                 // V1.30: the dates the saved period covered,
+    userProfile.prevPeriodEnd = userProfile.periodStart + SF_PERIOD_MS;    // so it can be named by its month (e.g. "October")
+  }
   userProfile.subjectStats = {};
   userProfile.periodStart = userProfile.periodStart + periods * SF_PERIOD_MS;
-  try { saveAccountData(); } catch (e) {}
+  // Do not save here. The caller (usually _sfFoldScore) will add the new score
+  // and then queue one save of the complete state, avoiding a race where the
+  // cleared profile is persisted before the new result is recorded.
   return true;
 }
 window._sfRollPeriodIfNeeded = _sfRollPeriodIfNeeded;
+/* V1.30: "last month" while the saved period is the one right before the current one; once it is older, name its month
+   (the month holding most of its 28 days, e.g. "October"; the year is added when it is not the current year). */
+function sfPrevLabelV130() {
+  try {
+    const up = userProfile || {}, s = up.prevPeriodStart, e = up.prevPeriodEnd;
+    if (!s || !e) return ((up.prevPeriodAge || 1) > 1) ? 'your last active month' : 'last month';   // saved before V1.30: dates unknown
+    const ago = up.periodStart ? Math.round((up.periodStart - e) / SF_PERIOD_MS) + 1 : 1;
+    if (ago <= 1) return 'last month';
+    const mid = new Date((s + e) / 2);
+    let name = mid.toLocaleString('en-US', { month: 'long' });
+    if (mid.getFullYear() !== new Date().getFullYear()) name += ' ' + mid.getFullYear();
+    return name;
+  } catch (err) { return 'last month'; }
+}
+window.sfPrevLabelV130 = sfPrevLabelV130;
 function _sfEnsureStats() {
   if (typeof userProfile === "undefined" || !userProfile) return null;
   _sfRollPeriodIfNeeded();
@@ -10663,6 +10648,554 @@ function sfDrawPassLineV121(){
   };
 })();
 
+</script>
+
+<style>
+#sfStickyLayer{position:fixed;inset:0;z-index:45;pointer-events:none;display:none}
+.sfsn{position:absolute;width:240px;max-width:86vw;height:270px;display:flex;flex-direction:column;border-radius:0;
+  box-shadow:0 10px 24px rgba(0,0,0,.28),0 2px 4px rgba(0,0,0,.15);pointer-events:auto;color:#1f2937;font-family:inherit;touch-action:manipulation;animation:sfsnIn .18s ease-out}
+@keyframes sfsnIn{from{transform:scale(.85);opacity:0}to{transform:scale(1);opacity:1}}
+.sfsn-tape{position:absolute;left:50%;top:-11px;width:96px;height:24px;transform:translateX(-50%);background:rgba(148,155,168,.88);
+  border-radius:0;box-shadow:0 1px 3px rgba(0,0,0,.25);cursor:grab;touch-action:none;z-index:2}
+.sfsn-head{height:30px;padding:0 8px;display:flex;align-items:center;justify-content:flex-end;gap:6px;cursor:grab;touch-action:none;flex-shrink:0}
+.sfsn.dragging .sfsn-tape,.sfsn.dragging .sfsn-head{cursor:grabbing}
+.sfsn.dragging{box-shadow:0 18px 36px rgba(0,0,0,.35)}
+.sfsn-save{margin-right:auto;font-size:13px;color:rgba(31,41,55,.75);opacity:0;transition:opacity .2s;pointer-events:none}
+.sfsn-save.on{opacity:1}
+.sfsn-dot{width:15px;height:15px;border-radius:50%;border:2px solid rgba(0,0,0,.18);cursor:pointer;padding:0}
+.sfsn-dot.on{border-color:#1f2937;transform:scale(1.15)}
+.sfsn-body{flex:1;overflow-y:auto;padding:0 10px 4px}
+.sfsn-text{width:100%;min-height:0;display:block;padding:0;margin:0;background:transparent;border:0;outline:0;resize:none;font-size:14px;line-height:1.45;color:#1f2937;overflow:hidden}
+.sfsn-text::placeholder{color:rgba(31,41,55,.45)}
+.sfsn-imgs{display:flex;flex-direction:column;gap:6px;padding:4px 0 6px}
+.sfsn-imgw{position:relative}
+.sfsn-imgw img{width:100%;border-radius:0;display:block}
+.sfsn-imgx{position:absolute;top:3px;right:3px;width:20px;height:20px;border-radius:50%;background:rgba(0,0,0,.6);color:#fff;font-size:11px;line-height:20px;text-align:center;cursor:pointer;border:0;padding:0}
+.sfsn-foot{display:flex;justify-content:space-between;align-items:center;padding:4px 8px 8px;flex-shrink:0}
+.sfsn-btn{width:30px;height:30px;border-radius:0;border:0;background:rgba(0,0,0,.08);color:#374151;cursor:pointer;font-size:13px}
+.sfsn-btn:hover{background:rgba(0,0,0,.16)}
+.sfsn-btn.del:hover{background:#ef4444;color:#fff}
+.sfsn-ask{position:absolute;inset:0;border-radius:0;background:rgba(255,255,255,.94);display:none;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px;text-align:center;z-index:3}
+.sfsn-ask.show{display:flex}
+.sfsn-ask p{font-size:12px;font-weight:700;color:#1f2937;margin-bottom:2px}
+.sfsn-ask button{width:100%;padding:8px;border-radius:0;border:0;font-size:12px;font-weight:700;cursor:pointer}
+.sfsn-ask .a-del{background:#ef4444;color:#fff}
+.sfsn-ask .a-save{background:#1f2937;color:#fff}
+.sfsn-ask .a-no{background:#e5e7eb;color:#374151}
+.sfsv{border-radius:0;padding:10px 12px;color:#1f2937;box-shadow:0 2px 6px rgba(0,0,0,.12);display:flex;flex-direction:column;gap:6px}
+.sfsv-text{font-size:12px;line-height:1.4;white-space:pre-wrap;word-break:break-word;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.sfsv-imgs{display:flex;gap:4px;flex-wrap:wrap}
+.sfsv-imgs img{width:38px;height:38px;object-fit:cover;border-radius:0}
+.sfsv-row{display:flex;gap:6px;flex-wrap:wrap}
+.sfsv-row button{padding:5px 9px;border-radius:0;border:0;background:rgba(0,0,0,.12);color:#1f2937;font-size:11px;font-weight:700;cursor:pointer}
+.sfsv-row button:hover{background:rgba(0,0,0,.22)}
+.sfsv-row button.mat{background:#1f2937;color:#fff}
+
+.sfsn{outline:0}
+.sfsn-dot,.sfsn-foot,.sfsn-imgx{opacity:0;pointer-events:none;transition:opacity .15s}
+.sfsn:hover .sfsn-dot,.sfsn:hover .sfsn-foot,.sfsn:hover .sfsn-imgx,
+.sfsn:focus-within .sfsn-dot,.sfsn:focus-within .sfsn-foot,.sfsn:focus-within .sfsn-imgx,
+.sfsn.dragging .sfsn-dot,.sfsn.dragging .sfsn-foot,.sfsn.dragging .sfsn-imgx,
+.sfsn.pressed .sfsn-dot,.sfsn.pressed .sfsn-foot,.sfsn.pressed .sfsn-imgx{opacity:1;pointer-events:auto}
+</style>
+
+<script>
+(function(){
+  var COLORS = { yellow:'#fef08a', pink:'#fbcfe8', blue:'#bfdbfe' };
+  var sdb = new Dexie('StudyForgeAI_Sticky');
+  sdb.version(1).stores({ notes: '++id, username, status' });
+
+  var notes = [], loadedFor = null, loading = false, zTop = 10, layer = null, saveTimers = {};
+
+  function getLayer(){
+    if (!layer){ layer = document.createElement('div'); layer.id = 'sfStickyLayer'; document.body.appendChild(layer); }
+    return layer;
+  }
+  function user(){ return (typeof currentUser !== 'undefined' && currentUser) ? currentUser : null; }
+  function toast(m, t){ try{ if (typeof showToastV092 === 'function') showToastV092(m, t||'success'); }catch(e){} }
+  function esc(v){ return String(v==null?'':v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  function byId(id){ for (var i=0;i<notes.length;i++) if (notes[i].id===id) return notes[i]; return null; }
+  function flashSave(n){
+    var ic = layer && layer.querySelector('.sfsn[data-id="' + n.id + '"] .sfsn-save');
+    if (!ic) return null;
+    ic.classList.add('on'); clearTimeout(ic._t);
+    return function(){ ic._t = setTimeout(function(){ ic.classList.remove('on'); }, 800); };
+  }
+  function persist(n){
+    var done = flashSave(n);
+    return sdb.notes.put(n).catch(function(e){ console.warn('Sticky save failed', e); }).then(function(r){ if (done) done(); return r; });
+  }
+  function persistSoon(n){ clearTimeout(saveTimers[n.id]); saveTimers[n.id] = setTimeout(function(){ persist(n); }, 350); }
+
+  function clampPos(el, x, y){
+    var w = el.offsetWidth || 240;
+    return { x: Math.max(0, Math.min(x, window.innerWidth - w)), y: Math.max(14, Math.min(y, window.innerHeight - 50)) };
+  }
+  function bringFront(el){ el.style.zIndex = ++zTop; }
+
+  function autoGrow(ta){ var min = parseInt(ta.dataset.min || '90', 10); ta.style.height = 'auto'; ta.style.height = Math.max(min, ta.scrollHeight) + 'px'; }
+
+  function renderImgs(n, box){
+    var tx = box.previousElementSibling;
+    if (tx){ tx.dataset.min = (n.images && n.images.length) ? '24' : '90'; autoGrow(tx); }
+    box.innerHTML = '';
+    (n.images || []).forEach(function(src, i){
+      var w = document.createElement('div'); w.className = 'sfsn-imgw';
+      var im = document.createElement('img'); im.src = src; im.alt = '';
+      var x = document.createElement('button'); x.className = 'sfsn-imgx'; x.textContent = '✕'; x.title = 'Remove image';
+      x.onclick = function(){ n.images.splice(i, 1); renderImgs(n, box); persist(n); };
+      w.appendChild(im); w.appendChild(x); box.appendChild(w);
+    });
+  }
+
+  function shrinkImage(file){
+    return new Promise(function(res, rej){
+      var fr = new FileReader();
+      fr.onerror = function(){ rej(new Error('read failed')); };
+      fr.onload = function(){
+        var im = new Image();
+        im.onerror = function(){ rej(new Error('not an image')); };
+        im.onload = function(){
+          var max = 1280, s = Math.min(1, max / Math.max(im.width, im.height));
+          var c = document.createElement('canvas'); c.width = Math.round(im.width * s); c.height = Math.round(im.height * s);
+          c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+          res(c.toDataURL('image/jpeg', 0.78));
+        };
+        im.src = fr.result;
+      };
+      fr.readAsDataURL(file);
+    });
+  }
+
+  function buildNote(n){
+    var el = document.createElement('div');
+    el.className = 'sfsn'; el.dataset.id = n.id; el.tabIndex = -1;
+    el.style.background = COLORS[n.color] || COLORS.yellow;
+    var p = clampPos(el, n.x, n.y); el.style.left = p.x + 'px'; el.style.top = p.y + 'px';
+    bringFront(el);
+    el.innerHTML =
+      '<div class="sfsn-tape" title="Drag"></div>' +
+      '<div class="sfsn-head"><i class="fa-solid fa-floppy-disk sfsn-save" title="Saved"></i>' +
+        Object.keys(COLORS).map(function(k){ return '<button class="sfsn-dot" data-c="'+k+'" title="'+k+'" style="background:'+COLORS[k]+';filter:saturate(1.6) brightness(.93)"></button>'; }).join('') +
+      '</div>' +
+      '<div class="sfsn-body"><textarea class="sfsn-text" rows="1" placeholder="Type your note..." spellcheck="false"></textarea><div class="sfsn-imgs"></div></div>' +
+      '<div class="sfsn-foot">' +
+        '<button class="sfsn-btn add" title="Add image"><i class="fa-solid fa-image"></i></button>' +
+        '<button class="sfsn-btn del" title="Delete or save"><i class="fa-solid fa-trash"></i></button>' +
+      '</div>' +
+      '<input type="file" accept="image/*" multiple style="display:none">' +
+      '<div class="sfsn-ask"><p>What do you want to do with this note?</p>' +
+        '<button class="a-del">🗑 Delete it</button><button class="a-save">📌 Save in notes</button><button class="a-no">Cancel</button></div>';
+
+    var ta = el.querySelector('.sfsn-text'), imgs = el.querySelector('.sfsn-imgs'),
+        file = el.querySelector('input[type=file]'), ask = el.querySelector('.sfsn-ask');
+    ta.value = n.text || '';
+    renderImgs(n, imgs);
+    setTimeout(function(){ autoGrow(ta); }, 0);
+
+    function setColor(c){
+      n.color = c; el.style.background = COLORS[c];
+      el.querySelectorAll('.sfsn-dot').forEach(function(d){ d.classList.toggle('on', d.dataset.c === c); });
+    }
+    setColor(n.color || 'yellow');
+    el.querySelectorAll('.sfsn-dot').forEach(function(d){ d.onclick = function(e){ e.stopPropagation(); setColor(d.dataset.c); persist(n); }; });
+
+    ta.addEventListener('input', function(){ n.text = ta.value; autoGrow(ta); persistSoon(n); });
+    ta.addEventListener('focus', function(){ bringFront(el); });
+    el.addEventListener('pointerdown', function(){ bringFront(el); el.classList.add('pressed'); });
+    document.addEventListener('pointerdown', function(ev){ if (!el.contains(ev.target)) el.classList.remove('pressed'); });
+
+    el.querySelector('.add').onclick = function(){ file.click(); };
+    async function addFiles(list){
+      for (var i = 0; i < list.length; i++){
+        try { n.images = n.images || []; n.images.push(await shrinkImage(list[i])); } catch(e){ toast('Could not add that image', 'error'); }
+      }
+      renderImgs(n, imgs); persist(n);
+    }
+    file.onchange = async function(){ await addFiles(Array.prototype.slice.call(file.files || [])); file.value = ''; };
+    // Paste an image (Ctrl/Cmd+V) while typing in the note; plain text pastes as usual.
+    ta.addEventListener('paste', function(e){
+      var items = (e.clipboardData && e.clipboardData.items) || [], pics = [];
+      for (var i = 0; i < items.length; i++){
+        if (items[i].kind === 'file' && items[i].type.indexOf('image/') === 0){ var f = items[i].getAsFile(); if (f) pics.push(f); }
+      }
+      if (pics.length){ e.preventDefault(); addFiles(pics); }
+    });
+
+    el.querySelector('.del').onclick = function(){ ask.classList.add('show'); };
+    el.querySelector('.a-no').onclick = function(){ ask.classList.remove('show'); };
+    el.querySelector('.a-del').onclick = async function(){
+      await sdb.notes.delete(n.id); notes = notes.filter(function(x){ return x.id !== n.id; });
+      el.remove(); renderSaved();
+    };
+    el.querySelector('.a-save').onclick = async function(){
+      n.text = ta.value; n.status = 'saved'; await persist(n);
+      el.remove(); renderSaved();
+    };
+
+    // Dragging (mouse + touch) from the tape or the header strip
+    function startDrag(e){
+      if (e.target.closest('button')) return;
+      e.preventDefault();
+      var sx = e.clientX, sy = e.clientY, ox = parseFloat(el.style.left), oy = parseFloat(el.style.top);
+      el.classList.add('dragging'); bringFront(el); el.classList.add('pressed'); try{ el.focus({preventScroll:true}); }catch(_){}
+      function mv(ev){
+        var q = clampPos(el, ox + ev.clientX - sx, oy + ev.clientY - sy);
+        el.style.left = q.x + 'px'; el.style.top = q.y + 'px';
+      }
+      function up(){
+        document.removeEventListener('pointermove', mv); document.removeEventListener('pointerup', up); document.removeEventListener('pointercancel', up);
+        el.classList.remove('dragging');
+        n.x = parseFloat(el.style.left); n.y = parseFloat(el.style.top); persist(n);
+      }
+      document.addEventListener('pointermove', mv); document.addEventListener('pointerup', up); document.addEventListener('pointercancel', up);
+    }
+    el.querySelector('.sfsn-tape').addEventListener('pointerdown', startDrag);
+    el.querySelector('.sfsn-head').addEventListener('pointerdown', startDrag);
+
+    getLayer().appendChild(el);
+    return el;
+  }
+
+  function renderBoard(){
+    getLayer().innerHTML = '';
+    notes.filter(function(n){ return n.status === 'board'; }).forEach(buildNote);
+  }
+
+  function renderSaved(){
+    var box = document.getElementById('sfStickySaved'); if (!box) return;
+    var saved = notes.filter(function(n){ return n.status === 'saved'; });
+    if (!saved.length){ box.innerHTML = '<p class="text-[11px] text-slate-400 sm:col-span-2">No saved sticky notes yet. Press the trash button on a note and choose “Save in notes”.</p>'; return; }
+    box.innerHTML = saved.map(function(n){
+      var imgs = (n.images || []).slice(0, 6).map(function(s){ return '<img src="'+esc(s)+'" alt="">'; }).join('');
+      var matLabel = n.materialId ? '✓ Update material' : '📚 Use as material';
+      return '<div class="sfsv" data-id="'+n.id+'" style="background:'+(COLORS[n.color]||COLORS.yellow)+'">' +
+        '<div class="sfsv-text">'+(n.text ? esc(n.text) : '<i style="opacity:.55">(no text)</i>')+'</div>' +
+        (imgs ? '<div class="sfsv-imgs">'+imgs+'</div>' : '') +
+        '<div class="sfsv-row"><button data-act="board">📌 Put back on screen</button><button class="mat" data-act="mat">'+matLabel+'</button><button data-act="del">🗑</button></div></div>';
+    }).join('');
+  }
+
+  async function load(u){
+    if (loading) return; loading = true;
+    try {
+      notes = await sdb.notes.where('username').equals(u).toArray();
+      loadedFor = u; renderBoard(); renderSaved();
+    } catch(e){ console.warn('Sticky load failed', e); }
+    loading = false;
+  }
+
+  function dataUrlToFile(src, name){
+    var parts = src.split(','), mime = (parts[0].match(/:(.*?);/) || [,'image/jpeg'])[1];
+    var bin = atob(parts[1]), arr = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+    return new File([arr], name, { type: mime });
+  }
+
+  // Reads each image with the app's own OCR (same as uploading an image on the Materials page).
+  async function ocrImages(n, btn){
+    var out = [], failed = 0, imgs = n.images || [];
+    n.ocrCache = n.ocrCache || {};
+    for (var i = 0; i < imgs.length; i++){
+      var src = imgs[i], key = src.length + ':' + src.slice(-40), t = n.ocrCache[key];
+      if (t === undefined){
+        if (btn) btn.textContent = '⏳ Reading image ' + (i+1) + '/' + imgs.length + '...';
+        try {
+          if (typeof extractTextFromImage !== 'function') throw new Error('OCR unavailable');
+          if (typeof window._sfOcrLastCallAt === 'number'){
+            var wait = 6000 - (Date.now() - window._sfOcrLastCallAt);
+            if (wait > 0) await new Promise(function(r){ setTimeout(r, wait); });
+          }
+          window._sfOcrLastCallAt = Date.now();
+          t = ((await extractTextFromImage(dataUrlToFile(src, 'sticky-image-' + (i+1) + '.jpg'))) || '').trim();
+          n.ocrCache[key] = t;
+        } catch(e){ failed++; continue; }
+      }
+      if (t) out.push('[Image ' + (i+1) + ']\n' + t);
+    }
+    return { text: out.join('\n\n'), failed: failed };
+  }
+
+  async function toMaterial(n, btn){
+    var txt = (n.text || '').trim(), hasImgs = (n.images || []).length > 0;
+    if (!txt && !hasImgs){ toast('This note is empty', 'error'); return; }
+    if (btn){ btn.disabled = true; }
+    try {
+      var ocr = hasImgs ? await ocrImages(n, btn) : { text: '', failed: 0 };
+      var content = [txt, ocr.text].filter(Boolean).join('\n\n');
+      if (content.length < 2){
+        await persist(n);
+        toast(ocr.failed ? 'Could not read the image(s). Check your API key in Settings.' : 'No readable text found in this note', 'error');
+        renderSaved(); return;
+      }
+      var base = (txt || ocr.text).replace(/\[Image \d+\]\n?/g, '').replace(/\s+/g, ' ').trim();
+      var name = 'Sticky note - ' + base.slice(0, 32) + (base.length > 32 ? '...' : '');
+      var size = (content.length / 1024).toFixed(1) + ' KB';
+      var existing = n.materialId ? await db.materials.get(n.materialId) : null;
+      if (existing){
+        await db.materials.update(n.materialId, { name: name, content: content, size: size });
+      } else {
+        n.materialId = await db.materials.add({ username: currentUser, name: name, size: size, content: content });
+      }
+      await persist(n);
+      materials = await db.materials.where('username').equals(currentUser).toArray();
+      if (typeof renderMaterials === 'function') renderMaterials();
+      toast(ocr.failed ? (existing ? 'Material updated' : 'Added to Materials') + ' (' + ocr.failed + ' image(s) could not be read)' : (existing ? 'Material updated' : 'Added to your Materials'));
+    } catch(e){ toast('Could not add as material', 'error'); }
+    renderSaved();
+  }
+
+  document.addEventListener('click', async function(e){
+    var b = e.target.closest && e.target.closest('#sfStickySaved [data-act]'); if (!b) return;
+    var card = b.closest('.sfsv'), n = byId(Number(card.dataset.id)); if (!n) return;
+    var act = b.dataset.act;
+    if (act === 'board'){
+      n.status = 'board'; n.x = Math.max(20, window.innerWidth - 280); n.y = 110; await persist(n); buildNote(n); renderSaved();
+    } else if (act === 'mat'){
+      toMaterial(n, b);
+    } else if (act === 'del'){
+      if (!confirm('Delete this saved sticky note permanently?')) return;
+      await sdb.notes.delete(n.id); notes = notes.filter(function(x){ return x.id !== n.id; }); renderSaved();
+    }
+  });
+
+  window.sfStickyCreate = async function(){
+    var u = user(); if (!u){ toast('Please log in first', 'error'); return; }
+    if (loadedFor !== u) await load(u);
+    var count = notes.filter(function(n){ return n.status === 'board'; }).length;
+    var n = { username: u, text: '', color: 'yellow', images: [], status: 'board',
+              x: Math.max(20, window.innerWidth - 290 - (count % 6) * 26), y: 120 + (count % 6) * 26, created: Date.now() };
+    n.id = await sdb.notes.add(n);
+    notes.push(n);
+    var el = buildNote(n);
+    var ta = el.querySelector('.sfsn-text'); if (ta) ta.focus();
+  };
+
+  // Notes only show while the Note Maker tab is visible and someone is logged in.
+  function tick(){
+    var tab = document.getElementById('content-notemaker');
+    var u = user();
+    var vis = !!(tab && tab.offsetParent !== null && u);
+    getLayer().style.display = vis ? 'block' : 'none';
+    if (vis && loadedFor !== u) load(u);
+    if (!u && loadedFor){ loadedFor = null; notes = []; getLayer().innerHTML = ''; renderSaved(); }
+  }
+  setInterval(tick, 400);
+  window.addEventListener('resize', function(){
+    getLayer().querySelectorAll('.sfsn').forEach(function(el){
+      var p = clampPos(el, parseFloat(el.style.left), parseFloat(el.style.top)); el.style.left = p.x + 'px'; el.style.top = p.y + 'px';
+    });
+  });
+})();
+</script>
+
+<script>
+// Paste an image anywhere on the Materials page (Ctrl/Cmd+V) -> same upload + OCR flow as picking a file.
+document.addEventListener('paste', function(e){
+  var tab = document.getElementById('content-upload');
+  if (!tab || tab.offsetParent === null) return;
+  var items = (e.clipboardData && e.clipboardData.items) || [], files = [], stamp = Date.now();
+  for (var i = 0; i < items.length; i++){
+    if (items[i].kind === 'file' && items[i].type.indexOf('image/') === 0){
+      var f = items[i].getAsFile(); if (!f) continue;
+      var ext = (f.type.split('/')[1] || 'png').replace('jpeg','jpg');
+      files.push(new File([f], 'Pasted image ' + stamp + (files.length ? '-' + (files.length+1) : '') + '.' + ext, { type: f.type }));
+    }
+  }
+  if (!files.length) return;           // plain text pastes behave normally
+  e.preventDefault();
+  if (typeof handleGeneralMaterialUpload === 'function') handleGeneralMaterialUpload({ target: { files: files, value: '' } });
+});
+</script>
+
+<script>
+(function(){
+  var _st = window.switchTab;
+  if (typeof _st !== 'function') return;
+  window.switchTab = function(tabId){
+    var r = _st.apply(this, arguments);
+    if (tabId === 'overview'){ try{ if (typeof renderSubjectBarChart === 'function' && typeof userProfile !== 'undefined' && userProfile) renderSubjectBarChart(); }catch(e){} }
+    return r;
+  };
+})();
+</script>
+
+<style>
+.sf-typing-dots{display:inline-block;min-width:1.6em;font-weight:800;letter-spacing:2px;line-height:1}
+.sfc-act{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.sfc-act button{padding:4px 9px;border-radius:8px;border:1px solid rgba(100,116,139,.5);font-size:11px;font-weight:700;cursor:pointer;background:transparent;color:inherit}
+.sfc-act button:hover{background:rgba(16,185,129,.2)}
+#sfChatProviderSel{max-width:130px}
+@media (max-width:767px){#geminiChatFabV092{bottom:84px !important}}
+</style>
+<script>
+(function(){
+  var NAMES = { gemini:'Gemini', openai:'OpenAI', groq:'Groq', deepseek:'DeepSeek', claude:'Claude' };
+  var LS = 'studyforge_chat_provider';
+  var dotsTimer = null, busy = false;
+
+  function avail(){
+    var a = [];
+    try{ if (typeof apiKey !== 'undefined' && apiKey) a.push('gemini'); }catch(e){}
+    try{ if (typeof openAiKey !== 'undefined' && openAiKey) a.push('openai'); }catch(e){}
+    try{ if (typeof groqKey !== 'undefined' && groqKey) a.push('groq'); }catch(e){}
+    try{ if (typeof deepseekKey !== 'undefined' && deepseekKey) a.push('deepseek'); }catch(e){}
+    try{ if (typeof claudeKey !== 'undefined' && claudeKey) a.push('claude'); }catch(e){}
+    return a;
+  }
+  function current(){
+    var v = 'auto'; try{ v = localStorage.getItem(LS) || 'auto'; }catch(e){}
+    return (v === 'auto' || avail().indexOf(v) >= 0) ? v : 'auto';
+  }
+  function setCurrent(v){ try{ localStorage.setItem(LS, v); }catch(e){} var s = document.getElementById('sfChatProviderSel'); if (s) s.value = v; }
+
+  // ---- text cleanup: no ** / # / ` symbols, formulas kept for KaTeX ----
+  function fmt(t){
+    var keep = [];
+    t = String(t == null ? '' : t);
+    t = t.replace(/\n*(\$\$[\s\S]+?\$\$|\\\[[\s\S]+?\\\])\n*/g, function(m, g){ keep.push(g); return '\n\u0000' + (keep.length - 1) + '\u0000\n'; });
+    t = t.replace(/\\\([\s\S]+?\\\)|\$[^$\n]+?\$/g, function(m){ keep.push(m); return '\u0000' + (keep.length - 1) + '\u0000'; });
+    t = t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    t = t.replace(/^\s{0,3}#{1,6}\s+(.+)$/gm, '<b>$1</b>')
+         .replace(/\*\*\*(.+?)\*\*\*/g, '<b>$1</b>')
+         .replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')
+         .replace(/__(.+?)__/g, '<b>$1</b>')
+         .replace(/^[ \t]*[-*+][ \t]+/gm, '• ')
+         .replace(/(^|[\s(])\*(?!\s)([^*\n]+?)\*(?=[\s).,!?:;]|$)/g, '$1<i>$2</i>')
+         .replace(/`{1,3}([^`]*)`{1,3}/g, '$1')
+         .replace(/\*\*/g, '')
+         .replace(/\n{3,}/g, '\n\n').trim();
+    t = t.replace(/\u0000(\d+)\u0000/g, function(m, i){ return String(keep[+i]).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); });
+    return t;
+  }
+
+  function bubbleHtml(m){
+    var user = m.role === 'user';
+    var inner;
+    if (m.pending) inner = '<span class="sf-typing-dots">.</span>';
+    else if (user) inner = String(m.text).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    else inner = fmt(m.text) + (m.actions && m.actions.length
+      ? '<div class="sfc-act">' + m.actions.map(function(p){ return '<button data-sfc-retry="' + p + '">Try with ' + NAMES[p] + '</button>'; }).join('') + '</div>' : '');
+    return '<div class="' + (user ? 'text-right' : '') + '"><span class="inline-block px-3 py-2 rounded-xl ' +
+      (user ? 'bg-brand-500 text-white' : 'bg-slate-100 dark:bg-slate-800') + ' whitespace-pre-wrap text-left" style="max-width:92%">' + inner + '</span></div>';
+  }
+
+  window.renderGeminiChatV092 = function(){
+    var box = document.getElementById('geminiChatMessagesV092'); if (!box) return;
+    box.innerHTML = (window._sfChatHistoryV092 || []).map(bubbleHtml).join('');
+    box.scrollTop = box.scrollHeight;
+  };
+
+  function startDots(){
+    stopDots(); var n = 0;
+    dotsTimer = setInterval(function(){
+      n = (n % 3) + 1; var s = new Array(n + 1).join('.');
+      document.querySelectorAll('.sf-typing-dots').forEach(function(el){ el.textContent = s; });
+    }, 380);
+  }
+  function stopDots(){ if (dotsTimer){ clearInterval(dotsTimer); dotsTimer = null; } }
+
+  async function ask(provider, prompt){
+    if (provider === 'auto') return await callGeminiApi(prompt);
+    return await callGeminiApi(prompt, null, null, { only: provider, maxAttempts: 1 });
+  }
+
+  function friendly(provider, e){
+    var m = String((e && e.message) || e || ''), nm = provider === 'auto' ? 'The AI' : NAMES[provider];
+    if (/429|quota|exhaust|rate.?limit|credit|billing/i.test(m)) return '⚠️ ' + nm + ' is out of quota or rate-limited right now.';
+    if (/401|403|api key|permission|invalid/i.test(m)) return '⚠️ ' + nm + ' key was rejected. Check the key in Settings.';
+    if (/timed out/i.test(m)) return '⚠️ ' + nm + ' took too long to answer.';
+    return '⚠️ ' + nm + ' failed: ' + m.slice(0, 160);
+  }
+
+  async function send(retryText){
+    if (busy) return;
+    var inp = document.getElementById('geminiChatInputV092'), hist = window._sfChatHistoryV092, text;
+    if (retryText){ text = retryText; }
+    else {
+      var now = Date.now();
+      if (now - window._sfChatLastSentV092 < 8000){ alert('Please wait 8 seconds between messages.'); return; }
+      text = (inp && inp.value || '').trim(); if (!text) return;
+      window._sfChatLastSentV092 = now; hist.push({ role: 'user', text: text }); if (inp) inp.value = '';
+    }
+    var provider = current();
+    if (provider !== 'auto' && avail().indexOf(provider) < 0) provider = 'auto';
+    var pend = { role: 'ai', text: '', pending: true }; hist.push(pend);
+    busy = true; startDots(); window.renderGeminiChatV092();
+
+    var rules = "You are StudyForge Chat, a friendly study helper. You can talk about the student's study materials and about anything related to studying or learning: explaining topics, formulas, examples, summaries, study tips, homework help, and how to remember things. If the student's message is clearly not about studying or learning, politely say you can only help with studying and their materials. If the student is in the middle of a quiz question, give a hint, NOT the letter of the answer. Reply in the same language the student writes in, and do not translate their materials. If the materials are empty or do not cover the question, answer from general knowledge. Write plain text: do not use markdown symbols such as ** or # or backticks; use short lines and write formulas in LaTeX between $ signs (or $$ for a standalone formula).";
+    var matText = (typeof materials !== 'undefined' ? materials.map(function(m){ return (m.content || '').slice(0, 4000); }).join('\n\n').slice(0, 12000) : '');
+    var curQ = (document.getElementById('cardQuestionText') || document.getElementById('quizQuestionText') || {}).textContent || '';
+    try {
+      if (provider !== 'auto' && avail().indexOf(provider) < 0) throw new Error('No key saved for ' + NAMES[provider]);
+      var r = await ask(provider, rules + '\nMaterials (may be empty):\n' + matText + '\nCurrent question on screen (may be empty):\n' + curQ + '\nStudent: ' + text);
+      pend.pending = false; pend.text = (r && r.text) || 'No reply.';
+    } catch(e){
+      pend.pending = false; pend.text = friendly(provider, e);
+      pend.actions = avail().filter(function(p){ return p !== provider; });
+      pend.retryText = text;
+      if (provider === 'auto') pend.text += '\nOpen “Switch AI” above to pick a different one.';
+    }
+    busy = false; if (!hist.some(function(m){ return m.pending; })) stopDots();
+    window.renderGeminiChatV092();
+  }
+  window.sendGeminiChatV092 = function(){ return send(); };
+
+  document.addEventListener('click', function(e){
+    var b = e.target.closest && e.target.closest('[data-sfc-retry]'); if (!b || busy) return;
+    var hist = window._sfChatHistoryV092, last = hist[hist.length - 1];
+    setCurrent(b.getAttribute('data-sfc-retry'));
+    if (last && last.role === 'ai' && last.retryText){ var t = last.retryText; hist.pop(); send(t); }
+  });
+
+  function enhance(){
+    var panel = document.getElementById('geminiChatPanelV092'); if (!panel) return;
+    var sel = document.getElementById('sfChatProviderSel');
+    if (!sel){
+      sel = document.createElement('select'); sel.id = 'sfChatProviderSel'; sel.title = 'Switch AI';
+      sel.className = 'text-[11px] rounded-lg border px-1 py-1 bg-white dark:bg-slate-900';
+      sel.onchange = function(){ setCurrent(sel.value); };
+      sel.addEventListener('mousedown', fillSel); sel.addEventListener('focus', fillSel);
+      var head = panel.firstElementChild, closeBtn = head && head.querySelector('button');
+      if (head && closeBtn) head.insertBefore(sel, closeBtn);
+    }
+    fillSel();
+    var inp = document.getElementById('geminiChatInputV092');
+    if (inp) inp.placeholder = 'Ask about your materials or studying...';
+    var note = panel.querySelector('p.text-slate-400'); if (note) note.textContent = 'Ask about your materials or anything you are studying. 8s cooldown.';
+    if (inp && !inp.dataset.sfEnter){ inp.dataset.sfEnter = '1'; inp.addEventListener('keydown', function(e){ if (e.key === 'Enter' && !e.shiftKey){ e.preventDefault(); send(); } }); }
+  }
+  function fillSel(){
+    var sel = document.getElementById('sfChatProviderSel'); if (!sel) return;
+    var cur = current(), opts = ['<option value="auto">🔀 Auto (switches if one fails)</option>'];
+    avail().forEach(function(p){ opts.push('<option value="' + p + '">' + NAMES[p] + '</option>'); });
+    var html = opts.join(''); if (sel.dataset.sig !== html){ sel.innerHTML = html; sel.dataset.sig = html; }
+    sel.value = cur;
+  }
+
+  // The chat button is available any time you are inside the app (not only during a game).
+  window.updateGeminiChatVisibilityV092 = function(tabId){
+    window._sfCurrentTabV092 = tabId || window._sfCurrentTabV092 || 'overview';
+    var app = document.getElementById('appContainer'), inApp = !!(app && !app.classList.contains('hidden'));
+    var fab = document.getElementById('geminiChatFabV092'); if (fab) fab.style.display = inApp ? 'block' : 'none';
+    if (!inApp){
+      var pn = document.getElementById('geminiChatPanelV092'); if (pn) pn.classList.add('hidden');
+      document.body.classList.remove('gemini-beside-open'); if (app) app.style.marginRight = '';
+    }
+    return inApp;
+  };
+  var _open = window.openGeminiChatV092;
+  window.openGeminiChatV092 = function(){
+    // the original open function refuses outside a running game / on other tabs; let it through here
+    var gs = window.isGameStartedV092, tab = window._sfCurrentTabV092, r;
+    window.isGameStartedV092 = function(){ return true; };
+    if (['decks','mindmap','notemaker','homework','quizzes','wordgame'].indexOf(tab) < 0) window._sfCurrentTabV092 = 'notemaker';
+    try { r = _open.apply(this, arguments); } finally { window.isGameStartedV092 = gs; window._sfCurrentTabV092 = tab; }
+    try{ enhance(); }catch(e){ console.warn(e); }
+    return r;
+  };
+  try{ window.updateGeminiChatVisibilityV092(window._sfCurrentTabV092); }catch(e){}
+})();
 </script>
 </body>
 
