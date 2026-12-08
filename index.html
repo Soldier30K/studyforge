@@ -6,6 +6,10 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.tailwindcss.com https://unpkg.com https://cdnjs.cloudflare.com https://cdn.sheetjs.com https://cdn.jsdelivr.net https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' data: https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; connect-src 'self' blob: data: https: http: https://generativelanguage.googleapis.com https://api.openai.com https://api.groq.com https://api.anthropic.com https://api.deepseek.com https://*.googleapis.com https://*.firebasedatabase.app wss://*.firebasedatabase.app https://*.firebaseio.com wss://*.firebaseio.com https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://cdnjs.cloudflare.com; frame-src https://*.firebaseapp.com https://accounts.google.com https://apis.google.com; worker-src 'self' blob: https://cdnjs.cloudflare.com; object-src 'none'; base-uri 'none'; form-action 'self'">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=5.0, user-scalable=yes">
     <title>StudyForge</title>
+    <meta name="description" content="Gamified Study">
+    <meta property="og:title" content="StudyForge">
+    <meta property="og:description" content="Gamified Study">
+    <meta name="twitter:description" content="Gamified Study">
     <link rel="icon" type="image/png" href="assets/images/StudyForge_Icon.png">
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com/3.4.17"></script>
@@ -509,6 +513,12 @@
             <button onclick="switchTabMobile('quests')" class="w-full px-4 py-3 rounded-xl font-semibold text-xs transition-all text-slate-600 dark:text-slate-300 hover:bg-white/40 dark:hover:bg-slate-800/40 flex items-center space-x-3">
                 <i class="fa-solid fa-flag-checkered w-5 text-center text-sm"></i><span>Quest & Mission</span>
             </button>
+            <button onclick="switchTabMobile('code')" class="w-full px-4 py-3 rounded-xl font-semibold text-xs transition-all text-slate-600 dark:text-slate-300 hover:bg-white/40 dark:hover:bg-slate-800/40 flex items-center space-x-3">
+                <i class="fa-solid fa-code w-5 text-center text-sm"></i><span>Code Practice</span>
+            </button>
+            <button onclick="switchTabMobile('code-exam')" class="w-full px-4 py-3 rounded-xl font-semibold text-xs transition-all text-slate-600 dark:text-slate-300 hover:bg-white/40 dark:hover:bg-slate-800/40 flex items-center space-x-3">
+                <i class="fa-solid fa-laptop-code w-5 text-center text-sm"></i><span>Code Exam</span>
+            </button>
 
             <div class="border-t border-slate-200 dark:border-slate-800 my-2"></div>
             <div class="text-[10px] font-bold text-slate-400 uppercase tracking-widest px-1">Rewards & Personal</div>
@@ -628,7 +638,13 @@
                     <i class="fa-solid fa-flag-checkered w-5 text-center text-sm"></i><span>Quest & Mission</span>
                     <span id="questBadge" class="hidden absolute right-3 top-2 w-2 h-2 bg-red-500 rounded-full"></span>
                 </button>
-
+                <button onclick="switchTab('code')" id="sidebar-code" class="w-full px-4 py-3 rounded-xl font-semibold text-xs transition-all text-slate-600 dark:text-slate-300 hover:bg-white/40 dark:hover:bg-slate-800/40 flex items-center space-x-3">
+                    <i class="fa-solid fa-code w-5 text-center text-sm"></i><span>Code Practice</span>
+                </button>
+                <button onclick="switchTab('code-exam')" id="sidebar-code-exam" class="w-full px-4 py-3 rounded-xl font-semibold text-xs transition-all text-slate-600 dark:text-slate-300 hover:bg-white/40 dark:hover:bg-slate-800/40 flex items-center space-x-3">
+                    <i class="fa-solid fa-laptop-code w-5 text-center text-sm"></i><span>Code Exam</span>
+                </button>
+                
                 <div class="border-t border-slate-200 dark:border-slate-800 my-3"></div>
                 <div class="text-[10px] font-bold text-slate-400 uppercase tracking-widest px-3 mb-1">Rewards & Personal</div>
 
@@ -745,9 +761,10 @@
                         </label>
 
                         <div class="p-4 rounded-3xl border-2 border-dashed border-slate-300 dark:border-slate-700 flex flex-col gap-2">
-                          <label class="block text-xs font-semibold text-slate-400">Or describe the material / topic</label>
-                          <textarea id="manualMaterialTextV118" rows="4" placeholder="Type what you want to study if you have no file or transcript..." class="w-full flex-1 min-h-[96px] px-3 py-2 rounded-xl border text-xs bg-white dark:bg-slate-900"></textarea>
-                          <button onclick="saveManualTextAsMaterialV118()" class="w-full py-2 bg-brand-500 hover:bg-brand-600 text-white text-xs font-bold rounded-xl">Save Description as Material</button>
+                          <label class="block text-xs font-semibold text-slate-400">Or describe the topic / paste your own text</label>
+                          <textarea id="manualMaterialTextV118" rows="4" placeholder="Describe a topic (e.g. &quot;Photosynthesis for grade 10 biology&quot;) and let the AI write the material, or paste text you already have and use it as it is." class="w-full flex-1 min-h-[96px] px-3 py-2 rounded-xl border text-xs bg-white dark:bg-slate-900"></textarea>
+                          <button id="manualMaterialBtnV118" onclick="saveManualTextAsMaterialV118()" class="w-full py-2 bg-brand-500 hover:bg-brand-600 text-white text-xs font-bold rounded-xl">Generate Material from Description</button>
+                          <button onclick="saveManualTextAsIsV131()" class="w-full py-2 bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-xs font-bold rounded-xl">Use the current description</button>
                           <p id="manualMaterialStatusV118" class="text-[11px] text-slate-400"></p>
                         </div>
                         </div>
@@ -1295,6 +1312,182 @@
                 </div>
 
                 
+                <!-- TAB: CODE PRACTICE (V1.31) -->
+                <div id="content-code" class="hidden space-y-6">
+                    <div class="glass-panel p-6 sm:p-8 rounded-3xl shadow-xl space-y-5">
+                        <div>
+                            <h3 class="text-lg font-bold">Code Practice</h3>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">The AI gives you a coding task. Write your solution, run it, then let the AI check it.</p>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-4 gap-2">
+                            <select id="codeLang" aria-label="Language" class="px-3 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-semibold">
+                                <option value="python">Python</option><option value="javascript">JavaScript</option>
+                            </select>
+                            <select id="codeLevel" aria-label="Difficulty" class="px-3 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-semibold">
+                                <option>Beginner</option><option>Intermediate</option><option>Advanced</option>
+                            </select>
+                            <input id="codeTopic" aria-label="Topic" placeholder="Topic (optional), e.g. loops" class="px-3 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs">
+                            <button id="codeNewBtn" onclick="sfCodeNewTaskV131()" class="py-2.5 bg-brand-500 hover:bg-brand-600 text-white font-bold rounded-xl text-xs"><i class="fa-solid fa-wand-magic-sparkles mr-1"></i>New Task</button>
+                        </div>
+                        <div id="codeTaskBox" class="hidden rounded-2xl border border-brand-500/30 p-4 space-y-2">
+                            <h4 id="codeTaskTitle" class="font-bold text-sm"></h4>
+                            <p id="codeTaskText" class="text-sm whitespace-pre-wrap"></p>
+                            <div class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Expected output</div>
+                            <pre id="codeTaskExample" class="text-xs font-mono p-3 rounded-xl bg-slate-100 dark:bg-slate-900 overflow-x-auto whitespace-pre-wrap"></pre>
+                            <ul id="codeHints" class="text-xs text-amber-600 dark:text-amber-400 space-y-1"></ul>
+                        </div>
+                        <div class="rounded-2xl border border-slate-800 overflow-hidden bg-slate-950">
+                            <div id="codeEditorMonaco" class="hidden w-full" style="height:360px" aria-label="Monaco code editor"></div>
+                            <textarea id="codeEditorFallback" spellcheck="false" autocomplete="off" aria-label="Code editor" placeholder="Press New Task to get an exercise, or just write code here." class="w-full h-72 p-4 bg-slate-950 text-slate-100 font-mono text-sm leading-relaxed resize-y outline-none" style="tab-size:4"></textarea>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <button onclick="sfCodeRunV131()" class="px-4 py-2.5 bg-emerald-500 hover:bg-emerald-600 text-white font-bold rounded-xl text-xs"><i class="fa-solid fa-play mr-1"></i>Run</button>
+                            <button id="codeCheckBtn" onclick="sfCodeCheckV131()" class="px-4 py-2.5 bg-brand-500 hover:bg-brand-600 text-white font-bold rounded-xl text-xs"><i class="fa-solid fa-circle-check mr-1"></i>Check with AI</button>
+                            <button onclick="sfCodeHintV131()" class="px-4 py-2.5 bg-slate-200 dark:bg-slate-800 font-bold rounded-xl text-xs"><i class="fa-solid fa-lightbulb mr-1"></i>Hint</button>
+                            <button onclick="sfCodeResetV131()" class="px-4 py-2.5 bg-slate-200 dark:bg-slate-800 font-bold rounded-xl text-xs"><i class="fa-solid fa-rotate-left mr-1"></i>Reset Code</button>
+                        </div>
+                        <div class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Output</div>
+                        <pre id="codeOutput" class="text-xs font-mono p-3 rounded-xl bg-slate-100 dark:bg-slate-900 min-h-[3rem] max-h-64 overflow-auto whitespace-pre-wrap"></pre>
+                        <div id="codeFeedback" class="hidden rounded-2xl p-4 text-sm space-y-1 border"></div>
+                    </div>
+                </div>
+
+                <!-- TAB: CODE EXAM MAKER -->
+                <div id="content-code-exam" class="hidden space-y-6">
+                    <div class="glass-panel p-6 sm:p-8 rounded-3xl shadow-xl space-y-6">
+                        <div>
+                            <h3 class="text-lg font-bold"><i class="fa-solid fa-laptop-code text-brand-500 mr-2"></i>Code Exam Maker</h3>
+                            <p class="text-xs text-slate-400">Take a comprehensive coding exam with multiple questions generated by AI from your materials.</p>
+                        </div>
+
+                        <!-- Exam Setup -->
+                        <div id="codeExamSetupView" class="space-y-6">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                                <div class="space-y-2">
+                                    <label class="block text-xs font-semibold text-slate-400">Language</label>
+                                    <select id="codeExamLang" class="w-full px-3 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-semibold">
+                                        <option value="python" selected>Python</option>
+                                        <option value="javascript">JavaScript</option>
+                                    </select>
+                                </div>
+                                <div class="space-y-2">
+                                    <label class="block text-xs font-semibold text-slate-400">Number of Questions</label>
+                                    <select id="codeExamCount" class="w-full px-3 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-semibold">
+                                        <option value="5">5 Questions</option>
+                                        <option value="10" selected>10 Questions</option>
+                                        <option value="15">15 Questions</option>
+                                    </select>
+                                </div>
+                                <div class="space-y-2">
+                                    <label class="block text-xs font-semibold text-slate-400">Difficulty Level</label>
+                                    <select id="codeExamLevel" class="w-full px-3 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-semibold">
+                                        <option value="beginner">Beginner</option>
+                                        <option value="intermediate" selected>Intermediate</option>
+                                        <option value="advanced">Advanced</option>
+                                    </select>
+                                </div>
+                                <div class="space-y-2">
+                                    <label class="block text-xs font-semibold text-slate-400">Time Limit</label>
+                                    <select id="codeExamTime" class="w-full px-3 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-semibold">
+                                        <option value="30">30 Minutes</option>
+                                        <option value="60" selected>60 Minutes</option>
+                                        <option value="90">90 Minutes</option>
+                                        <option value="0">No Time Limit</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="p-4 rounded-2xl bg-slate-100/50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-800">
+                                <p class="text-[11px] text-slate-500">The exam will generate coding questions from your uploaded materials. Each question will have a task description, expected output, and you'll need to write code to solve it.</p>
+                            </div>
+
+                            <button onclick="startCodeExam()" class="w-full py-3.5 bg-brand-500 hover:bg-brand-600 text-white font-bold rounded-2xl text-xs shadow-lg shadow-brand-500/20 transition-all flex items-center justify-center space-x-2">
+                                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                                <span>Start Code Exam</span>
+                            </button>
+                        </div>
+
+                        <!-- Exam Loading -->
+                        <div id="codeExamLoadingView" class="hidden space-y-4 py-8 text-center">
+                            <div class="animate-spin w-10 h-10 border-4 border-brand-500 border-t-transparent rounded-full mx-auto"></div>
+                            <p id="codeExamLoadingText" class="text-xs font-semibold text-slate-400">Generating coding exam questions...</p>
+                            <div class="w-full h-3 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+                                <div id="codeExamProgressBar" class="h-full bg-brand-500 transition-all duration-300 rounded-full" style="width: 0%"></div>
+                            </div>
+                            <p id="codeExamProgressPercent" class="text-sm font-black text-brand-500">0%</p>
+                        </div>
+
+                        <!-- Exam Interface -->
+                        <div id="codeExamPlayView" class="hidden space-y-4">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <div class="flex items-center gap-2">
+                                    <button onclick="toggleCodeExamNav()" class="px-3 py-1.5 glass-panel font-bold rounded-xl text-xs">Questions</button>
+                                    <button onclick="openCodeExamResignModal()" title="Resign exam and see your score" class="px-3 py-1.5 bg-red-500/10 text-red-500 hover:bg-red-500/20 font-bold rounded-xl text-xs">🏳 Resign</button>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <span id="codeExamProgressLabel" class="text-xs font-semibold text-brand-500">Question 1 of 10</span>
+                                    <span id="codeExamTimerDisplay" class="hidden text-xs font-bold text-red-500">60:00</span>
+                                    <button onclick="changeCodeExamFontSize(1)" class="px-2 py-1 glass-panel font-bold rounded-lg text-xs" title="Increase text size">+A</button>
+                                    <button onclick="changeCodeExamFontSize(-1)" class="px-2 py-1 glass-panel font-bold rounded-lg text-xs" title="Decrease text size">-A</button>
+                                </div>
+                            </div>
+
+                            <!-- Navigation Grid -->
+                            <div id="codeExamNavPanel" class="hidden glass-panel p-4 rounded-2xl">
+                                <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-2">Jump to question</p>
+                                <div id="codeExamNavGrid" class="flex flex-wrap gap-1.5"></div>
+                            </div>
+
+                            <!-- Question Container -->
+                            <div id="codeExamQuestionContainer" class="glass-panel p-6 rounded-3xl space-y-4 min-h-[400px]">
+                                <!-- Dynamic content will be inserted here -->
+                            </div>
+
+                            <!-- Navigation Buttons -->
+                            <div class="flex items-center justify-between gap-2 pt-2">
+                                <button onclick="prevCodeExamQuestion()" class="px-4 py-2.5 bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 font-bold rounded-xl text-xs">Previous</button>
+                                <button id="codeExamNextBtn" onclick="nextCodeExamQuestion()" class="px-4 py-2.5 bg-brand-500 hover:bg-brand-600 text-white font-bold rounded-xl text-xs">Next</button>
+                                <button id="codeExamFinishBtn" onclick="finishCodeExam()" class="hidden w-full py-3 bg-emerald-500 hover:bg-emerald-600 text-white font-bold rounded-xl text-xs">Finish Exam</button>
+                            </div>
+                        </div>
+
+                        <!-- Exam Result -->
+                        <div id="codeExamResultView" class="hidden space-y-4 py-4 text-center">
+                            <div class="w-16 h-16 bg-brand-500/20 text-brand-500 rounded-3xl mx-auto flex items-center justify-center text-2xl">
+                                <i class="fa-solid fa-trophy"></i>
+                            </div>
+                            <h3 id="codeExamResultTitle" class="text-xl font-bold">Exam Complete!</h3>
+                            <div class="space-y-1">
+                                <p id="codeExamScorePercent" class="text-2xl font-black text-brand-500">0%</p>
+                            </div>
+                            <p id="codeExamScoreDetail" class="text-xs text-slate-400"></p>
+                            <p id="codeExamXpEarned" class="text-xs font-semibold text-amber-500">+0 Coins & +0 XP Earned</p>
+                            <div class="flex flex-col sm:flex-row gap-2 justify-center mt-4">
+                                <button onclick="reviewCodeExamAnswers()" class="px-6 py-2.5 bg-brand-500 hover:bg-brand-600 text-white font-bold rounded-xl text-xs transition-all">
+                                    <i class="fa-solid fa-list-check mr-1"></i> Review Answers
+                                </button>
+                                <button onclick="resetCodeExam()" class="px-6 py-2.5 bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 font-bold rounded-xl text-xs transition-all">
+                                    <i class="fa-solid fa-rotate-right mr-1"></i> Take Another Exam
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Exam Review -->
+                        <div id="codeExamReviewView" class="hidden space-y-4">
+                            <div class="flex items-center justify-between gap-2 flex-wrap">
+                                <h3 class="text-lg font-bold">Review Answers</h3>
+                                <div class="flex gap-1.5">
+                                    <button id="codeExamReviewFilterAll" onclick="renderCodeExamReview('all')" class="px-3 py-1.5 rounded-lg text-[11px] font-bold border border-slate-300 dark:border-slate-600">All</button>
+                                    <button id="codeExamReviewFilterWrong" onclick="renderCodeExamReview('wrong')" class="px-3 py-1.5 rounded-lg text-[11px] font-bold border border-slate-300 dark:border-slate-600">Wrong only</button>
+                                </div>
+                            </div>
+                            <p id="codeExamReviewSummary" class="text-xs text-slate-400"></p>
+                            <div id="codeExamReviewList" class="space-y-4"></div>
+                            <button onclick="closeCodeExamReview()" class="w-full py-3 bg-brand-500 hover:bg-brand-600 text-white font-bold rounded-xl text-xs">Back to Results</button>
+                        </div>
+                    </div>
+                </div>
+
                 <!-- TAB: QUEST & MISSION -->
                 <div id="content-quests" class="hidden space-y-6">
                     <div class="glass-panel p-6 sm:p-8 rounded-3xl shadow-xl space-y-6">
@@ -1710,6 +1903,10 @@
                                 <button onclick="downloadAccountData()" class="w-full py-2.5 bg-brand-500 hover:bg-brand-600 text-white font-bold rounded-xl text-xs transition-all shadow-md flex items-center justify-center space-x-2">
                                     <i class="fa-solid fa-download"></i>
                                     <span>Download Data</span>
+                                </button>
+                                <button onclick="sfResetAnalyticsV131()" class="w-full py-2.5 bg-red-500/10 hover:bg-red-500/20 text-red-500 border border-red-500/40 font-bold rounded-xl text-xs transition-all flex items-center justify-center space-x-2">
+                                    <i class="fa-solid fa-chart-column"></i>
+                                    <span>Reset Study Analytics</span>
                                 </button>
                             </div>
                         </div>
@@ -2712,6 +2909,7 @@ window.onload = async function() {
                 if (moon) moon.classList.remove('hidden');
             }
             localStorage.setItem('studyforge_theme', theme);
+            try { if (window.monaco && window.monaco.editor) window.monaco.editor.setTheme(theme === 'dark' ? 'vs-dark' : 'vs'); } catch (e) {}
         }
 
         
@@ -3610,7 +3808,7 @@ function updateCustomAudioShopUI() {
             }
             hideFnfBanner();
 
-            ['overview', 'upload', 'homework', 'decks', 'quizzes', 'wordgame', 'notemaker', 'mindmap', 'exam', 'quests', 'socials', 'shop', 'profile', 'leaderboard', 'report', 'guide'].forEach(t => {
+            ['overview', 'upload', 'homework', 'decks', 'quizzes', 'wordgame', 'notemaker', 'mindmap', 'exam', 'quests', 'code', 'code-exam', 'socials', 'shop', 'profile', 'leaderboard', 'report', 'guide'].forEach(t => {
                 const btn = document.getElementById(`sidebar-${t}`);
                 const content = document.getElementById(`content-${t}`);
                 if (t === tabId) {
@@ -3632,6 +3830,17 @@ function updateCustomAudioShopUI() {
                     }
                 }
             });
+
+            // Initialize/relayout embedded Monaco editors only when their coding screens are opened.
+            if (tabId === 'code' && typeof window.sfInitCodePracticeMonacoV1 === 'function') {
+                try { window.sfInitCodePracticeMonacoV1(); } catch (e) { console.warn('Practice editor init failed', e); }
+            }
+            if (tabId === 'code' || tabId === 'code-exam') {
+                setTimeout(() => {
+                    try { if (window.sfCodePracticeEditorV1) window.sfCodePracticeEditorV1.layout(); } catch (e) {}
+                    try { if (window._sfCodeExam && window._sfCodeExam.editor) window._sfCodeExam.editor.layout(); } catch (e) {}
+                }, 80);
+            }
 
             // V0.92 fix: track current tab for Gemini Chat FAB and related logic
             window._sfCurrentTabV092 = tabId;
@@ -7940,12 +8149,96 @@ window.addEventListener('beforeunload', function(e){
 });
 function startAutoSaveV092(){ if(_sfAutoSaveTimer) clearInterval(_sfAutoSaveTimer); _sfAutoSaveTimer=setInterval(()=>{ autoSaveV092(); }, 30000); }
 try{ if(document.readyState==='loading'){ document.addEventListener('DOMContentLoaded', startAutoSaveV092); } else { startAutoSaveV092(); } }catch(e){}
-async function syncBeforeCloseV092(){ try{ if(typeof saveAccountData==='function'){ const p=saveAccountData(); if(p&&p.catch) p.catch(()=>{}); } }catch(e){} try{ const auth=window._sfAuth; if(auth?.currentUser){ const uid=auth.currentUser.uid; const localStorageData={}; try{ for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); if(k && k.startsWith('studyforge_') && !sfIsSecretKeyV117(k)) localStorageData[k]=localStorage.getItem(k); } }catch(e){} const payload={profile:sfPublicProfileV117(typeof userProfile!=='undefined'?userProfile:{}), materials:(typeof materials!=='undefined'?materials:[]), decks:(typeof decks!=='undefined'?decks:[]), localStorageData, gmail:(localStorage.getItem('studyforge_local_gmail')||''), settings:{username: currentUser}, apiVault:(window.sfGetVaultBlobV117?window.sfGetVaultBlobV117():null), lastUpdated:Date.now()}; try{ payload.checksum=await computeChecksumV092(payload); }catch(e){} try{ sfKeepaliveSaveV117(uid, payload); }catch(e){} } }catch(e){} }
+async function syncBeforeCloseV092(){ try{ if(typeof saveAccountData==='function'){ const p=saveAccountData(); if(p&&p.catch) p.catch(()=>{}); } }catch(e){} try{ const auth=window._sfAuth; if(auth?.currentUser && !window._sfProgressChoicePendingV131){ const uid=auth.currentUser.uid; const localStorageData={}; try{ for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); if(k && k.startsWith('studyforge_') && !sfIsSecretKeyV117(k)) localStorageData[k]=localStorage.getItem(k); } }catch(e){} const payload={profile:sfPublicProfileV117(typeof userProfile!=='undefined'?userProfile:{}), materials:(typeof materials!=='undefined'?materials:[]), decks:(typeof decks!=='undefined'?decks:[]), localStorageData, gmail:(localStorage.getItem('studyforge_local_gmail')||''), settings:{username: currentUser}, apiVault:(window.sfGetVaultBlobV117?window.sfGetVaultBlobV117():null), lastUpdated:Date.now()}; try{ payload.checksum=await computeChecksumV092(payload); }catch(e){} try{ sfKeepaliveSaveV117(uid, payload); }catch(e){} } }catch(e){} }
 window.addEventListener('beforeunload', function(){ try{ showAutoSaveIndicatorV092(); setTimeout(function(){ try{ hideAutoSaveIndicatorV092(); }catch(e){} }, 1200); }catch(e){} syncBeforeCloseV092(); });
 window.addEventListener('pagehide', function(){ syncBeforeCloseV092(); });
 document.addEventListener('visibilitychange', function(){ if(document.visibilityState==='hidden') syncBeforeCloseV092(); });
 setInterval(()=>{ try{ updateGeminiChatVisibilityV092(window._sfCurrentTabV092||'overview'); }catch(e){} }, 2000);
-async function saveUserToServerV092(){ try{ if(window._sfNameBlockedV118) return false; const db=window._sfDB; const auth=window._sfAuth; if(!db||!auth?.currentUser) return false; const uid=auth.currentUser.uid; const {set, ref}=await import("https://www.gstatic.com/firebasejs/13.2.0/firebase-database.js"); const localStorageData={}; try{ for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); if(k && k.startsWith('studyforge_') && !sfIsSecretKeyV117(k)) localStorageData[k]=localStorage.getItem(k); } }catch(e){} const payload={profile:sfPublicProfileV117(userProfile||{}), materials:(typeof materials!=='undefined'?materials:[]), decks:(typeof decks!=='undefined'?decks:[]), localStorageData, gmail:(localStorage.getItem('studyforge_local_gmail')||'')||(userProfile?.googleEmail||''), settings:{username: currentUser}, apiVault:(window.sfGetVaultBlobV117?window.sfGetVaultBlobV117():null), lastUpdated:Date.now()}; try{ payload.checksum=await computeChecksumV092(payload); }catch(e){} await set(ref(db, "users/"+uid), payload); return true; }catch(e){ return false; } }
+async function saveUserToServerV092(){ try{ if(window._sfNameBlockedV118) return false; if(window._sfProgressChoicePendingV131) return false; const db=window._sfDB; const auth=window._sfAuth; if(!db||!auth?.currentUser) return false; const uid=auth.currentUser.uid; const {set, ref}=await import("https://www.gstatic.com/firebasejs/13.2.0/firebase-database.js"); const localStorageData={}; try{ for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); if(k && k.startsWith('studyforge_') && !sfIsSecretKeyV117(k)) localStorageData[k]=localStorage.getItem(k); } }catch(e){} const payload={profile:sfPublicProfileV117(userProfile||{}), materials:(typeof materials!=='undefined'?materials:[]), decks:(typeof decks!=='undefined'?decks:[]), localStorageData, gmail:(localStorage.getItem('studyforge_local_gmail')||'')||(userProfile?.googleEmail||''), settings:{username: currentUser}, apiVault:(window.sfGetVaultBlobV117?window.sfGetVaultBlobV117():null), lastUpdated:Date.now()}; try{ payload.checksum=await computeChecksumV092(payload); }catch(e){} await set(ref(db, "users/"+uid), payload); return true; }catch(e){ return false; } }
+/* ===== V1.31 progress choice + analytics reset ===== */
+/* Device id: not prefixed "studyforge_", so it is never copied into the cloud backup or onto another device. */
+function sfDeviceIdV131(){
+  try{
+    let id = localStorage.getItem('sf_device_id');
+    if(!id){ id = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : (Date.now().toString(36) + Math.random().toString(36).slice(2)); localStorage.setItem('sf_device_id', id); }
+    return id;
+  }catch(e){ return 'unknown'; }
+}
+window.sfDeviceIdV131 = sfDeviceIdV131;
+function sfProgressSummaryV131(pr){
+  const lt = (pr && pr.lifetime) || {};
+  let n = lt.count || 0, tot = lt.totalScore || 0;
+  if(!n){ Object.values((pr && pr.subjectStats) || {}).forEach(x => { n += (x && x.count) || 0; tot += (x && x.totalScore) || 0; }); }
+  const avg = n ? Math.round(tot / n) : 0;
+  const ts = pr && pr.statsUpdatedAt;
+  const when = ts ? new Date(ts).toLocaleString() : 'unknown date';
+  return n + ' recorded score' + (n === 1 ? '' : 's') + ' · average ' + avg + '% · last updated ' + when;
+}
+/* Resolves 'cloud' or 'local'. The user must pick one and confirm a reminder; the dialog cannot be dismissed without a choice. */
+function sfAskProgressChoiceV131(localPr, cloudPr){
+  return new Promise(function(resolve){
+    const wrap = document.createElement('div');
+    wrap.id = 'sfProgressChoiceV131';
+    wrap.className = 'fixed inset-0 z-[99999] flex items-center justify-center p-4 bg-black/70';
+    wrap.innerHTML =
+      '<div class="w-full max-w-lg rounded-2xl bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 border border-slate-200 dark:border-slate-700 shadow-2xl p-5 space-y-4 max-h-[90vh] overflow-y-auto">' +
+        '<div><h3 class="font-extrabold text-lg">Choose which study progress to keep</h3>' +
+        '<p class="text-sm text-slate-500 dark:text-slate-400 mt-1">This Google account already has study progress saved in the cloud, and it is different from the progress on this device. They cannot be combined, so only one can be kept.</p></div>' +
+        '<div class="rounded-xl border border-slate-200 dark:border-slate-700 p-4 space-y-2">' +
+          '<div class="font-bold text-sm">☁️ Cloud progress (already saved on this account)</div>' +
+          '<div class="text-xs text-slate-500 dark:text-slate-400" data-sf="cloud"></div>' +
+          '<div class="text-xs text-amber-600 dark:text-amber-400">⚠️ This device\u2019s progress will be replaced and permanently deleted.</div>' +
+          '<button type="button" data-pick="cloud" class="w-full py-2.5 bg-brand-500 hover:bg-brand-600 text-white font-bold rounded-xl text-xs">Use cloud progress</button>' +
+        '</div>' +
+        '<div class="rounded-xl border border-slate-200 dark:border-slate-700 p-4 space-y-2">' +
+          '<div class="font-bold text-sm">💻 This device\u2019s progress</div>' +
+          '<div class="text-xs text-slate-500 dark:text-slate-400" data-sf="local"></div>' +
+          '<div class="text-xs text-amber-600 dark:text-amber-400">⚠️ The cloud copy will be overwritten. Progress saved there from another device will be permanently deleted.</div>' +
+          '<button type="button" data-pick="local" class="w-full py-2.5 bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 font-bold rounded-xl text-xs">Keep this device\u2019s progress</button>' +
+        '</div>' +
+        '<p class="text-[11px] text-slate-500 dark:text-slate-400">Only study analytics (subject scores, monthly comparison and lifetime average) are affected by this choice.</p>' +
+      '</div>';
+    wrap.querySelector('[data-sf="cloud"]').textContent = sfProgressSummaryV131(cloudPr);
+    wrap.querySelector('[data-sf="local"]').textContent = sfProgressSummaryV131(localPr);
+    wrap.addEventListener('click', function(ev){
+      const b = ev.target.closest('[data-pick]'); if(!b) return;
+      const pick = b.getAttribute('data-pick');
+      const msg = pick === 'local'
+        ? 'Reminder: keeping this device\u2019s progress OVERWRITES the cloud copy.\n\nAny progress saved there from your other device will be permanently deleted and cannot be recovered.\n\nContinue?'
+        : 'Reminder: using the cloud progress REPLACES the progress on this device.\n\nThis device\u2019s progress will be permanently deleted and cannot be recovered.\n\nContinue?';
+      if(!confirm(msg)) return;   // back to the choice
+      wrap.remove();
+      resolve(pick);
+    });
+    document.body.appendChild(wrap);
+  });
+}
+window.sfAskProgressChoiceV131 = sfAskProgressChoiceV131;
+/* Clears study analytics on this device and, when signed in with Google, in the cloud. XP, coins, decks and materials are not touched. */
+async function sfResetAnalyticsV131(){
+  if(typeof userProfile === 'undefined' || !userProfile){ alert('Please sign in first.'); return; }
+  const signedIn = !!(window._sfAuth && window._sfAuth.currentUser && window._sfDB);
+  if(!confirm('Reset your study analytics?\n\nThis permanently deletes your subject scores, the monthly comparison and your lifetime average.' + (signedIn ? ' It is removed from this device and from your Google cloud copy.' : '') + '\n\nYour XP, coins, decks and materials are NOT affected.')) return;
+  if(prompt('Type RESET in capital letters to confirm:') !== 'RESET'){ alert('Cancelled - nothing was reset.'); return; }
+  try{ if(typeof _sfCloudSyncTimer !== 'undefined') clearTimeout(_sfCloudSyncTimer); }catch(e){}
+  userProfile.subjectStats = {};
+  userProfile.lifetime = { totalScore: 0, count: 0, wins: 0 };
+  userProfile.quizHistoryRecords = [];
+  userProfile.activityRecords = [];
+  ['prevPeriod','prevPeriodAge','prevPeriodStart','prevPeriodEnd'].forEach(function(k){ delete userProfile[k]; });
+  userProfile.periodStart = Date.now();
+  userProfile.statsUpdatedAt = Date.now();
+  userProfile.statsDevice = sfDeviceIdV131();
+  userProfile.statsResetAt = Date.now();
+  try{ if(typeof saveAccountData === 'function') await saveAccountData(); }catch(e){}
+  let cloudOk = true;
+  if(signedIn){ try{ cloudOk = await saveUserToServerV092(); }catch(e){ cloudOk = false; } }
+  try{ if(typeof updateStats === 'function') updateStats(); }catch(e){}
+  try{ if(typeof renderSubjectBarChart === 'function') renderSubjectBarChart(); }catch(e){}
+  if(signedIn && !cloudOk) alert('Analytics were reset on this device, but the cloud copy could not be updated right now. It will be updated on the next save while you are online.');
+  else alert('Study analytics were reset.' + (signedIn ? ' Other devices signed in to this Google account will ask which progress to keep the next time they open.' : ''));
+}
+window.sfResetAnalyticsV131 = sfResetAnalyticsV131;
 async function applyCloudDataV092(val){
   if(!val) return false;
   try{ if(val.apiVault && val.apiVault.ct) localStorage.setItem('studyforge_vault', JSON.stringify(val.apiVault)); }catch(e){}
@@ -7959,13 +8252,24 @@ async function applyCloudDataV092(val){
          or stamped by a wrong clock) can never replace them. The cloud only fills in analytics when this device has none yet
          (fresh install / new device); otherwise the local copy is pushed up to the cloud right after. */
       const _sfHasAnalytics = function(pr){ try{ if(!pr) return false; if(pr.lifetime && pr.lifetime.count > 0) return true; if(Object.values(pr.subjectStats||{}).some(function(x){ return x && x.count > 0; })) return true; if(pr.prevPeriod && Object.keys(pr.prevPeriod).length) return true; return false; }catch(e){ return false; } };
-      const _sfKeepLocal = _sfHasAnalytics(userProfile);
+      /* V1.31: when this device AND the cloud both have progress, they differ, and the cloud copy was not written by this
+         device, the user chooses which one to keep (they cannot be combined). Cloud saves are paused until they choose. */
+      const _sfLocalHas = _sfHasAnalytics(userProfile), _sfCloudHas = _sfHasAnalytics(val.profile) || !!(val.profile && val.profile.statsResetAt);   // a reset on another device also counts
+      const _sfMyDev = sfDeviceIdV131(), _sfCloudDev = (val.profile && val.profile.statsDevice) || '';
+      const _sfSame = _sfCnt(userProfile) === _sfCnt(val.profile) && _sfLTs === _sfCTs;
+      let _sfKeepLocal = _sfLocalHas;
+      if (_sfLocalHas && _sfCloudHas && !_sfSame && _sfCloudDev !== _sfMyDev) {
+        window._sfProgressChoicePendingV131 = true;
+        try { _sfKeepLocal = (await sfAskProgressChoiceV131(userProfile, val.profile)) === 'local'; }
+        finally { window._sfProgressChoicePendingV131 = false; }
+      }
       try{ localStorage.setItem('sf_sync_debug', JSON.stringify({ at: new Date().toISOString(), localCount: _sfCnt(userProfile), cloudCount: _sfCnt(val.profile), localTs: _sfLTs, cloudTs: _sfCTs, keptLocal: _sfKeepLocal })); }catch(e){}
       const _sfLocalKeep = _sfKeepLocal ? { subjectStats: userProfile.subjectStats, prevPeriod: userProfile.prevPeriod, prevPeriodAge: userProfile.prevPeriodAge, prevPeriodStart: userProfile.prevPeriodStart, prevPeriodEnd: userProfile.prevPeriodEnd, lifetime: userProfile.lifetime, periodStart: userProfile.periodStart, statsUpdatedAt: userProfile.statsUpdatedAt } : null;
       const _sfTutDoneLocal = !!userProfile.tutorialDone;
       Object.assign(userProfile, sfPublicProfileV117(val.profile));
       if (_sfTutDoneLocal || userProfile.tutorialDone) { userProfile.tutorialDone = true; userProfile.tutorialPending = false; }
-      if (_sfLocalKeep) { Object.keys(_sfLocalKeep).forEach(k => { if (_sfLocalKeep[k] !== undefined) userProfile[k] = _sfLocalKeep[k]; }); try{ saveAccountData(); }catch(e){} try{ setTimeout(function(){ if(typeof saveUserToServerV092==='function') saveUserToServerV092(); }, 1500); }catch(e){} }
+      if (!_sfLocalKeep && _sfLocalHas) { try{ saveAccountData(); }catch(e){} }   // V1.31: cloud progress chosen, store it on this device
+      if (_sfLocalKeep) { Object.keys(_sfLocalKeep).forEach(k => { if (_sfLocalKeep[k] !== undefined) userProfile[k] = _sfLocalKeep[k]; }); userProfile.statsDevice = _sfMyDev; try{ saveAccountData(); }catch(e){} try{ setTimeout(function(){ if(typeof saveUserToServerV092==='function') saveUserToServerV092(); }, 1500); }catch(e){} }
      try{ const _cg = (userProfile && userProfile.gender) || ''; const _cge = document.getElementById('profileGender'); if(_cge && _cg) _cge.value = _cg; }catch(e){}
      try{ const _cb = (userProfile && userProfile.birthday) || ''; const _cbe = document.getElementById('profileBirthday'); if(_cbe && _cb) _cbe.value = _cb; }catch(e){}
     }
@@ -8889,6 +9193,506 @@ async function confirmEditProfile(){const nu=document.getElementById('editProfil
 
 
 <script>
+// ===== CODE EXAM MAKER (rewritten: uses the app's own AI chain, escapes HTML, real grading + rewards) =====
+function _ceEsc(v) { return (typeof sfEscV117 === 'function') ? sfEscV117(v) : String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+function _ceNewState() {
+  return { questions: [], answers: {}, results: null, gradeError: '', current: 0, timer: null, timeLeft: 0, totalQuestions: 0, correctAnswers: 0, language: 'python', level: 'intermediate', finishing: false, fontPx: 14, percent: 0, editor: null };
+}
+window._sfCodeExam = _ceNewState();
+
+function initCodeExam() {
+  window._sfCodeExam = _ceNewState();
+  window._sfCodeExam.language = document.getElementById('codeExamLang')?.value || 'python';
+  window._sfCodeExam.level = document.getElementById('codeExamLevel')?.value || 'intermediate';
+}
+
+function _ceMaterialText() {
+  try {
+    const list = (typeof materials !== 'undefined' && Array.isArray(materials)) ? materials : [];
+    let out = '';
+    for (const m of list) {
+      const t = String((m && m.content) || '').trim();
+      if (!t) continue;
+      out += '--- ' + (m.name || 'Material') + ' ---\n' + t.slice(0, 3000) + '\n\n';
+      if (out.length > 8000) break;
+    }
+    return out.slice(0, 8000);
+  } catch (e) { return ''; }
+}
+
+function _ceParseJson(text) {
+  const clean = String(text || '').replace(/```json|```/gi, '').trim();
+  try { return JSON.parse(clean); } catch (e) {}
+  const a = clean.indexOf('{'), b = clean.lastIndexOf('}');
+  if (a >= 0 && b > a) return JSON.parse(clean.slice(a, b + 1));
+  throw new Error('The AI did not return valid JSON.');
+}
+
+async function generateCodeQuestions(count, level, language) {
+  const langName = language === 'javascript' ? 'JavaScript' : 'Python';
+  const mats = _ceMaterialText();
+  const prompt = `You are an expert programming examiner. Create a coding exam with exactly ${count} different questions.
+
+Language: ${langName}
+Difficulty: ${level}
+${mats ? 'Base the questions on the topics in these study materials (if the materials are not about programming, use them only as loose inspiration and still write real coding tasks):\n' + mats : 'No study materials were uploaded, so cover a good spread of core ' + langName + ' topics.'}
+
+Rules:
+- Every question must be a self-contained coding task the student answers by writing code.
+- Questions must be clearly different from each other.
+- "task" is a short title (max 12 words). "question" is the full description.
+- "expectedOutput" describes exactly what a correct solution prints or returns. "example" is a small input/output example.
+- "starterCode" may be an empty string. "hints" has 2 to 3 short hints.
+
+Return ONLY this JSON object:
+{"questions":[{"task":"...","question":"...","expectedOutput":"...","example":"...","starterCode":"","hints":["...","..."]}]}`;
+
+  const res = await callGeminiApi(prompt, null, null, { requireJson: true, timeoutMs: 90000, maxAttempts: 2 });
+  const data = _ceParseJson(res && res.text);
+  let list = Array.isArray(data) ? data : (data.questions || data.exam || []);
+  list = (Array.isArray(list) ? list : []).map((q, i) => ({
+    task: String((q && (q.task || q.title)) || ('Question ' + (i + 1))),
+    question: String((q && (q.question || q.description || q.task)) || ''),
+    expectedOutput: String((q && q.expectedOutput) || ''),
+    example: String((q && q.example) || ''),
+    starterCode: String((q && q.starterCode) || ''),
+    hints: Array.isArray(q && q.hints) ? q.hints.map(String) : []
+  })).filter(q => q.question.trim());
+  if (!list.length) throw new Error('The AI returned no questions.');
+  return list.slice(0, count);
+}
+
+async function startCodeExam() {
+  if (typeof sfHasAnyAiKeyV126 === 'function' && !sfHasAnyAiKeyV126()) {
+    alert('Add an AI key first (Settings: Gemini, OpenAI, Groq, Claude, DeepSeek or a custom endpoint).');
+    return;
+  }
+  initCodeExam();
+  const ce = window._sfCodeExam;
+  const count = parseInt(document.getElementById('codeExamCount')?.value || '10', 10) || 10;
+  const minutes = parseInt(document.getElementById('codeExamTime')?.value || '60', 10);
+
+  document.getElementById('codeExamSetupView').classList.add('hidden');
+  document.getElementById('codeExamLoadingView').classList.remove('hidden');
+  const bar = document.getElementById('codeExamProgressBar');
+  const pct = document.getElementById('codeExamProgressPercent');
+  const txt = document.getElementById('codeExamLoadingText');
+  let p = 0;
+  bar.style.width = '0%'; pct.textContent = '0%';
+  txt.textContent = 'Generating ' + count + ' coding questions...';
+  const prog = setInterval(() => { p = Math.min(92, p + (p < 60 ? 6 : 1.5)); bar.style.width = p + '%'; pct.textContent = Math.floor(p) + '%'; }, 700);
+
+  try {
+    const questions = await generateCodeQuestions(count, ce.level, ce.language);
+    clearInterval(prog);
+    bar.style.width = '100%'; pct.textContent = '100%';
+    ce.questions = questions;
+    ce.totalQuestions = questions.length;
+    startCodeExamGame(minutes > 0 ? minutes * 60 : 0);
+  } catch (err) {
+    clearInterval(prog);
+    console.error('Code exam generation failed:', err);
+    alert('Could not generate the exam: ' + ((err && err.message) || err) + '\n\nCheck your AI key in Settings and try again.');
+    resetCodeExam();
+  }
+}
+
+function startCodeExamGame(seconds) {
+  const ce = window._sfCodeExam;
+  ce.timeLeft = seconds;
+  ce.answers = {};
+  ce.results = null;
+  ce.current = 0;
+  ce.correctAnswers = 0;
+  ce.finishing = false;
+
+  document.getElementById('codeExamSetupView').classList.add('hidden');
+  document.getElementById('codeExamLoadingView').classList.add('hidden');
+  document.getElementById('codeExamResultView').classList.add('hidden');
+  document.getElementById('codeExamReviewView').classList.add('hidden');
+  document.getElementById('codeExamPlayView').classList.remove('hidden');
+
+  const timerDisplay = document.getElementById('codeExamTimerDisplay');
+  if (ce.timer) { clearInterval(ce.timer); ce.timer = null; }
+  if (seconds > 0) {
+    timerDisplay.classList.remove('hidden');
+    updateCodeExamTimerDisplay(seconds);
+    ce.timer = setInterval(updateCodeExamTimer, 1000);
+  } else {
+    timerDisplay.classList.add('hidden');
+  }
+
+  buildCodeExamNavGrid();
+  renderCodeExamQuestion(0);
+}
+
+function updateCodeExamTimer() {
+  const ce = window._sfCodeExam;
+  ce.timeLeft--;
+  if (ce.timeLeft <= 0) {
+    updateCodeExamTimerDisplay(0);
+    finishCodeExam(true);
+    return;
+  }
+  updateCodeExamTimerDisplay(ce.timeLeft);
+}
+
+function updateCodeExamTimerDisplay(seconds) {
+  const m = Math.floor(seconds / 60), s = seconds % 60;
+  const el = document.getElementById('codeExamTimerDisplay');
+  if (el) el.textContent = String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+}
+
+function toggleCodeExamNav() {
+  document.getElementById('codeExamNavPanel').classList.toggle('hidden');
+}
+
+function buildCodeExamNavGrid() {
+  const grid = document.getElementById('codeExamNavGrid');
+  if (!grid) return;
+  grid.innerHTML = '';
+  window._sfCodeExam.questions.forEach((_, i) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.textContent = i + 1;
+    btn.onclick = () => renderCodeExamQuestion(i);
+    grid.appendChild(btn);
+  });
+  updateCodeExamNavButtons();
+}
+
+function renderCodeExamQuestion(index) {
+  const ce = window._sfCodeExam;
+  const q = ce.questions[index];
+  if (!q) return;
+  if (ce.editor) {
+    // Content changes are persisted by onDidChangeModelContent; do not mark untouched starter code as an answer.
+    try { ce.editor.dispose(); } catch (e) {}
+    ce.editor = null;
+  }
+  ce.current = index;
+  const container = document.getElementById('codeExamQuestionContainer');
+  const lang = ce.language === 'javascript' ? 'JavaScript' : 'Python';
+  const level = ce.level.charAt(0).toUpperCase() + ce.level.slice(1);
+
+  container.innerHTML = `
+    <div class="space-y-4">
+      <div>
+        <div class="flex items-center gap-2 mb-2 flex-wrap">
+          <span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Question ${index + 1}/${ce.questions.length}</span>
+          <span class="text-[10px] text-slate-400">•</span>
+          <span class="text-[10px] text-slate-400">${_ceEsc(lang)} · ${_ceEsc(level)}</span>
+        </div>
+        <h3 class="text-base font-bold text-slate-800 dark:text-slate-100">${_ceEsc(q.task)}</h3>
+      </div>
+
+      <div class="p-4 rounded-2xl bg-slate-100/70 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 space-y-2">
+        <p class="text-xs font-semibold text-brand-500 uppercase tracking-wider">Task Description</p>
+        <p class="text-sm text-slate-700 dark:text-slate-300 whitespace-pre-wrap">${_ceEsc(q.question)}</p>
+      </div>
+
+      <div class="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/30">
+        <p class="text-xs font-semibold text-amber-600 uppercase tracking-wider">Expected Output</p>
+        <pre class="text-xs bg-slate-900 text-green-400 px-2 py-1 rounded mt-1 overflow-x-auto whitespace-pre-wrap">${_ceEsc(q.expectedOutput || 'See the task description')}</pre>
+        ${q.example ? `<pre class="text-xs bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 px-2 py-1 rounded mt-1 overflow-x-auto whitespace-pre-wrap">Example: ${_ceEsc(q.example)}</pre>` : ''}
+      </div>
+
+      <div class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Your Solution</div>
+      <div class="rounded-2xl border border-slate-800 overflow-hidden bg-slate-950">
+        <div id="codeExamEditor" class="hidden w-full" style="height:360px" aria-label="Monaco code editor for exam answer"></div>
+        <textarea id="codeExamEditorFallback" spellcheck="false" autocomplete="off"
+          class="w-full h-72 p-4 bg-slate-950 text-slate-100 font-mono text-sm leading-relaxed outline-none"
+          style="tab-size:4" placeholder="Write your code here..."></textarea>
+      </div>
+
+      ${q.hints && q.hints.length ? `
+        <details class="p-3 rounded-2xl bg-slate-100/50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-800">
+          <summary class="cursor-pointer text-[10px] font-bold text-slate-400 uppercase tracking-widest">Show hints (${q.hints.length})</summary>
+          <div class="space-y-1 mt-2">
+            ${q.hints.map((h, i) => `<div class="flex items-start gap-2 text-xs text-slate-600 dark:text-slate-400"><span class="text-brand-500 font-bold">${i + 1}.</span><span>${_ceEsc(h)}</span></div>`).join('')}
+          </div>
+        </details>` : ''}
+    </div>`;
+
+  container.style.fontSize = ce.fontPx + 'px';
+  const savedAnswer = Object.prototype.hasOwnProperty.call(ce.answers, index) ? ce.answers[index] : (q.starterCode || '');
+  mountCodeExamMonacoEditor(index, savedAnswer);
+  updateCodeExamNavButtons();
+  const label = document.getElementById('codeExamProgressLabel');
+  if (label) label.textContent = `Question ${index + 1} of ${ce.questions.length}`;
+}
+
+function mountCodeExamMonacoEditor(qIndex, initialCode) {
+  const ce = window._sfCodeExam;
+  const host = document.getElementById('codeExamEditor');
+  const fallback = document.getElementById('codeExamEditorFallback');
+  if (!host || !fallback) return;
+  fallback.value = String(initialCode == null ? '' : initialCode);
+  // Keep the lightweight editor active while Monaco downloads, so slow connections never block answering.
+  fallback.addEventListener('input', () => saveCodeExamAnswer(qIndex, fallback.value));
+  fallback.addEventListener('keydown', e => {
+    if (e.key !== 'Tab') return;
+    e.preventDefault();
+    const start = fallback.selectionStart, end = fallback.selectionEnd;
+    fallback.setRangeText('    ', start, end, 'end');
+    saveCodeExamAnswer(qIndex, fallback.value);
+  });
+
+  const useFallback = () => {
+    if (!host.isConnected || window._sfCodeExam !== ce || ce.current !== qIndex) return;
+    host.classList.add('hidden');
+    fallback.classList.remove('hidden');
+  };
+
+  if (typeof window.sfEnsureMonacoV1 !== 'function') { useFallback(); return; }
+  window.sfEnsureMonacoV1().then(monaco => {
+    if (window._sfCodeExam !== ce || ce.finishing || ce.current !== qIndex || !host.isConnected) return;
+    const theme = document.getElementById('htmlRoot')?.classList.contains('dark') ? 'vs-dark' : 'vs';
+    host.classList.remove('hidden');
+    fallback.classList.add('hidden');
+    ce.editor = monaco.editor.create(host, {
+      value: String(fallback.value == null ? '' : fallback.value),
+      language: ce.language === 'javascript' ? 'javascript' : 'python',
+      theme,
+      automaticLayout: true,
+      minimap: { enabled: false },
+      fontSize: ce.fontPx || 14,
+      lineNumbers: 'on',
+      wordWrap: 'on',
+      tabSize: 4,
+      insertSpaces: true,
+      scrollBeyondLastLine: false,
+      roundedSelection: true,
+      padding: { top: 12, bottom: 12 },
+      bracketPairColorization: { enabled: true },
+      guides: { indentation: true, bracketPairs: true }
+    });
+    ce.editor.onDidChangeModelContent(() => saveCodeExamAnswer(qIndex, ce.editor.getValue()));
+    ce.editor.focus();
+    ce.editor.layout();
+  }).catch(err => {
+    console.warn('Monaco editor unavailable in code exam; using textarea fallback.', err);
+    useFallback();
+  });
+}
+
+function saveCodeExamAnswer(qIndex, code) {
+  window._sfCodeExam.answers[qIndex] = code;
+  updateCodeExamNavButtons();
+}
+
+function updateCodeExamNavButtons() {
+  const ce = window._sfCodeExam;
+  const prevBtn = document.querySelector('button[onclick="prevCodeExamQuestion()"]');
+  const nextBtn = document.getElementById('codeExamNextBtn');
+  const finishBtn = document.getElementById('codeExamFinishBtn');
+  const last = ce.questions.length - 1;
+
+  if (prevBtn) { prevBtn.disabled = ce.current === 0; prevBtn.classList.toggle('opacity-50', ce.current === 0); }
+  if (nextBtn) { nextBtn.disabled = ce.current >= last; nextBtn.classList.toggle('opacity-50', ce.current >= last); }
+  if (finishBtn) finishBtn.classList.toggle('hidden', ce.current !== last);
+
+  const navGrid = document.getElementById('codeExamNavGrid');
+  if (navGrid) {
+    Array.from(navGrid.children).forEach((btn, i) => {
+      const answered = !!(ce.answers[i] && ce.answers[i].trim());
+      const isCurrent = i === ce.current;
+      btn.className = 'w-8 h-8 rounded-lg text-xs font-bold ' +
+        (isCurrent ? 'bg-brand-500 text-white ring-2 ring-brand-500/50'
+          : answered ? 'bg-emerald-500/30 text-emerald-600 dark:text-emerald-300'
+          : 'bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-600');
+    });
+  }
+}
+
+function prevCodeExamQuestion() {
+  if (window._sfCodeExam.current > 0) renderCodeExamQuestion(window._sfCodeExam.current - 1);
+}
+
+function nextCodeExamQuestion() {
+  if (window._sfCodeExam.current < window._sfCodeExam.questions.length - 1) renderCodeExamQuestion(window._sfCodeExam.current + 1);
+}
+
+function changeCodeExamFontSize(delta) {
+  const ce = window._sfCodeExam;
+  ce.fontPx = Math.max(12, Math.min(22, ce.fontPx + delta * 2));
+  const c = document.getElementById('codeExamQuestionContainer');
+  if (c) c.style.fontSize = ce.fontPx + 'px';
+  if (ce.editor) ce.editor.updateOptions({ fontSize: ce.fontPx });
+}
+
+// Grades every answered question in ONE AI call. Returns { [index]: {score, passed, feedback} }
+async function gradeCodeExamAnswers() {
+  const ce = window._sfCodeExam;
+  const items = [];
+  ce.questions.forEach((q, i) => {
+    const code = (ce.answers[i] || '').trim();
+    if (code) items.push({ id: i, task: q.task, question: q.question, expectedOutput: q.expectedOutput, code: code.slice(0, 4000) });
+  });
+  const results = {};
+  if (!items.length) return results;
+  const langName = ce.language === 'javascript' ? 'JavaScript' : 'Python';
+  const prompt = `You are a fair programming examiner grading ${langName} solutions. For each submission decide whether the code correctly solves the task (mentally run it). Give partial credit for partly-correct work.
+
+Return ONLY this JSON object, one entry per submission, using the same "id" values:
+{"results":[{"id":0,"score":0,"passed":false,"feedback":"1-3 sentences on what is right or wrong and how to fix it"}]}
+"score" is 0-100. "passed" is true when score is 70 or higher.
+
+Submissions:
+${JSON.stringify(items)}`;
+  const res = await callGeminiApi(prompt, null, null, { requireJson: true, timeoutMs: 90000, maxAttempts: 2 });
+  const data = _ceParseJson(res && res.text);
+  const arr = Array.isArray(data) ? data : (data.results || []);
+  arr.forEach(r => {
+    const id = Number(r && r.id);
+    if (!Number.isInteger(id) || !items.some(it => it.id === id)) return;
+    const score = Math.max(0, Math.min(100, Math.round(Number(r.score) || 0)));
+    results[id] = { score, passed: score >= 70, feedback: String(r.feedback || '') };
+  });
+  items.forEach(it => { if (!results[it.id]) results[it.id] = { score: 0, passed: false, feedback: 'The AI did not return a grade for this answer.' }; });
+  return results;
+}
+
+async function finishCodeExam(auto) {
+  const ce = window._sfCodeExam;
+  if (ce.finishing) return;
+  ce.finishing = true;
+  if (ce.timer) { clearInterval(ce.timer); ce.timer = null; }
+
+  // Content changes are already persisted by the editor model listener.
+  if (ce.editor) {
+    try { ce.editor.dispose(); } catch (e) {}
+    ce.editor = null;
+  }
+
+  // Show a grading screen while the AI marks the answers
+  document.getElementById('codeExamPlayView').classList.add('hidden');
+  document.getElementById('codeExamLoadingView').classList.remove('hidden');
+  document.getElementById('codeExamLoadingText').textContent = auto === true ? "Time's up! Grading your answers..." : 'Grading your answers...';
+  document.getElementById('codeExamProgressBar').style.width = '60%';
+  document.getElementById('codeExamProgressPercent').textContent = '';
+
+  let results = {};
+  ce.gradeError = '';
+  try {
+    results = await gradeCodeExamAnswers();
+  } catch (err) {
+    console.error('Code exam grading failed:', err);
+    ce.gradeError = (err && err.message) || 'Grading failed.';
+  }
+  ce.results = results;
+
+  const total = ce.questions.length;
+  const totalScore = Object.values(results).reduce((s, r) => s + (r.score || 0), 0);
+  const percent = total ? Math.floor(totalScore / (total * 100) * 100) : 0;
+  const passedCount = Object.values(results).filter(r => r.passed).length;
+  ce.percent = percent;
+  ce.correctAnswers = passedCount;
+
+  const xpEarned = ce.gradeError ? 0 : passedCount * 20;
+  const coinsEarned = ce.gradeError ? 0 : passedCount * 10;
+
+  document.getElementById('codeExamLoadingView').classList.add('hidden');
+  document.getElementById('codeExamResultView').classList.remove('hidden');
+  document.getElementById('codeExamResultTitle').textContent = ce.gradeError ? 'Exam Finished' : (percent >= 70 ? '🎉 Exam Complete!' : '🤔 Exam Complete');
+  document.getElementById('codeExamScorePercent').textContent = ce.gradeError ? '--' : percent + '%';
+  document.getElementById('codeExamScoreDetail').textContent = ce.gradeError
+    ? 'Your answers could not be graded (' + ce.gradeError + '). No rewards were given.'
+    : passedCount + '/' + total + ' questions solved correctly';
+  document.getElementById('codeExamXpEarned').textContent = '+' + coinsEarned + ' Coins & +' + xpEarned + ' XP Earned';
+
+  if (!ce.gradeError && percent > 50 && (xpEarned || coinsEarned)) {
+    try {
+      userProfile.xp = (userProfile.xp || 0) + xpEarned;
+      userProfile.coins = (userProfile.coins || 0) + coinsEarned;
+      if (typeof playCoinsSfx === 'function') playCoinsSfx();
+      if (typeof updateStats === 'function') updateStats();
+    } catch (e) { console.warn('Could not save code exam rewards', e); }
+  }
+}
+
+function openCodeExamResignModal() {
+  if (confirm("Resign this exam? Your answers so far will be graded.")) finishCodeExam();
+}
+
+function reviewCodeExamAnswers() {
+  document.getElementById('codeExamResultView').classList.add('hidden');
+  document.getElementById('codeExamReviewView').classList.remove('hidden');
+  renderCodeExamReview('all');
+}
+
+function renderCodeExamReview(filter) {
+  const ce = window._sfCodeExam;
+  const container = document.getElementById('codeExamReviewList');
+  const summary = document.getElementById('codeExamReviewSummary');
+  if (!container) return;
+  const results = ce.results || {};
+  let shown = 0, html = '';
+
+  ce.questions.forEach((q, i) => {
+    const code = (ce.answers[i] || '').trim();
+    const r = results[i];
+    const wrong = !code || !r || !r.passed;
+    if (filter === 'wrong' && !wrong) return;
+    shown++;
+    const badge = !code ? ['bg-slate-200 dark:bg-slate-700 text-slate-500', 'Not answered']
+      : !r ? ['bg-slate-200 dark:bg-slate-700 text-slate-500', 'Not graded']
+      : r.passed ? ['bg-emerald-500/20 text-emerald-500', '✓ ' + r.score + '/100']
+      : ['bg-red-500/20 text-red-500', '✗ ' + r.score + '/100'];
+    html += `
+      <div class="p-4 rounded-2xl bg-slate-100/50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-800 space-y-2">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold text-slate-400">Question ${i + 1}</span>
+          <span class="text-xs px-2 py-0.5 rounded-full ${badge[0]}">${badge[1]}</span>
+        </div>
+        <p class="text-sm font-semibold text-slate-700 dark:text-slate-300">${_ceEsc(q.task)}</p>
+        <p class="text-xs text-slate-500 dark:text-slate-400 whitespace-pre-wrap">${_ceEsc(q.question)}</p>
+        <pre class="text-xs bg-slate-950 text-slate-200 p-3 rounded-xl overflow-x-auto max-h-48">${_ceEsc(code || 'No code provided')}</pre>
+        ${r && r.feedback ? `<p class="text-xs text-slate-600 dark:text-slate-300"><b>Feedback:</b> ${_ceEsc(r.feedback)}</p>` : ''}
+      </div>`;
+  });
+
+  container.innerHTML = html || '<p class="text-xs text-slate-400">Nothing to show here.</p>';
+  const answered = Object.keys(ce.answers).filter(k => (ce.answers[k] || '').trim()).length;
+  summary.textContent = `${answered}/${ce.questions.length} answered · showing ${shown} ${filter === 'wrong' ? '(wrong or unanswered only)' : '(all)'}`;
+}
+
+function closeCodeExamReview() {
+  document.getElementById('codeExamReviewView').classList.add('hidden');
+  document.getElementById('codeExamResultView').classList.remove('hidden');
+}
+
+function resetCodeExam() {
+  const old = window._sfCodeExam;
+  if (old && old.timer) clearInterval(old.timer);
+  if (old && old.editor) { try { old.editor.dispose(); } catch (e) {} }
+  window._sfCodeExam = _ceNewState();
+  document.getElementById('codeExamSetupView').classList.remove('hidden');
+  document.getElementById('codeExamLoadingView').classList.add('hidden');
+  document.getElementById('codeExamPlayView').classList.add('hidden');
+  document.getElementById('codeExamResultView').classList.add('hidden');
+  document.getElementById('codeExamReviewView').classList.add('hidden');
+  const bar = document.getElementById('codeExamProgressBar'); if (bar) bar.style.width = '0%';
+  const pct = document.getElementById('codeExamProgressPercent'); if (pct) pct.textContent = '0%';
+}
+
+document.addEventListener('keydown', (e) => {
+  const review = document.getElementById('codeExamReviewView');
+  if (e.key === 'Escape' && review && !review.classList.contains('hidden')) { closeCodeExamReview(); return; }
+
+  // Number-key jumping only while the exam is on screen and you are NOT typing in a field
+  const play = document.getElementById('codeExamPlayView');
+  if (!play || play.classList.contains('hidden')) return;
+  const tag = (e.target && e.target.tagName) || '';
+  if (tag === 'TEXTAREA' || tag === 'INPUT' || tag === 'SELECT' || (e.target && e.target.isContentEditable)) return;
+  if (window._sfCodeExam && window._sfCodeExam.editor && window._sfCodeExam.editor.hasTextFocus()) return;
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.key >= '1' && e.key <= '9') {
+    const num = parseInt(e.key, 10);
+    if (num <= window._sfCodeExam.questions.length) renderCodeExamQuestion(num - 1);
+  }
+});
+
 // ===== EXAM MAKER =====
 window._sfExam = {
   mode: 'normal',
@@ -10165,32 +10969,89 @@ function resetExam() {
 </script>
 
 <script>
+/* V1.31: a description is no longer saved as the material itself (a one-line "material" made notes, quizzes and mind maps
+   guess and come out thin). The AI first writes full study material from the description, and that is what gets saved. */
 async function saveManualTextAsMaterialV118() {
+  const el = document.getElementById('manualMaterialTextV118');
+  const status = document.getElementById('manualMaterialStatusV118');
+  const btn = document.getElementById('manualMaterialBtnV118');
+  if (!el) return;
+  const txt = (el.value || '').trim();
+  if (txt.length < 15) {
+    if (status) status.textContent = 'Please describe the topic more clearly (at least a short sentence).';
+    return;
+  }
+  const say = m => { if (status) status.textContent = m; };
+  if (btn) { btn.disabled = true; btn.textContent = 'Writing study material…'; }
+  say('The AI is writing full study material from your description. This can take a little while…');
+  let content = '', title = '';
+  try {
+    const prompt = 'A student wants study material about the topic described below.\n\nDESCRIPTION:\n' + txt + '\n\n' +
+      'Write complete, accurate study material on it, like a well-organised textbook section, in the SAME language as the description. ' +
+      'Include: a short overview, every key concept explained clearly, important definitions, worked examples, formulas or dates where relevant, ' +
+      'common mistakes or misconceptions, and a summary of key points. Aim for 900 to 1600 words, using plain-text headings. ' +
+      'Do not invent sources. First line must be exactly: TITLE: <a short topic title>. ' +
+      'If the description is not a study topic or is too vague to write accurate material for, reply with only: VAGUE';
+    const res = await callGeminiApi(prompt, null, null, { timeoutMs: 120000 });
+    const raw = String((res && res.text) || '').trim();
+    if (/^VAGUE\b/i.test(raw)) throw new Error('VAGUE');
+    const m = raw.match(/^\s*TITLE:\s*(.+)\s*$/im);
+    title = m ? m[1].replace(/[*#]/g, '').trim().slice(0, 60) : '';
+    content = raw.replace(/^\s*TITLE:.*$/im, '').trim();
+    if (content.length < 600) throw new Error('The AI returned too little material.');
+  } catch (e) {
+    if (btn) { btn.disabled = false; btn.textContent = 'Generate Material from Description'; }
+    if (e && e.message === 'VAGUE') { say('That description is too vague to write real study material from. Add the subject, the topic and what it should cover, then try again.'); return; }
+    const noKey = (typeof sfHasAnyAiKeyV126 === 'function' && !sfHasAnyAiKeyV126());
+    say((noKey ? 'An AI key is needed to turn a description into study material. Add one in Settings, or upload a file / transcript instead.' : 'Could not write the material: ' + ((e && e.message) || e) + '. Please try again.') + ' Nothing was saved.');
+    return;
+  }
+  try {
+    content = 'Generated by AI from this description: "' + txt + '"\nCheck important facts against your textbook or teacher\'s notes.\n\n' + content;
+    await db.materials.add({
+      username: currentUser,
+      name: 'AI Material - ' + (title || (txt.slice(0, 36) + (txt.length > 36 ? '...' : ''))),
+      size: (content.length / 1024).toFixed(1) + ' KB',
+      content: content,
+      fromDescription: txt
+    });
+    materials = await db.materials.where('username').equals(currentUser).toArray();
+    renderMaterials();
+    el.value = '';
+    say('Saved. The AI wrote full study material from your description. You can now use it in quizzes, exams, notes, mind maps, etc.');
+    try { if (typeof showToastV092 === 'function') showToastV092('Study material created', 'success'); } catch (e) {}
+  } catch (e) {
+    say('Save failed: ' + (e.message || e));
+  } finally {
+    if (btn) { btn.disabled = false; btn.textContent = 'Generate Material from Description'; }
+  }
+}
+window.saveManualTextAsMaterialV118 = saveManualTextAsMaterialV118;
+/* V1.31: save the typed / pasted text exactly as it is (for students who already have their notes or text). */
+async function saveManualTextAsIsV131() {
   const el = document.getElementById('manualMaterialTextV118');
   const status = document.getElementById('manualMaterialStatusV118');
   if (!el) return;
   const txt = (el.value || '').trim();
-  if (txt.length < 15) {
-    if (status) status.textContent = 'Please write a clearer description.';
-    return;
-  }
+  const say = m => { if (status) status.textContent = m; };
+  if (txt.length < 15) { say('Please type or paste some text first.'); return; }
+  if (txt.length < 500 && !confirm('This text is quite short (' + txt.length + ' characters).\n\nNotes, quizzes and mind maps made from it will be short too, and the AI may have to guess. For a short topic description, "Generate Material from Description" works better.\n\nSave it as it is anyway?')) return;
   try {
+    const first = txt.split('\n')[0].trim();
     await db.materials.add({
       username: currentUser,
-      name: 'Manual - ' + txt.slice(0, 36) + (txt.length > 36 ? '...' : ''),
+      name: 'Text - ' + first.slice(0, 36) + (first.length > 36 ? '...' : ''),
       size: (txt.length / 1024).toFixed(1) + ' KB',
       content: txt
     });
     materials = await db.materials.where('username').equals(currentUser).toArray();
     renderMaterials();
     el.value = '';
-    if (status) status.textContent = 'Saved. You can now use it in quizzes, exams, notes, mind maps, etc.';
-    try { if (typeof showToastV092 === 'function') showToastV092('Description saved as material', 'success'); } catch (e) {}
-  } catch (e) {
-    if (status) status.textContent = 'Save failed: ' + (e.message || e);
-  }
+    say('Saved your text as it is. You can now use it in quizzes, exams, notes, mind maps, etc.');
+    try { if (typeof showToastV092 === 'function') showToastV092('Text saved as material', 'success'); } catch (e) {}
+  } catch (e) { say('Save failed: ' + (e.message || e)); }
 }
-window.saveManualTextAsMaterialV118 = saveManualTextAsMaterialV118;
+window.saveManualTextAsIsV131 = saveManualTextAsIsV131;
 
 function useManualForMathBreaker() {
   const el = document.getElementById('manualMathTextV118');
@@ -10391,6 +11252,7 @@ function _sfFoldScore(kind, subject, scorePercent) {
   const lt = _sfEnsureLifetime();
   if (lt) { lt.totalScore += sc; lt.count += 1; if (sc >= 70) lt.wins += 1; }
   userProfile.statsUpdatedAt = Date.now();
+  try { userProfile.statsDevice = sfDeviceIdV131(); } catch (e) {}
   _sfQueueCloudSync();
 }
 /* V1.24: push the profile to the online account a few seconds after a score is recorded, so the cloud copy is never far behind */
@@ -10426,6 +11288,10 @@ function _sfAdjustFold(kind, subject, oldScore, newScore) {
     else if (o >= 70 && n < 70) stats[sub].wins = Math.max(0, (stats[sub].wins || 0) - 1);
     if (lt) { lt.totalScore += (n - o); if (o < 70 && n >= 70) lt.wins += 1; else if (o >= 70 && n < 70) lt.wins = Math.max(0, lt.wins - 1); }
   }
+  // V1.31: stamp and sync like _sfFoldScore, so notes / mind-map scores reach the cloud too
+  userProfile.statsUpdatedAt = Date.now();
+  try { userProfile.statsDevice = sfDeviceIdV131(); } catch (e) {}
+  _sfQueueCloudSync();
 }
 function _sfMigrateHistoryToStats() {
   if (typeof userProfile === "undefined" || !userProfile) return;
@@ -11271,6 +12137,248 @@ document.addEventListener('paste', function(e){
     return r;
   };
   try{ window.updateGeminiChatVisibilityV092(window._sfCurrentTabV092); }catch(e){}
+})();
+</script>
+<script>
+/* ===== V1.31 Code Practice: AI gives a task, code runs in a sandboxed iframe (no access to the app, its keys or storage) ===== */
+(function(){
+  const KEY = 'studyforge_code_v131';
+  // Monaco is served from this app's local vendor folder. Keep 0.52.2 because
+  // this integration uses the AMD loader (min/vs/loader.js).
+  const MONACO_VERSION = '0.52.2';
+  const MONACO_BASE = new URL('./vendor/monaco-editor/min', document.baseURI).href.replace(/\/$/, '');
+  let st = { task: null, hintsShown: 0, foldedScore: null };
+  let practiceEditor = null;
+  let practiceSaveTimer = null;
+  const $ = id => document.getElementById(id);
+
+  // Load Monaco once for both coding modes. Pinning 0.52.2 keeps the AMD loader
+  // integration compatible while the upstream package transitions to ESM.
+  window.sfEnsureMonacoV1 = function(){
+    if (window.monaco && window.monaco.editor) return Promise.resolve(window.monaco);
+    if (window._sfMonacoPromiseV1) return window._sfMonacoPromiseV1;
+    window._sfMonacoPromiseV1 = new Promise((resolve, reject) => {
+      const finish = () => {
+        try {
+          if (!window.require || typeof window.require.config !== 'function') throw new Error('Monaco loader did not initialize.');
+          window.MonacoEnvironment = {
+            getWorkerUrl: function(){
+              if (!window._sfMonacoWorkerUrlV1) {
+                const workerSource = "self.MonacoEnvironment = { baseUrl: '" + MONACO_BASE + "/' }; importScripts('" + MONACO_BASE + "/vs/base/worker/workerMain.js');";
+                window._sfMonacoWorkerUrlV1 = URL.createObjectURL(new Blob([workerSource], { type: 'text/javascript' }));
+              }
+              return window._sfMonacoWorkerUrlV1;
+            }
+          };
+          window.require.config({ paths: { vs: MONACO_BASE + '/vs' } });
+          window.require(['vs/editor/editor.main'], () => {
+            if (window.monaco && window.monaco.editor) resolve(window.monaco);
+            else reject(new Error('Monaco editor loaded without its editor API.'));
+          }, reject);
+        } catch (err) { reject(err); }
+      };
+      if (window.require && window.require.config && window.monaco) { finish(); return; }
+      if (location.protocol === 'file:') {
+        reject(new Error('Monaco workers require localhost. Start a local web server and open this app at http://localhost.'));
+        return;
+      }
+      const existing = document.querySelector('script[data-sf-monaco-loader="v1"]');
+      if (existing) {
+        existing.addEventListener('load', finish, { once: true });
+        existing.addEventListener('error', () => reject(new Error('Local Monaco assets are missing. Expected vendor/monaco-editor/min/vs/loader.js.')), { once: true });
+        if (window.require) finish();
+        return;
+      }
+      const script = document.createElement('script');
+      script.src = MONACO_BASE + '/vs/loader.js';
+      script.async = true;
+      script.dataset.sfMonacoLoader = 'v1';
+      script.onload = finish;
+      script.onerror = () => reject(new Error('Local Monaco assets are missing. Expected vendor/monaco-editor/min/vs/loader.js (Monaco ' + MONACO_VERSION + ').'));
+      document.head.appendChild(script);
+    }).catch(err => {
+      if (!window.require) {
+        const failedScript = document.querySelector('script[data-sf-monaco-loader="v1"]');
+        if (failedScript) failedScript.remove();
+      }
+      window._sfMonacoPromiseV1 = null;
+      throw err;
+    });
+    return window._sfMonacoPromiseV1;
+  };
+
+  function getPracticeCode(){ return practiceEditor ? practiceEditor.getValue() : (($('codeEditorFallback') && $('codeEditorFallback').value) || ''); }
+  function setPracticeCode(code){
+    code = String(code == null ? '' : code);
+    if ($('codeEditorFallback')) $('codeEditorFallback').value = code;
+    if (practiceEditor) practiceEditor.setValue(code);
+  }
+  function save(){ try{ localStorage.setItem(KEY, JSON.stringify({ lang:$('codeLang').value, level:$('codeLevel').value, topic:$('codeTopic').value, code:getPracticeCode(), st })); }catch(e){} }
+  function queuePracticeSave(){ clearTimeout(practiceSaveTimer); practiceSaveTimer = setTimeout(save, 500); }
+
+  window.sfInitCodePracticeMonacoV1 = function(){
+    if (practiceEditor || window._sfPracticeMonacoPendingV1) return window._sfPracticeMonacoPendingV1 || Promise.resolve(practiceEditor);
+    const host = $('codeEditorMonaco'), fallback = $('codeEditorFallback');
+    if (!host || !fallback) return Promise.resolve(null);
+    window._sfPracticeMonacoPendingV1 = window.sfEnsureMonacoV1().then(monaco => {
+      if (!host.isConnected || practiceEditor) return practiceEditor;
+      const theme = document.getElementById('htmlRoot')?.classList.contains('dark') ? 'vs-dark' : 'vs';
+      host.classList.remove('hidden');
+      fallback.classList.add('hidden');
+      practiceEditor = monaco.editor.create(host, {
+        value: fallback.value || '',
+        language: $('codeLang').value === 'javascript' ? 'javascript' : 'python',
+        theme,
+        automaticLayout: true,
+        minimap: { enabled: false },
+        fontSize: 14,
+        lineNumbers: 'on',
+        wordWrap: 'on',
+        tabSize: 4,
+        insertSpaces: true,
+        scrollBeyondLastLine: false,
+        roundedSelection: true,
+        padding: { top: 12, bottom: 12 },
+        bracketPairColorization: { enabled: true },
+        guides: { indentation: true, bracketPairs: true }
+      });
+      window.sfCodePracticeEditorV1 = practiceEditor;
+      practiceEditor.onDidChangeModelContent(() => { fallback.value = practiceEditor.getValue(); queuePracticeSave(); });
+      practiceEditor.layout();
+      return practiceEditor;
+    }).catch(err => {
+      console.warn('Monaco editor unavailable in code practice; using textarea fallback.', err);
+      host.classList.add('hidden');
+      fallback.classList.remove('hidden');
+      return null;
+    }).finally(() => { window._sfPracticeMonacoPendingV1 = null; });
+    return window._sfPracticeMonacoPendingV1;
+  };
+
+  function render(){
+    const t = st.task, box = $('codeTaskBox');
+    if(!t){ box.classList.add('hidden'); return; }
+    box.classList.remove('hidden');
+    $('codeTaskTitle').textContent = t.title || 'Task';
+    $('codeTaskText').textContent = t.task || '';
+    $('codeTaskExample').textContent = t.example || '(not given)';
+    const ul = $('codeHints'); ul.innerHTML = '';
+    (t.hints || []).slice(0, st.hintsShown).forEach((h,i) => { const li = document.createElement('li'); li.textContent = '💡 Hint ' + (i+1) + ': ' + h; ul.appendChild(li); });
+  }
+  function feedback(ok, html){
+    const f = $('codeFeedback'); f.classList.remove('hidden');
+    f.className = 'rounded-2xl p-4 text-sm space-y-1 border ' + (ok ? 'border-emerald-500/40 bg-emerald-500/10' : 'border-amber-500/40 bg-amber-500/10');
+    f.innerHTML = html;
+  }
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+  function run(lang, code){
+    return new Promise(resolve => {
+      const id = 'r' + Date.now() + Math.random().toString(36).slice(2);
+      const f = document.createElement('iframe');
+      f.setAttribute('sandbox', 'allow-scripts');   // no allow-same-origin: the code cannot touch StudyForge
+      f.style.display = 'none';
+      const out = []; let done = false;
+      const limit = lang === 'python' ? 60000 : 8000;
+      const finish = msg => { if(done) return; done = true; window.removeEventListener('message', onMsg); clearTimeout(timer); f.remove(); if(msg) out.push(msg); resolve(out.join('\n')); };
+      function onMsg(e){ if(e.source !== f.contentWindow) return; const d = e.data || {}; if(d.id !== id) return; if(d.type === 'out') out.push(String(d.text)); else if(d.type === 'done') finish(); }
+      window.addEventListener('message', onMsg);
+      const timer = setTimeout(() => finish('⏱️ Stopped: the code ran longer than ' + (limit/1000) + ' seconds.'), limit);
+      const head = '<script>const __id=' + JSON.stringify(id) + ';function __p(t,x){parent.postMessage({id:__id,type:t,text:x},"*");}<\/script>';
+      let html;
+      if(lang === 'javascript'){
+        html = head + '<script>const __f=(...a)=>__p("out",a.map(x=>{if(typeof x==="string")return x;try{const j=JSON.stringify(x);return j===undefined?String(x):j}catch(e){return String(x)}}).join(" "));' +
+          'console.log=console.info=console.warn=console.error=__f;window.prompt=window.alert=()=>{throw new Error("prompt() and alert() are not available here")};' +
+          'window.onerror=(m,s,l)=>{__p("out","❌ "+m+(l?" (line "+(l-1)+")":""));__p("done");return true;};<\/script>' +
+          '<script>\n' + code.replace(/<\/script/gi, '<\\/script') + '\n<\/script><script>__p("done");<\/script>';
+      } else {
+        html = head + '<script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"><\/script><script>(async()=>{' +
+          'if(typeof loadPyodide==="undefined"){__p("out","❌ Python could not be loaded. It needs an internet connection (about 10 MB the first time).");__p("done");return;}' +
+          'try{const py=await loadPyodide({stdout:t=>__p("out",t),stderr:t=>__p("out",t),stdin:()=>{throw new Error("input() is not available here, put the values in variables instead")}});' +
+          'await py.runPythonAsync(' + JSON.stringify(code).replace(/<\/script/gi, '<\\/script') + ');}' +
+          'catch(e){const m=String(e&&e.message||e).trim().split("\\n");__p("out","❌ "+m.slice(-4).join("\\n"));}__p("done");})();<\/script>';
+      }
+      f.srcdoc = html;
+      document.body.appendChild(f);
+    });
+  }
+
+  window.sfCodeRunV131 = async function(){
+    const lang = $('codeLang').value, code = getPracticeCode();
+    if(!code.trim()){ $('codeOutput').textContent = 'Write some code first.'; return ''; }
+    $('codeOutput').textContent = lang === 'python' ? 'Running… (Python takes a few seconds to start)' : 'Running…';
+    save();
+    const out = await run(lang, code);
+    $('codeOutput').textContent = out || '(no output, use ' + (lang === 'python' ? 'print()' : 'console.log()') + ' to show results)';
+    return out;
+  };
+
+  window.sfCodeNewTaskV131 = async function(){
+    const btn = $('codeNewBtn'), lang = $('codeLang').value, level = $('codeLevel').value, topic = $('codeTopic').value.trim();
+    const langName = lang === 'python' ? 'Python' : 'JavaScript', printFn = lang === 'python' ? 'print()' : 'console.log()';
+    btn.disabled = true; btn.textContent = 'Creating…';
+    try{
+      const prompt = 'You are a friendly programming tutor. Create ONE ' + level + ' ' + langName + ' coding exercise for a student' + (topic ? ' about: ' + topic : '') + '. ' +
+        'The program must show its result with ' + printFn + ' and must NOT read user input. Keep it solvable in under 30 lines. ' +
+        'Return ONLY JSON: {"title":"short title","task":"clear instructions in 2-5 sentences","example":"exactly what a correct program prints","starter":"starter code with helpful comments, NOT the solution","hints":["hint 1","hint 2","hint 3"]}';
+      const res = await callGeminiApi(prompt, null, null, { requireJson: true });
+      const t = parseAiJson(res.text);
+      if(!t || !t.task) throw new Error('The AI did not return a task.');
+      st = { task: t, hintsShown: 0, foldedScore: null };
+      setPracticeCode(t.starter || '');
+      $('codeOutput').textContent = ''; $('codeFeedback').classList.add('hidden');
+      render(); save();
+    }catch(e){
+      feedback(false, '⚠️ Could not create a task: ' + esc(e.message || e) + (typeof sfHasAnyAiKeyV126 === 'function' && !sfHasAnyAiKeyV126() ? '<br>Add an AI key in Settings first.' : ''));
+    }finally{ btn.disabled = false; btn.innerHTML = '<i class="fa-solid fa-wand-magic-sparkles mr-1"></i>New Task'; }
+  };
+
+  window.sfCodeCheckV131 = async function(){
+    if(!st.task){ feedback(false, 'Press <b>New Task</b> first, so the AI knows what to check.'); return; }
+    const btn = $('codeCheckBtn'); btn.disabled = true; btn.textContent = 'Checking…';
+    try{
+      const out = await window.sfCodeRunV131();
+      const lang = $('codeLang').value === 'python' ? 'Python' : 'JavaScript';
+      const prompt = 'You are a programming tutor checking a student\'s ' + lang + ' solution.\nTASK: ' + st.task.task + '\nEXPECTED OUTPUT: ' + (st.task.example || '') +
+        '\nSTUDENT CODE:\n' + getPracticeCode() + '\nACTUAL OUTPUT WHEN RUN:\n' + (out || '(nothing)') +
+        '\nJudge whether the code correctly solves the task. Be encouraging. Point out mistakes but do NOT write the full solution. ' +
+        'Return ONLY JSON: {"passed":true or false,"score":0-100,"feedback":"2-4 sentences","nextStep":"one short suggestion"}';
+      const res = await callGeminiApi(prompt, null, null, { requireJson: true });
+      const r = parseAiJson(res.text) || {};
+      const score = Math.max(0, Math.min(100, Math.round(Number(r.score) || 0)));
+      feedback(!!r.passed, '<div class="font-bold">' + (r.passed ? '✅ Passed' : '🔁 Not yet') + ' · ' + score + '/100</div><div>' + esc(r.feedback) + '</div>' + (r.nextStep ? '<div class="text-xs opacity-80">Next: ' + esc(r.nextStep) + '</div>' : ''));
+      // one analytics entry per task: re-checking updates it instead of adding a new score
+      try{ _sfAdjustFold('code', 'Programming', st.foldedScore, score); st.foldedScore = score; if(typeof saveAccountData === 'function') saveAccountData(); if(typeof renderSubjectBarChart === 'function') renderSubjectBarChart(); }catch(e){}
+      save();
+    }catch(e){ feedback(false, '⚠️ Could not check: ' + esc(e.message || e)); }
+    finally{ btn.disabled = false; btn.innerHTML = '<i class="fa-solid fa-circle-check mr-1"></i>Check with AI'; }
+  };
+
+  window.sfCodeHintV131 = function(){
+    if(!st.task){ feedback(false, 'Press <b>New Task</b> first.'); return; }
+    const n = (st.task.hints || []).length;
+    if(st.hintsShown >= n){ feedback(false, 'No more hints for this task, try running your code and reading the output.'); return; }
+    st.hintsShown++; render(); save();
+  };
+  window.sfCodeResetV131 = function(){
+    if(!st.task){ setPracticeCode(''); save(); return; }
+    if(confirm('Replace your code with the starter code?')){ setPracticeCode(st.task.starter || ''); save(); }
+  };
+
+  function init(){
+    const fallback = $('codeEditorFallback'); if(!fallback) return;
+    try{ const d = JSON.parse(localStorage.getItem(KEY) || 'null'); if(d){ $('codeLang').value = d.lang || 'python'; $('codeLevel').value = d.level || 'Beginner'; $('codeTopic').value = d.topic || ''; fallback.value = d.code || ''; if(d.st) st = d.st; render(); } }catch(e){}
+    fallback.addEventListener('keydown', e => {   // Accessible fallback when CDN loading is blocked
+      if(e.key === 'Tab'){ e.preventDefault(); const a = fallback.selectionStart, b = fallback.selectionEnd; fallback.setRangeText('    ', a, b, 'end'); }
+    });
+    fallback.addEventListener('input', queuePracticeSave);
+    $('codeLang').addEventListener('change', () => {
+      if (practiceEditor) window.monaco.editor.setModelLanguage(practiceEditor.getModel(), $('codeLang').value === 'javascript' ? 'javascript' : 'python');
+      save();
+    });
+    ['codeLevel','codeTopic'].forEach(id => $(id).addEventListener('change', save));
+  }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
 </script>
 </body>
