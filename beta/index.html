@@ -2654,9 +2654,9 @@
             }
         }
         setTimeout(sfPreloadIceCrackSfx, 800);
-        // Purchase loading bar - shows + preloads purchase sound BEFORE the purchase completes
+        // Purchase loading bar - shows + preloads purchase sound BEFORE the purchase completes. Spin purchases also pass a promise for tick/win sounds.
         let _sfPurchaseLoadingRunning = false;
-        function sfShowPurchaseLoading() {
+        function sfShowPurchaseLoading(extraReadyPromise) {
             return new Promise(function(resolve) {
                 try {
                     const overlay = document.getElementById("sfPurchaseLoadingOverlay");
@@ -2676,19 +2676,25 @@
                         try { _audio.addEventListener('canplay', _onReady, { once: true }); } catch (e) {}
                         try { _audio.load(); } catch (e) {}
                     }
+                    let _extraReady = !extraReadyPromise;
+                    if (extraReadyPromise && typeof extraReadyPromise.then === 'function') {
+                        extraReadyPromise.then(function(){ _extraReady = true; }, function(){ _extraReady = true; });
+                    } else if (extraReadyPromise) { _extraReady = true; }
+                    const _loadingText = extraReadyPromise ? "Loading purchase + spin sounds..." : "Loading purchase sound...";
+                    const _preparingText = extraReadyPromise ? "Preparing purchase + spin sounds..." : "Preparing purchase sound...";
                     overlay.classList.remove("hidden");
                     bar.style.width = "0%";
                     if (pct) pct.textContent = "0%";
                     const _label = document.getElementById("sfPurchaseLoadingText");
-                    if (_label) _label.textContent = "Loading purchase sound...";
+                    if (_label) _label.textContent = _loadingText;
                     const start = Date.now();
                     const MIN_DURATION = 700;
-                    const MAX_WAIT = 1800;
+                    const MAX_WAIT = extraReadyPromise ? 5000 : 1800;
                     const timer = setInterval(function() {
                         const elapsed = Date.now() - start;
                         let p;
                         if (elapsed < MIN_DURATION) { p = Math.floor((elapsed / MIN_DURATION) * 90); }
-                        else if (!_audioReady && elapsed < MAX_WAIT) { p = 90; if (_label) _label.textContent = "Preparing purchase sound..."; }
+                        else if ((!_audioReady || !_extraReady) && elapsed < MAX_WAIT) { p = 90; if (_label) _label.textContent = _preparingText; }
                         else { p = 100; if (_label) _label.textContent = "Ready!"; }
                         bar.style.width = p + "%";
                         if (pct) pct.textContent = p + "%";
@@ -2699,7 +2705,7 @@
                                 overlay.classList.add("hidden");
                                 bar.style.width = "0%";
                                 if (pct) pct.textContent = "0%";
-                                if (_label) _label.textContent = "Loading purchase sound...";
+                                if (_label) _label.textContent = _loadingText;
                                 _sfPurchaseLoadingRunning = false;
                                 resolve();
                             }, 120);
@@ -4553,7 +4559,7 @@ function updateCustomAudioShopUI() {
 
         function switchTab(tabId) {
             try { if (typeof playPageFlipSfx === 'function') playPageFlipSfx(); } catch (e) {}
-            if (tabId === 'shop') { try { if (typeof updateUsernameChangerShopUI === 'function') updateUsernameChangerShopUI(); } catch (e) {} }
+            if (tabId === 'shop') { try { if (typeof updateUsernameChangerShopUI === 'function') updateUsernameChangerShopUI(); } catch (e) {} try { if (typeof window.sfPrepareSpinSfx === 'function') window.sfPrepareSpinSfx(); } catch (e) {} }
             if (currentResultAudio) {
                 currentResultAudio.pause();
                 currentResultAudio.src = "";
@@ -14920,7 +14926,7 @@ document.addEventListener('paste', function(e){
     tick: { files: ['../assets/audio/spin-tick.mp3', '../assets/audio/spin-tick.wav'], vol: 0.35 },
     win:  { files: ['../assets/audio/spin-win.mp3',  '../assets/audio/spin-win.wav'],  vol: 0.8 }
   };
-  var busy = false, sfxSrc = {}, lastTickAt = 0, cdTimer = null;
+  var busy = false, sfxSrc = {}, sfxAudio = {}, sfxLoadPromise = {}, lastTickAt = 0, cdTimer = null;
 
   function P(){ try { return userProfile; } catch (e) { return null; } }
   function ensure(p){
@@ -15128,21 +15134,47 @@ document.addEventListener('paste', function(e){
     return '<div class="sfsp-card" style="background:' + r.bg + '"><div class="sfsp-sw" style="background:' + swatchCss(t) + '"></div><div class="sfsp-name">' + t.name + '</div><div class="sfsp-rar" style="color:' + r.color + '">' + r.label + '</div></div>';
   }
   function loadSfx(name){
-    if (sfxSrc[name] !== undefined) return;
+    if (sfxSrc[name]) return Promise.resolve(true);
+    if (sfxLoadPromise[name]) return sfxLoadPromise[name];
     sfxSrc[name] = null;
     var list = SFX[name].files.slice();
-    (function next(){
-      if (!list.length) return;
-      var u = list.shift(), a = new Audio();
-      a.preload = 'auto';
-      a.addEventListener('canplaythrough', function(){ sfxSrc[name] = u; }, { once: true });
-      a.addEventListener('error', next, { once: true });
-      a.src = u;
-    })();
+    sfxLoadPromise[name] = new Promise(function(resolve){
+      (function next(){
+        if (!list.length){ resolve(false); return; }
+        var u = list.shift(), a = new Audio(), done = false;
+        function ready(){
+          if (done) return; done = true;
+          sfxSrc[name] = u; sfxAudio[name] = a;
+          resolve(true);
+        }
+        function fail(){
+          if (done) return; done = true;
+          next();
+        }
+        a.preload = 'auto';
+        a.addEventListener('canplay', ready, { once: true });
+        a.addEventListener('canplaythrough', ready, { once: true });
+        a.addEventListener('error', fail, { once: true });
+        a.src = u;
+        try { a.load(); } catch (e) { fail(); return; }
+        if (a.readyState >= 3) ready();
+      })();
+    });
+    return sfxLoadPromise[name];
   }
+  function prepareSpinSfx(){
+    try { return Promise.all([loadSfx('tick'), loadSfx('win')]); }
+    catch (e) { return Promise.resolve([false, false]); }
+  }
+  window.sfPrepareSpinSfx = prepareSpinSfx;
   function playSfx(name){
     var src = sfxSrc[name]; if (!src) return;
-    try { var a = new Audio(src); a.volume = SFX[name].vol; var pr = a.play(); if (pr && pr.catch) pr.catch(function(){}); } catch (e) {}
+    try {
+      var base = sfxAudio[name];
+      var a = base ? base.cloneNode() : new Audio(src);
+      a.preload = 'auto'; a.volume = SFX[name].vol;
+      var pr = a.play(); if (pr && pr.catch) pr.catch(function(){});
+    } catch (e) {}
   }
   function tick(){ var n = Date.now(); if (n - lastTickAt < 45) return; lastTickAt = n; playSfx('tick'); }
   function fanfare(){ playSfx('win'); }
@@ -15216,8 +15248,7 @@ document.addEventListener('paste', function(e){
     var prevCoins = p.coins, prevReady = p.themeSpinReadyAt, prevActive = p.themeActive, prevOwned = p.themeOwned.slice(), spinStarted = false;
     busy = true;
     try {
-    try { await sfShowPurchaseLoading(); } catch (e) {}
-    loadSfx('tick'); loadSfx('win');
+    try { await sfShowPurchaseLoading(prepareSpinSfx()); } catch (e) {}
     var win = roll(left);
     p.themeSpinReadyAt = Date.now() + COOLDOWN_MS;
     p.coins -= COST;
@@ -15387,8 +15418,7 @@ document.addEventListener('paste', function(e){
     var prevCoins = p.coins, prevReady = p.fontSpinReadyAt, prevActive = p.fontActive, prevOwned = p.fontOwned.slice(), spinStarted = false;
     busy = true;
     try {
-    try { await sfShowPurchaseLoading(); } catch (e) {}
-    loadSfx('tick'); loadSfx('win');
+    try { await sfShowPurchaseLoading(prepareSpinSfx()); } catch (e) {}
     try { FONTS.forEach(function(f){ document.fonts.load('700 28px ' + f.css); }); } catch (e) {}
     var win = roll(left);
     p.fontSpinReadyAt = Date.now() + COOLDOWN_MS;
