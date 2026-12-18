@@ -554,6 +554,9 @@
                 </div>
             </div>
             <div class="flex items-center space-x-2 sm:space-x-3">
+                <button id="betaVersionBtn" onclick="goToBeta()" class="hidden w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-amber-500/10 text-amber-500 border border-amber-500/20 items-center justify-center text-xs hover:bg-amber-500/20 transition-all" title="Go to Beta Version">
+                    <i class="fa-solid fa-flask"></i>
+                </button>
                 <div class="flex items-center space-x-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl bg-amber-500/10 text-amber-500 text-[11px] sm:text-xs font-bold border border-amber-500/20 shadow-sm" title="Your Coins">
                     <i class="fa-solid fa-coins text-amber-500"></i>
                     <span id="navCoinsDisplay">0 Coins</span>
@@ -1288,6 +1291,20 @@
                                 <div class="space-y-2">
                                     <span class="text-xs font-black text-amber-500 block">100 Coins</span>
                                     <button id="shopBtn-animatedWallpaper" onclick="buyShopItem('animatedWallpaper', 100)" class="w-full py-2 bg-brand-500 hover:bg-brand-600 text-white font-bold rounded-xl text-xs transition-all shadow-md">Unlock Video BG</button>
+                                </div>
+                            </div>
+
+                            <!-- Item 8: Beta Tester - requires all 7 other shop items first -->
+                            <div class="glass-panel p-4 rounded-2xl flex flex-col justify-between space-y-4 border text-center shadow-lg border-amber-500/40">
+                                <div class="space-y-2">
+                                    <div class="w-10 h-10 bg-amber-500/20 text-amber-500 rounded-2xl mx-auto flex items-center justify-center text-lg"><i class="fa-solid fa-flask"></i></div>
+                                    <h4 class="font-bold text-xs">Beta Tester</h4>
+                                    <p class="text-[10px] text-slate-400">Unlock access to the Beta Version. Requires all 7 other Reward Shop items first.</p>
+                                    <p id="betaTesterStatus" class="text-[10px] font-bold text-slate-400">Buy all 7 other items first</p>
+                                </div>
+                                <div class="space-y-2">
+                                    <span class="text-xs font-black text-amber-500 block">1000 Coins</span>
+                                    <button id="shopBtn-betaTester" onclick="buyBetaTester()" disabled class="w-full py-2 bg-slate-300 dark:bg-slate-700 text-slate-500 font-bold rounded-xl text-xs cursor-not-allowed shadow-md">Buy all other items first</button>
                                 </div>
                             </div>
                         </div>
@@ -2028,7 +2045,7 @@
                     profile.equippedTitle = '🌱 Novice Scholar';
                 }
                 if (!profile.unlockedItems) {
-                    profile.unlockedItems = { color: false, bg: false, gif: false, customSfx: false, customFont: false, coloredMindMap: false, animatedWallpaper: false };
+                    profile.unlockedItems = { color: false, bg: false, gif: false, customSfx: false, customFont: false, coloredMindMap: false, animatedWallpaper: false, betaTester: false };
                 } else if (profile.unlockedItems.font !== undefined && profile.unlockedItems.gif === undefined) {
                     profile.unlockedItems.gif = profile.unlockedItems.font;
                 }
@@ -2339,7 +2356,7 @@ window.onload = async function() {
                         pfp: null,
                         customBg: null,
                         customColor: null,
-                        unlockedItems: { color: false, bg: false, gif: false, customSfx: false, customFont: false, coloredMindMap: false, animatedWallpaper: false },
+                        unlockedItems: { color: false, bg: false, gif: false, customSfx: false, customFont: false, coloredMindMap: false, animatedWallpaper: false, betaTester: false },
                         customWinAudio: null,
                         customLoseAudio: null,
                         customWinAudioName: null,
@@ -2584,11 +2601,12 @@ window.onload = async function() {
 
         async function loadAccountData() {
             if (!currentUser) return;
-            userProfile = await db.profiles.get(currentUser) || { level: 1, xp: 0, coins: 50, streak: 0, unlockedItems: { color: false, bg: false, gif: false, customSfx: false, customFont: false, coloredMindMap: false, animatedWallpaper: false }, equippedTitle: '🌱 Novice Scholar', quizHistoryRecords: [] };
-            if (!userProfile.unlockedItems) userProfile.unlockedItems = { color: false, bg: false, gif: false, customSfx: false, customFont: false, coloredMindMap: false, animatedWallpaper: false };
+            userProfile = await db.profiles.get(currentUser) || { level: 1, xp: 0, coins: 50, streak: 0, unlockedItems: { color: false, bg: false, gif: false, customSfx: false, customFont: false, coloredMindMap: false, animatedWallpaper: false, betaTester: false }, equippedTitle: '🌱 Novice Scholar', quizHistoryRecords: [] };
+            if (!userProfile.unlockedItems) userProfile.unlockedItems = { color: false, bg: false, gif: false, customSfx: false, customFont: false, coloredMindMap: false, animatedWallpaper: false, betaTester: false };
             if (userProfile.unlockedItems.font !== undefined && userProfile.unlockedItems.gif === undefined) {
                 userProfile.unlockedItems.gif = userProfile.unlockedItems.font;
             }
+            if (userProfile.unlockedItems.betaTester === undefined) userProfile.unlockedItems.betaTester = false;
             if (!userProfile.quizHistoryRecords) userProfile.quizHistoryRecords = [];
             if (!userProfile.activityRecords) userProfile.activityRecords = [];
             try { pruneStudyHistoryV122(); } catch (e) {}
@@ -2626,6 +2644,7 @@ window.onload = async function() {
 
         async function saveAccountData() {
             if (!currentUser) return;
+            const _sfDirtyAtStart = window._sfDirtyAt || 0;
             if (typeof showAutoSaveIndicatorV092 === 'function') showAutoSaveIndicatorV092();
             try {
                 try { pruneStudyHistoryV122(); } catch (e) {}
@@ -2635,6 +2654,11 @@ window.onload = async function() {
                     ...userProfile,
                     username: currentUser
                 });
+                // Saved: clear the leave warning, unless something changed while saving
+                if ((window._sfDirtyAt || 0) === _sfDirtyAtStart) {
+                    window._sfDirty = false;
+                    window._sfLastSaveAt = Date.now();
+                }
             } finally {
                 if (typeof hideAutoSaveIndicatorV092 === 'function') setTimeout(hideAutoSaveIndicatorV092, 300);
             }
@@ -2994,6 +3018,89 @@ window.onload = async function() {
             alert("🎉 Success! Item successfully unlocked.");
         }
 
+        // ===== Beta Tester shop item =====
+        // Sold only after ALL 7 other Reward Shop items are purchased.
+        const SF_BETA_TESTER_COST = 1000;
+        const SF_BETA_REQUIRED_ITEMS = [
+            ['color', 'Custom Accent Color'],
+            ['bg', 'Custom Wallpaper'],
+            ['gif', 'Animated GIF PFP'],
+            ['customSfx', 'Custom Win/Lose Audio'],
+            ['customFont', 'Custom Font'],
+            ['coloredMindMap', 'Colored Mind Map'],
+            ['animatedWallpaper', 'Animated Wallpaper']
+        ];
+
+        function sfBetaMissingItems() {
+            const unlocked = (userProfile && userProfile.unlockedItems) || {};
+            return SF_BETA_REQUIRED_ITEMS.filter(function(item) { return !unlocked[item[0]]; });
+        }
+
+        function updateBetaTesterUI() {
+            const btn = document.getElementById('shopBtn-betaTester');
+            const status = document.getElementById('betaTesterStatus');
+            const headerBtn = document.getElementById('betaVersionBtn');
+            const owned = !!(userProfile && userProfile.unlockedItems && userProfile.unlockedItems.betaTester);
+            if (headerBtn) {
+                headerBtn.classList.toggle('hidden', !owned);
+                headerBtn.classList.toggle('flex', owned);
+            }
+            if (!btn) return;
+            if (owned) {
+                if (status) status.textContent = "Beta access unlocked!";
+                btn.disabled = false;
+                btn.textContent = "Go to Beta Version";
+                btn.className = "w-full py-2 bg-amber-500 hover:bg-amber-600 text-white font-bold rounded-xl text-xs transition-all shadow-md";
+                return;
+            }
+            const missing = sfBetaMissingItems();
+            if (missing.length) {
+                if (status) status.textContent = (SF_BETA_REQUIRED_ITEMS.length - missing.length) + "/" + SF_BETA_REQUIRED_ITEMS.length + " other items purchased";
+                btn.disabled = true;
+                btn.textContent = "Buy all other items first";
+                btn.className = "w-full py-2 bg-slate-300 dark:bg-slate-700 text-slate-500 font-bold rounded-xl text-xs cursor-not-allowed shadow-md";
+            } else {
+                if (status) status.textContent = "All other items purchased. Ready to unlock!";
+                btn.disabled = false;
+                btn.textContent = "Unlock Beta Access";
+                btn.className = "w-full py-2 bg-amber-500 hover:bg-amber-600 text-white font-bold rounded-xl text-xs transition-all shadow-md";
+            }
+        }
+
+        async function buyBetaTester() {
+            if (!userProfile.unlockedItems) userProfile.unlockedItems = {};
+            if (userProfile.unlockedItems.betaTester) return goToBeta();
+            const missing = sfBetaMissingItems();
+            if (missing.length) {
+                return alert("You must buy ALL other Reward Shop items first.\nStill missing: " + missing.map(function(item) { return item[1]; }).join(', '));
+            }
+            if ((userProfile.coins || 0) < SF_BETA_TESTER_COST) return alert("Insufficient coins! Need " + SF_BETA_TESTER_COST + " coins.");
+            userProfile.coins -= SF_BETA_TESTER_COST;
+            userProfile.unlockedItems.betaTester = true;
+            try {
+                await saveAccountData();
+            } catch (e) {
+                userProfile.coins += SF_BETA_TESTER_COST;
+                userProfile.unlockedItems.betaTester = false;
+                updateStats();
+                checkRewardsUnlock();
+                return alert("Beta Tester purchase failed to save: " + e.message);
+            }
+            updateStats();
+            checkRewardsUnlock();
+            playPurchaseSfx();
+            alert("🎉 Beta Tester unlocked! Click \"Go to Beta Version\" in the shop, or the flask icon at the top, to open the Beta Version.");
+        }
+
+        async function goToBeta() {
+            if (!userProfile || !userProfile.unlockedItems || !userProfile.unlockedItems.betaTester) {
+                alert("Buy the Beta Tester item in the Reward Shop first. It needs all 7 other shop items, then " + SF_BETA_TESTER_COST + " coins.");
+                return;
+            }
+            try { await saveAccountData(); } catch (e) {}
+            window.location.href = 'beta/index.html';
+        }
+
         async function buyCustomAudioFeature() {
             if (userProfile.unlockedItems.customSfx) return alert("You already unlocked custom music!");
             if (userProfile.coins < 60) return alert("You need 60 coins to unlock this feature! Keep studying!");
@@ -3006,6 +3113,7 @@ window.onload = async function() {
 
             updateStats();
             updateCustomAudioShopUI();
+            checkRewardsUnlock();
             alert("🎉 Unlocked Custom Audio! You can now upload your own Win and Lose music tracks.");
         }
 
@@ -3463,6 +3571,7 @@ function updateCustomAudioShopUI() {
 
             if (userProfile.unlockedItems && userProfile.unlockedItems.gif) {
                 if (gifShopBtn) { gifShopBtn.textContent = "Purchased"; gifShopBtn.disabled = true; gifShopBtn.className = "w-full py-2 bg-emerald-500 text-white font-bold rounded-xl text-xs cursor-default shadow-md"; }
+            }
             if (userProfile.unlockedItems && userProfile.unlockedItems.customFont) {
                 if (fontBtn) { fontBtn.textContent = "Purchased"; fontBtn.disabled = true; fontBtn.className = "w-full py-2 bg-emerald-500 text-white font-bold rounded-xl text-xs cursor-default shadow-md"; }
                 const fontBox = document.getElementById('customFontBox'); if (fontBox) fontBox.classList.remove('hidden');
@@ -3476,8 +3585,7 @@ function updateCustomAudioShopUI() {
                 const wallpaperBox = document.getElementById('customWallpaperUploadBox'); if (wallpaperBox) wallpaperBox.classList.remove('hidden');
             }
 
-            }
-
+            if (typeof updateBetaTesterUI === 'function') updateBetaTesterUI();
             updateCustomAudioShopUI();
         }
 
@@ -7911,18 +8019,21 @@ async function signInWithGoogleAuthModalV092(){ const st=document.getElementById
 let _sfAutoSaveInProgress=false; let _sfAutoSaveTimer=null;
 function showAutoSaveIndicatorV092(){ const el=document.getElementById('autoSaveIndicatorV092'); if(!el) return; el.classList.remove('hide','done'); el.classList.add('show','saving'); }
 function hideAutoSaveIndicatorV092(){ const el=document.getElementById('autoSaveIndicatorV092'); if(!el) return; el.classList.remove('saving'); el.classList.add('done'); setTimeout(()=>{ el.classList.add('hide'); el.classList.remove('show'); setTimeout(()=>{ el.classList.remove('hide','done'); }, 500); }, 800); }
-async function autoSaveV092(){ if(_sfAutoSaveInProgress) return; _sfAutoSaveInProgress=true; showAutoSaveIndicatorV092(); var _t0=Date.now(); try{ try{ if(typeof saveAccountData==='function') await saveAccountData(); }catch(e){} try{ if(typeof saveUserToServerV092==='function'){ var _p=saveUserToServerV092(); var _timeout=new Promise(function(res){ setTimeout(function(){ res('timeout'); }, 5000); }); await Promise.race([Promise.resolve(_p).catch(function(){ return 'err'; }), _timeout]); } }catch(e){} }catch(e){} finally{ _sfAutoSaveInProgress=false; window._sfLastSaveAt=Date.now(); window._sfDirty=false; hideAutoSaveIndicatorV092(); try{ console.log('[StudyForge] autosave took '+(Date.now()-_t0)+'ms'); }catch(e){} } }
+async function autoSaveV092(){ if(_sfAutoSaveInProgress) return; _sfAutoSaveInProgress=true; var _sfDirtyAtStart=window._sfDirtyAt||0; showAutoSaveIndicatorV092(); var _t0=Date.now(); try{ try{ if(typeof saveAccountData==='function') await saveAccountData(); }catch(e){} try{ if(typeof saveUserToServerV092==='function'){ var _p=saveUserToServerV092(); var _timeout=new Promise(function(res){ setTimeout(function(){ res('timeout'); }, 5000); }); await Promise.race([Promise.resolve(_p).catch(function(){ return 'err'; }), _timeout]); } }catch(e){} }catch(e){} finally{ _sfAutoSaveInProgress=false; window._sfLastSaveAt=Date.now(); if((window._sfDirtyAt||0)===_sfDirtyAtStart) window._sfDirty=false; hideAutoSaveIndicatorV092(); try{ console.log('[StudyForge] autosave took '+(Date.now()-_t0)+'ms'); }catch(e){} } }
 // V107: Own "Warn before closing" setting - stored in localStorage, default ON
 window._sfWarnBeforeClose = (function(){ try{ var v=localStorage.getItem('studyforge_warn_before_close'); return v===null ? true : v!=='false'; }catch(e){ return true; } })();
 window.sfSetWarnBeforeCloseV107 = function(on){ window._sfWarnBeforeClose = !!on; try{ localStorage.setItem('studyforge_warn_before_close', on ? 'true' : 'false'); }catch(e){} };
 try{ document.addEventListener('DOMContentLoaded', function(){ var el=document.getElementById('warnBeforeCloseToggleV107'); if(el) el.checked = !!window._sfWarnBeforeClose; }); }catch(e){}
 // V115: Stronger warning - also warn if you changed something but autosave hasn't run yet
-// _sfDirty = true when you click/type/change anything. Cleared when a save finishes.
+// _sfDirty = true only when something is actually edited (input/change).
+// Clicks and key presses alone do not count, so they cannot re-arm the leave
+// warning after a save. Cleared by saveAccountData() / autosave when a save finishes.
 window._sfDirty = false;
+window._sfDirtyAt = 0;
 window._sfLastSaveAt = Date.now();
 try{
-  ['click','input','change','keydown'].forEach(function(ev){
-    document.addEventListener(ev, function(){ window._sfDirty = true; }, true);
+  ['input','change'].forEach(function(ev){
+    document.addEventListener(ev, function(){ window._sfDirty = true; window._sfDirtyAt = Date.now(); }, true);
   });
 }catch(e){}
 // V115: Smart close warning - only warn if a save is actually in progress
@@ -7963,8 +8074,10 @@ async function applyCloudDataV092(val){
       try{ localStorage.setItem('sf_sync_debug', JSON.stringify({ at: new Date().toISOString(), localCount: _sfCnt(userProfile), cloudCount: _sfCnt(val.profile), localTs: _sfLTs, cloudTs: _sfCTs, keptLocal: _sfKeepLocal })); }catch(e){}
       const _sfLocalKeep = _sfKeepLocal ? { subjectStats: userProfile.subjectStats, prevPeriod: userProfile.prevPeriod, prevPeriodAge: userProfile.prevPeriodAge, prevPeriodStart: userProfile.prevPeriodStart, prevPeriodEnd: userProfile.prevPeriodEnd, lifetime: userProfile.lifetime, periodStart: userProfile.periodStart, statsUpdatedAt: userProfile.statsUpdatedAt } : null;
       const _sfTutDoneLocal = !!userProfile.tutorialDone;
+      const _sfBetaLocal = !!(userProfile.unlockedItems && userProfile.unlockedItems.betaTester);
       Object.assign(userProfile, sfPublicProfileV117(val.profile));
       if (_sfTutDoneLocal || userProfile.tutorialDone) { userProfile.tutorialDone = true; userProfile.tutorialPending = false; }
+      if (_sfBetaLocal) { if (!userProfile.unlockedItems) userProfile.unlockedItems = {}; userProfile.unlockedItems.betaTester = true; }
       if (_sfLocalKeep) { Object.keys(_sfLocalKeep).forEach(k => { if (_sfLocalKeep[k] !== undefined) userProfile[k] = _sfLocalKeep[k]; }); try{ saveAccountData(); }catch(e){} try{ setTimeout(function(){ if(typeof saveUserToServerV092==='function') saveUserToServerV092(); }, 1500); }catch(e){} }
      try{ const _cg = (userProfile && userProfile.gender) || ''; const _cge = document.getElementById('profileGender'); if(_cge && _cg) _cge.value = _cg; }catch(e){}
      try{ const _cb = (userProfile && userProfile.birthday) || ''; const _cbe = document.getElementById('profileBirthday'); if(_cbe && _cb) _cbe.value = _cb; }catch(e){}
@@ -7990,6 +8103,7 @@ async function applyCloudDataV092(val){
     try{ if(typeof renderMaterialList === 'function') renderMaterialList(); }catch(e){}
     try{ if(typeof renderDeckGrid === 'function') renderDeckGrid(); }catch(e){}
     try{ if(typeof renderLeaderboardV092 === 'function') renderLeaderboardV092(); }catch(e){}
+    try{ if(typeof checkRewardsUnlock === 'function') checkRewardsUnlock(); }catch(e){}
     /* V115: No green pill for cloud restore - use floppy disk only, same as autosave */
     if(typeof showAutoSaveIndicatorV092 === 'function'){ showAutoSaveIndicatorV092(); setTimeout(function(){ if(typeof hideAutoSaveIndicatorV092 === 'function') hideAutoSaveIndicatorV092(); }, 1200); }
     return true;
