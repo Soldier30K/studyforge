@@ -10,7 +10,7 @@
     <meta property="og:title" content="StudyForge">
     <meta property="og:description" content="Gamified Study">
     <meta name="twitter:description" content="Gamified Study">
-    <link rel="icon" type="image/svg+xml" href="../assets/images/StudyForge_Icon.svg">
+    <link rel="icon" type="image/svg+xml" href="/assets/images/StudyForge_Icon.svg">
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com/3.4.17"></script>
     <!-- Dexie.js for IndexedDB -->
@@ -1708,7 +1708,7 @@
                         </div>
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <button onclick="openGuideModalV119('gemini')" class="glass-panel p-5 rounded-2xl flex items-center space-x-4 text-left hover:border-brand-500 border border-transparent hover:shadow-lg transition-all">
-                                <img src="../assets/images/geminilogo.png" alt="Gemini" class="w-12 h-12 object-contain flex-shrink-0">
+                                <img src="/assets/images/geminilogo.png" alt="Gemini" class="w-12 h-12 object-contain flex-shrink-0">
                                 <div class="min-w-0">
                                     <h4 class="font-bold text-sm">How to get &amp; set up a Gemini API key</h4>
                                     <p class="text-[11px] text-slate-400 mt-0.5">Free key from Google AI Studio</p>
@@ -1716,7 +1716,7 @@
                                 <i class="fa-solid fa-chevron-right text-slate-400 text-xs ml-auto"></i>
                             </button>
                             <button onclick="openGuideModalV119('groq')" class="glass-panel p-5 rounded-2xl flex items-center space-x-4 text-left hover:border-brand-500 border border-transparent hover:shadow-lg transition-all">
-                                <img src="../assets/images/groqlogo.png" alt="Groq" class="w-12 h-12 object-contain flex-shrink-0" onerror="this.outerHTML='<span class=&quot;w-12 h-12 rounded-2xl bg-orange-500 text-white flex items-center justify-center text-xl flex-shrink-0&quot;><i class=&quot;fa-solid fa-bolt&quot;></i></span>'">
+                                <img src="/assets/images/groqlogo.png" alt="Groq" class="w-12 h-12 object-contain flex-shrink-0" onerror="this.outerHTML='<span class=&quot;w-12 h-12 rounded-2xl bg-orange-500 text-white flex items-center justify-center text-xl flex-shrink-0&quot;><i class=&quot;fa-solid fa-bolt&quot;></i></span>'">
                                 <div class="min-w-0">
                                     <h4 class="font-bold text-sm">How to get &amp; set up a Groq API key</h4>
                                     <p class="text-[11px] text-slate-400 mt-0.5">Free key from GroqCloud</p>
@@ -2381,7 +2381,7 @@
     </div>
 
     <script>
-        // App version: V. 1.63 - number after the decimal is the total GitHub commit count. V1.63 adds gradient mind map colors. Endless Shapes uses ../assets/images/Pattern.png.
+        // App version: V. 1.63 - number after the decimal is the total GitHub commit count. V1.63 adds gradient mind map colors. Endless Shapes uses /assets/images/Pattern.png.
         // Rule: every 0.100 = 1 full version (e.g. 73 commits = V. 0.73, 100 commits = V. 1.00, 173 commits = V. 1.73).
         // Update this number and the navbar label whenever the commit count changes.
         try {
@@ -2536,7 +2536,7 @@
         function sfPreloadPurchaseSfx() {
             try {
                 if (!_sfPurchaseAudioCached) {
-                    _sfPurchaseAudioCached = new Audio("../assets/audio/purchase-sound.m4a");
+                    _sfPurchaseAudioCached = new Audio("/assets/audio/purchase-sound.m4a");
                     _sfPurchaseAudioCached.preload = "auto";
                     _sfPurchaseAudioCached.volume = 0.5;
                     _sfPurchaseAudioCached.load();
@@ -2546,7 +2546,7 @@
         }
         function playPurchaseSfx() {
             try {
-                const purchaseAudio = sfPreloadPurchaseSfx() || new Audio("../assets/audio/purchase-sound.m4a");
+                const purchaseAudio = sfPreloadPurchaseSfx() || new Audio("/assets/audio/purchase-sound.m4a");
                 purchaseAudio.volume = 0.5;
                 try { purchaseAudio.currentTime = 0; } catch (e) {}
                 const _pr = purchaseAudio.play();
@@ -2560,7 +2560,7 @@
         function sfPreloadPageFlipSfx() {
             try {
                 if (!_sfPageFlipAudioCached) {
-                    _sfPageFlipAudioCached = new Audio("../assets/audio/page-flip.mp3");
+                    _sfPageFlipAudioCached = new Audio("/assets/audio/page-flip.mp3");
                     _sfPageFlipAudioCached.preload = "auto";
                     _sfPageFlipAudioCached.volume = 0.4;
                     _sfPageFlipAudioCached.load();
@@ -2570,7 +2570,7 @@
         }
         function playPageFlipSfx() {
             try {
-                const flipAudio = sfPreloadPageFlipSfx() || new Audio("../assets/audio/page-flip.mp3");
+                const flipAudio = sfPreloadPageFlipSfx() || new Audio("/assets/audio/page-flip.mp3");
                 flipAudio.volume = 0.4;
                 try { flipAudio.currentTime = 0; } catch (e) {}
                 const _pr = flipAudio.play();
@@ -2584,7 +2584,7 @@
         function sfPreloadLightSwitchSfx() {
             try {
                 if (!_sfLightSwitchAudioCached) {
-                    _sfLightSwitchAudioCached = new Audio("../assets/audio/light-switch.mp3");
+                    _sfLightSwitchAudioCached = new Audio("/assets/audio/light-switch.mp3");
                     _sfLightSwitchAudioCached.preload = "auto";
                     _sfLightSwitchAudioCached.volume = 0.5;
                     _sfLightSwitchAudioCached.load();
@@ -2594,7 +2594,7 @@
         }
         function playLightSwitchSfx() {
             try {
-                const a = sfPreloadLightSwitchSfx() || new Audio("../assets/audio/light-switch.mp3");
+                const a = sfPreloadLightSwitchSfx() || new Audio("/assets/audio/light-switch.mp3");
                 a.volume = 0.5;
                 try { a.currentTime = 0; } catch (e) {}
                 const _pr = a.play();
@@ -2609,7 +2609,7 @@
         function sfPreloadGearSfx() {
             try {
                 if (!_sfGearAudioCached) {
-                    _sfGearAudioCached = new Audio("../assets/audio/gear-sound.m4a");
+                    _sfGearAudioCached = new Audio("/assets/audio/gear-sound.m4a");
                     _sfGearAudioCached.preload = "auto";
                     _sfGearAudioCached.volume = 0.5;
                     _sfGearAudioCached.load();
@@ -2619,7 +2619,7 @@
         }
         function playGearSfx() {
             try {
-                const a = sfPreloadGearSfx() || new Audio("../assets/audio/gear-sound.m4a");
+                const a = sfPreloadGearSfx() || new Audio("/assets/audio/gear-sound.m4a");
                 a.volume = 0.5;
                 try { a.currentTime = 0; } catch (e) {}
                 const _pr = a.play();
@@ -2634,7 +2634,7 @@
         function sfPreloadIceCrackSfx() {
             try {
                 if (!_sfIceCrackAudioCached) {
-                    _sfIceCrackAudioCached = new Audio("../assets/audio/ice-crack.m4a");
+                    _sfIceCrackAudioCached = new Audio("/assets/audio/ice-crack.m4a");
                     _sfIceCrackAudioCached.preload = "auto";
                     _sfIceCrackAudioCached.volume = 0.5;
                     _sfIceCrackAudioCached.load();
@@ -2644,7 +2644,7 @@
         }
         function playIceCrackSfx() {
             try {
-                const a = sfPreloadIceCrackSfx() || new Audio("../assets/audio/ice-crack.m4a");
+                const a = sfPreloadIceCrackSfx() || new Audio("/assets/audio/ice-crack.m4a");
                 a.volume = 0.5;
                 try { a.currentTime = 0; } catch (e) {}
                 const _pr = a.play();
@@ -4061,9 +4061,9 @@ function applyMindMapPattern() {
     if (!wrapper || !cyEl) return;
 
     // Clear previous pattern styles & native grid
-    // NOTE: .cy-wrapper in generateMindMap() has ../assets/images/Pattern.png in a STYLESHEET rule.
+    // NOTE: .cy-wrapper in generateMindMap() has /assets/images/Pattern.png in a STYLESHEET rule.
     // Clearing inline backgroundImage ('') does NOT beat that rule, so 'none'/'cy-grid'
-    // used to fall through and still show ../assets/images/Pattern.png. They must set inline 'none'.
+    // used to fall through and still show /assets/images/Pattern.png. They must set inline 'none'.
     wrapper.classList.remove('cy-pattern-png', 'cy-pattern-blueprint', 'cy-pattern-dots', 'cy-pattern-cy-grid', 'cy-pattern-none');
     wrapper.style.backgroundImage = '';
     wrapper.style.backgroundRepeat = '';
@@ -4078,9 +4078,9 @@ function applyMindMapPattern() {
     if (oldGrid) oldGrid.remove();
 
     if (pattern === 'pattern-png') {
-        // Endless Shapes: tile ../assets/images/Pattern.png over the solid or gradient fill
+        // Endless Shapes: tile /assets/images/Pattern.png over the solid or gradient fill
         wrapper.style.backgroundColor = bgColor;
-        const pat = "url('../assets/images/Pattern.png')";
+        const pat = "url('/assets/images/Pattern.png')";
         if (_prefs && _prefs.bgGrad) {
             wrapper.style.backgroundImage = pat + ', ' + bgFill;
             wrapper.style.backgroundSize = '280px 280px, auto';
@@ -4107,7 +4107,7 @@ function applyMindMapPattern() {
         wrapper.style.backgroundSize = '22px 22px' + ((_prefs && _prefs.bgGrad) ? ', auto' : '');
         wrapper.style.backgroundRepeat = 'repeat';
     } else if (pattern === 'none') {
-        // Solid Color: inline 'none' beats the .cy-wrapper stylesheet ../assets/images/Pattern.png rule.
+        // Solid Color: inline 'none' beats the .cy-wrapper stylesheet /assets/images/Pattern.png rule.
         wrapper.classList.add('cy-pattern-none');
         wrapper.style.backgroundImage = (_prefs && _prefs.bgGrad) ? bgFill : 'none';
         wrapper.style.backgroundBlendMode = 'normal';
@@ -7819,7 +7819,7 @@ ${content.slice(0, 12000)}`;
                     #mindMapCanvas { padding: 0 !important; background: transparent !important; border: none !important; overflow: visible !important; }
                     .cy-wrapper {
                         background-color: #1d63b8;
-                        background-image: url('../assets/images/Pattern.png');
+                        background-image: url('/assets/images/Pattern.png');
                         background-repeat: repeat;
                         background-size: 280px 280px;
                         background-position: top left;
@@ -7978,7 +7978,7 @@ ${content.slice(0, 12000)}`;
                         sfApplyMindMapNodeStyle(cy, sfMindMapColorPrefs());
                     }
 
-                    // V1.10 Surroundings Barriers & ../assets/images/Pattern.png Tiled Background
+                    // V1.10 Surroundings Barriers & /assets/images/Pattern.png Tiled Background
                     setupMindMapBarriers(cy);
                     applyMindMapPattern();
 
@@ -9486,7 +9486,7 @@ async function sfRegisterPushV096(){
       return null;
     }
     if(Notification.permission!=='granted') return null;
-    var reg=await navigator.serviceWorker.register('../firebase-messaging-sw.js');
+    var reg=await navigator.serviceWorker.register('/firebase-messaging-sw.js');
     var mod=await import("https://www.gstatic.com/firebasejs/13.2.0/firebase-messaging.js");
     var app=window._sfFirebaseAppGetter ? window._sfFirebaseAppGetter() : null;
     if(!app){ console.warn('[StudyForge] Push: Firebase app not ready yet.'); return null; }
@@ -12756,10 +12756,10 @@ function resetExam() {
 
 <script id="sf-stickers-js">
 /* Answer stickers: NICE -> NICE -> SICK on correct streak, OOF -> BAD on wrong streak.
-   Put ../assets/images/NICE.png, ../assets/images/SICK.png, ../assets/images/OOF.png, ../assets/images/BAD.png in the same folder as this HTML file. */
+   Put /assets/images/NICE.png, /assets/images/SICK.png, /assets/images/OOF.png, /assets/images/BAD.png in the same folder as this HTML file. */
 (function(){
   const streak = { quiz:{good:0,bad:0}, flash:{good:0,bad:0} };
-  const FALLBACK = { '../assets/images/NICE.png':'👍', '../assets/images/SICK.png':'🔥', '../assets/images/OOF.png':'😬', '../assets/images/BAD.png':'💀' };
+  const FALLBACK = { '/assets/images/NICE.png':'👍', '/assets/images/SICK.png':'🔥', '/assets/images/OOF.png':'😬', '/assets/images/BAD.png':'💀' };
   let layer = null, live = 0, raf = 0;
 
   function getLayer(){
@@ -12812,10 +12812,10 @@ function resetExam() {
     let file;
     if (correct){
       s.good++; s.bad = 0;
-      file = s.good >= 3 ? '../assets/images/SICK.png' : '../assets/images/NICE.png';
+      file = s.good >= 3 ? '/assets/images/SICK.png' : '/assets/images/NICE.png';
     } else {
       s.bad++; s.good = 0;
-      file = s.bad >= 2 ? '../assets/images/BAD.png' : '../assets/images/OOF.png';
+      file = s.bad >= 2 ? '/assets/images/BAD.png' : '/assets/images/OOF.png';
     }
     spawn(file);
   };
@@ -13023,7 +13023,7 @@ window.useManualForMathBreaker = useManualForMathBreaker;
     <div id="guideModalV119" class="hidden fixed inset-0 z-[10000] bg-slate-950/70 flex items-center justify-center p-4" onclick="if(event.target===this) closeGuideModalV119()">
         <div class="bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 rounded-3xl shadow-2xl w-full max-w-lg max-h-[90vh] flex flex-col border border-slate-200 dark:border-slate-700">
             <div class="flex items-center space-x-3 p-5 border-b border-slate-200 dark:border-slate-800">
-                <img src="../assets/images/geminilogo.png" alt="Gemini" class="w-9 h-9 object-contain">
+                <img src="/assets/images/geminilogo.png" alt="Gemini" class="w-9 h-9 object-contain">
                 <h3 class="font-bold text-sm flex-1">How to get &amp; set up a Gemini API key</h3>
             </div>
             <div class="p-5 space-y-5 overflow-y-auto text-xs leading-relaxed">
@@ -13034,12 +13034,12 @@ window.useManualForMathBreaker = useManualForMathBreaker;
                 <div class="space-y-2">
                     <p class="font-bold text-brand-500">Step 2</p>
                     <p>Click/press the key button.</p>
-                    <img src="../assets/images/gemini1.png" alt="Click the key button in Google AI Studio" class="w-full rounded-xl border border-slate-200 dark:border-slate-700">
+                    <img src="/assets/images/gemini1.png" alt="Click the key button in Google AI Studio" class="w-full rounded-xl border border-slate-200 dark:border-slate-700">
                 </div>
                 <div class="space-y-2">
                     <p class="font-bold text-brand-500">Step 3</p>
                 <p>Create a new key or use an already existing key. If you choose to create a new key, naming it or choosing an imported project is optional.</p>
-                    <img src="../assets/images/gemini2.png" alt="Create a new key or use an existing key" class="w-full rounded-xl border border-slate-200 dark:border-slate-700">
+                    <img src="/assets/images/gemini2.png" alt="Create a new key or use an existing key" class="w-full rounded-xl border border-slate-200 dark:border-slate-700">
                 </div>
                 <p class="text-[11px] text-slate-400">Then copy the key and paste it into the API key field in Settings.</p>
             </div>
@@ -13052,7 +13052,7 @@ window.useManualForMathBreaker = useManualForMathBreaker;
     <div id="guideModalGroq" class="hidden fixed inset-0 z-[10000] bg-slate-950/70 flex items-center justify-center p-4" onclick="if(event.target===this) closeGuideModalV119()">
         <div class="bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 rounded-3xl shadow-2xl w-full max-w-lg max-h-[90vh] flex flex-col border border-slate-200 dark:border-slate-700">
             <div class="flex items-center space-x-3 p-5 border-b border-slate-200 dark:border-slate-800">
-                <img src="../assets/images/groqlogo.png" alt="Groq" class="w-9 h-9 object-contain" onerror="this.outerHTML='<span class=&quot;w-9 h-9 rounded-xl bg-orange-500 text-white flex items-center justify-center text-sm flex-shrink-0&quot;><i class=&quot;fa-solid fa-bolt&quot;></i></span>'">
+                <img src="/assets/images/groqlogo.png" alt="Groq" class="w-9 h-9 object-contain" onerror="this.outerHTML='<span class=&quot;w-9 h-9 rounded-xl bg-orange-500 text-white flex items-center justify-center text-sm flex-shrink-0&quot;><i class=&quot;fa-solid fa-bolt&quot;></i></span>'">
                 <h3 class="font-bold text-sm flex-1">How to get &amp; set up a Groq API key</h3>
             </div>
             <div class="p-5 space-y-5 overflow-y-auto text-xs leading-relaxed">
@@ -13063,12 +13063,12 @@ window.useManualForMathBreaker = useManualForMathBreaker;
                 <div class="space-y-2">
                     <p class="font-bold text-brand-500">Step 2</p>
                     <p>Click/press Create API Key.</p>
-                    <img src="../assets/images/groq1.png" alt="Click Create API Key in GroqCloud" class="w-full rounded-xl border border-slate-200 dark:border-slate-700">
+                    <img src="/assets/images/groq1.png" alt="Click Create API Key in GroqCloud" class="w-full rounded-xl border border-slate-200 dark:border-slate-700">
                 </div>
                 <div class="space-y-2">
                     <p class="font-bold text-brand-500">Step 3</p>
                     <p>Copy the key because it can't be shown again. If you want to create a new key, click/press API Keys in the top right, or inside the sidebar on mobile (press the hamburger icon).</p>
-                    <img src="../assets/images/groq2.png" alt="Copy the API key" class="w-full rounded-xl border border-slate-200 dark:border-slate-700">
+                    <img src="/assets/images/groq2.png" alt="Copy the API key" class="w-full rounded-xl border border-slate-200 dark:border-slate-700">
                 </div>
                 <p class="text-[11px] text-slate-400">Then paste the key into the API key field in Settings.</p>
             </div>
@@ -14113,7 +14113,7 @@ document.addEventListener('paste', function(e){
   // Monaco is served from this app's local vendor folder. Keep 0.52.2 because
   // this integration uses the AMD loader (min/vs/loader.js).
   const MONACO_VERSION = '0.52.2';
-  const MONACO_BASE = new URL('../vendor/monaco-editor/min', document.baseURI).href.replace(/\/$/, '');
+  const MONACO_BASE = new URL('/vendor/monaco-editor/min', document.baseURI).href.replace(/\/$/, '');
   let st = { task: null, hintsShown: 0, foldedScore: null };
   let practiceEditor = null;
   let practiceSaveTimer = null;
@@ -14152,7 +14152,7 @@ document.addEventListener('paste', function(e){
       const existing = document.querySelector('script[data-sf-monaco-loader="v1"]');
       if (existing) {
         existing.addEventListener('load', finish, { once: true });
-        existing.addEventListener('error', () => reject(new Error('Local Monaco assets are missing. Expected ../vendor/monaco-editor/min/vs/loader.js.')), { once: true });
+        existing.addEventListener('error', () => reject(new Error('Local Monaco assets are missing. Expected /vendor/monaco-editor/min/vs/loader.js.')), { once: true });
         if (window.require) finish();
         return;
       }
@@ -14161,7 +14161,7 @@ document.addEventListener('paste', function(e){
       script.async = true;
       script.dataset.sfMonacoLoader = 'v1';
       script.onload = finish;
-      script.onerror = () => reject(new Error('Local Monaco assets are missing. Expected ../vendor/monaco-editor/min/vs/loader.js (Monaco ' + MONACO_VERSION + ').'));
+      script.onerror = () => reject(new Error('Local Monaco assets are missing. Expected /vendor/monaco-editor/min/vs/loader.js (Monaco ' + MONACO_VERSION + ').'));
       document.head.appendChild(script);
     }).catch(err => {
       if (!window.require) {
@@ -14499,7 +14499,7 @@ document.addEventListener('paste', function(e){
   function render(){
     const st = STEPS[S.id], box = S.els.box, keys = Object.keys(STEPS);
     box.classList.toggle('hero', !!st.hero);
-    box.innerHTML = (st.hero ? '<div class="sf-tour-hero"><div class="sf-tour-welcome">Welcome to</div><img src="../assets/images/StudyForge_Icon.svg" alt="StudyForge logo" class="sf-tour-logo"><div class="sf-tour-brand">Study<span>Forge</span></div></div>' : '') + '<div class="sf-tour-title"></div><div class="sf-tour-text"></div><div class="sf-tour-info" data-t="info"></div><div class="sf-tour-choices"></div>' +
+    box.innerHTML = (st.hero ? '<div class="sf-tour-hero"><div class="sf-tour-welcome">Welcome to</div><img src="/assets/images/StudyForge_Icon.svg" alt="StudyForge logo" class="sf-tour-logo"><div class="sf-tour-brand">Study<span>Forge</span></div></div>' : '') + '<div class="sf-tour-title"></div><div class="sf-tour-text"></div><div class="sf-tour-info" data-t="info"></div><div class="sf-tour-choices"></div>' +
       '<div class="sf-tour-row"><button type="button" data-t="skip" class="sf-tour-link">Skip tour</button><span style="flex:1"></span>' +
       (S.hist.length ? '<button type="button" data-t="back" class="sf-tour-btn ghost">Back</button>' : '') +
       (st.choices ? '' : '<button type="button" data-t="next" class="sf-tour-btn">' + (st.finish ? 'Finish' : 'Next') + '</button>') + '</div>';
@@ -14921,10 +14921,10 @@ document.addEventListener('paste', function(e){
   ];
   var BYID = {}; THEMES.forEach(function(t){ BYID[t.id] = t; });
   var TOTAL_W = THEMES.reduce(function(n, t){ return n + t.w; }, 0);
-  /* Sound files: drop your own into the ../assets/audio folder (same names). .mp3 is tried first, then .wav. Missing files = silent. */
+  /* Sound files: drop your own into the /assets/audio folder (same names). .mp3 is tried first, then .wav. Missing files = silent. */
   var SFX = {
-    tick: { files: ['../assets/audio/spin-tick.mp3', '../assets/audio/spin-tick.wav'], vol: 0.35 },
-    win:  { files: ['../assets/audio/spin-win.mp3',  '../assets/audio/spin-win.wav'],  vol: 0.8 }
+    tick: { files: ['/assets/audio/spin-tick.mp3', '/assets/audio/spin-tick.wav'], vol: 0.35 },
+    win:  { files: ['/assets/audio/spin-win.mp3',  '/assets/audio/spin-win.wav'],  vol: 0.8 }
   };
   var busy = false, sfxSrc = {}, sfxAudio = {}, sfxLoadPromise = {}, lastTickAt = 0, cdTimer = null;
 
