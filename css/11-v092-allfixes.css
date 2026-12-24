@@ -1,0 +1,17 @@
+
+  #toastV092{ position:fixed; right:16px; bottom:88px; z-index:9999; max-width:320px; background:#0f172a; color:#fff; padding:12px 16px; border-radius:14px; font-size:12px; font-weight:600; box-shadow:0 10px 30px rgba(0,0,0,.35); opacity:0; transform:translateY(16px); transition:all .25s ease; pointer-events:none; }
+  #toastV092.show{ opacity:1; transform:translateY(0); pointer-events:auto; }
+  #toastV092.success{ background:#059669; } #toastV092.error{ background:#dc2626; } #toastV092.warn{ background:#d97706; }
+  .user-card-v092{ display:flex; gap:12px; align-items:center; padding:12px; border-radius:18px; background:rgba(255,255,255,.75); border:1px solid rgba(255,255,255,.3); cursor:pointer; }
+  .dark .user-card-v092{ background:rgba(15,23,42,.75); border-color:rgba(255,255,255,.08); }
+  .user-card-pfp-v092{ width:52px; height:52px; border-radius:14px; background:#ef4444; color:#fff; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:12px; flex-shrink:0; overflow:hidden; }
+  .user-card-username-v092{ background:#22c55e; color:#fff; padding:6px 10px; border-radius:10px; font-size:12px; font-weight:800; display:inline-block; }
+  .lb-row-v092{ display:flex; align-items:center; gap:10px; padding:12px 14px; border-radius:16px; background:#ef4444; color:#fff; cursor:pointer; font-size:12px; font-weight:700; }
+  .dark .lb-row-v092{ background:#dc2626; }
+  .lb-row-v092 .lb-username{ flex:1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .lb-row-v092 .lb-grade{ background:rgba(0,0,0,.25); padding:2px 8px; border-radius:999px; font-size:11px; }
+  .winrate-wrap-v092{ position:relative; display:inline-block; cursor:pointer; }
+  .winrate-tip-v092{ display:none; position:absolute; bottom:130%; left:50%; transform:translateX(-50%); background:#0f172a; color:#fff; padding:8px 10px; border-radius:10px; font-size:11px; white-space:nowrap; z-index:9999; }
+  .winrate-tip-v092.show{ display:block; }
+  #birthdayConfirmModalV092{ position:fixed; inset:0; z-index:9999; display:none; align-items:center; justify-content:center; background:rgba(2,6,23,.8); padding:16px; }
+  #birthdayConfirmModalV092.open{ display:flex; }

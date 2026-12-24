@@ -1,0 +1,11 @@
+
+/* V1.59: Freeze Streak scene + top-bar snowflake pop */
+#sfFreezeSceneV159{position:fixed;inset:0;z-index:100000;pointer-events:none;display:flex;align-items:center;justify-content:center;padding:16px}
+#sfFreezeSceneV159 .sf-fz-flash{position:absolute;inset:0;opacity:0;background:radial-gradient(circle at 50% 40%,rgba(224,242,254,.95),rgba(56,189,248,.55) 55%,rgba(14,165,233,.35));animation:sfFzFlash 1.8s ease-out forwards}
+@keyframes sfFzFlash{0%{opacity:0}10%{opacity:.85}55%{opacity:.85}100%{opacity:0}}
+#sfFreezeSceneV159 .sf-fz-text{position:relative;display:flex;align-items:center;gap:.6rem;max-width:92vw;padding:.9rem 1.3rem;border-radius:1rem;background:rgba(15,23,42,.82);color:#e0f2fe;font-weight:800;font-size:1rem;text-align:center;box-shadow:0 8px 30px rgba(14,165,233,.35);opacity:0;animation:sfFzText 3s ease-in-out forwards}
+@keyframes sfFzText{0%{opacity:0;transform:translateY(10px)}15%{opacity:1;transform:none}75%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes sfFzPop{0%{transform:scale(1)}40%{transform:scale(1.35)}100%{transform:scale(1)}}
+#navStreakDisplay{display:inline-block}
+#navStreakDisplay.sf-fz-pop{animation:sfFzPop .6s ease-out}
+@media (prefers-reduced-motion:reduce){#sfFreezeSceneV159 .sf-fz-flash{animation:none;opacity:0}#navStreakDisplay.sf-fz-pop{animation:none}}

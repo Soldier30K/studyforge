@@ -1,0 +1,48 @@
+
+  /* Gradient themes: backgrounds that use the brand colour become the gradient; text/borders keep the first colour */
+  html.sf-grad .bg-brand-500, html.sf-grad .bg-brand-600, html.sf-grad .hover\:bg-brand-600:hover { background-image: var(--sf-grad) !important; }
+  /* Fonts apply to TITLES only (page titles, big headings, username), never to small text. */
+  html.sf-font-on :is(h1, h2, h3, h4):not(.text-xs):not(.text-sm):not([class*="text-["]),
+  html.sf-font-on :is(.font-black, .font-extrabold):is(.text-lg, .text-xl, .text-2xl, .text-3xl, .text-4xl, .text-5xl, .text-6xl, .text-7xl),
+  html.sf-font-on :is(#loggedInUserDisplay, #profileUsernameDisplay) { font-family: var(--app-font) !important; }
+  /* The FNF side banner never changes font */
+  html.sf-font-on #fnfSideBanner, html.sf-font-on #fnfSideBanner * { font-family: 'Inter', sans-serif !important; }
+  html.sf-grad .bg-brand-500:hover { filter: brightness(1.08); }
+  /* Gradient text (logo "Forge", brand-coloured headings, labels and icons). Elements that already have a background of their own stay solid. */
+  html.sf-grad .text-brand-500:not([class*="bg-"]) { background-image: var(--sf-grad); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent !important; text-decoration-color: var(--brand-custom); }
+  #sfSpinModal { position: fixed; inset: 0; z-index: 100000; display: none; align-items: center; justify-content: center; background: rgba(2,6,23,.92); backdrop-filter: blur(6px); padding: 16px; }
+  #sfSpinModal.sfsp-open { display: flex; }
+  .sfsp-wrap { width: 100%; max-width: 900px; text-align: center; color: #fff; position: relative; z-index: 2; }
+  .sfsp-title { font-size: 28px; font-weight: 800; color: #fde047; margin-bottom: 18px; text-shadow: 0 2px 12px rgba(0,0,0,.6); }
+  .sfsp-stage { position: relative; padding: 14px 0; }
+  .sfsp-viewport { position: relative; overflow: hidden; height: 196px; background: rgba(15,23,42,.9); border-top: 3px solid #ca8a04; border-bottom: 3px solid #ca8a04; }
+  .sfsp-viewport::before, .sfsp-viewport::after { content: ""; position: absolute; top: 0; bottom: 0; width: 22%; z-index: 3; pointer-events: none; }
+  .sfsp-viewport::before { left: 0; background: linear-gradient(90deg, rgba(2,6,23,.92), transparent); }
+  .sfsp-viewport::after { right: 0; background: linear-gradient(270deg, rgba(2,6,23,.92), transparent); }
+  .sfsp-track { display: flex; gap: 10px; padding: 8px 0; will-change: transform; }
+  .sfsp-card { box-sizing: border-box; flex: 0 0 140px; height: 180px; border-radius: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; border: 1px solid rgba(255,255,255,.08); transition: filter .4s, transform .4s; }
+  .sfsp-sw { width: 84px; height: 84px; border-radius: 22px; box-shadow: inset 0 0 0 2px rgba(255,255,255,.25), 0 6px 18px rgba(0,0,0,.45); }
+  .sfsp-name { font-weight: 800; font-size: 15px; line-height: 1.1; padding: 0 6px; }
+  .sfsp-rar { font-size: 12px; font-weight: 700; margin-top: -4px; }
+  .sfsp-ptr { position: absolute; left: 50%; width: 0; height: 0; margin-left: -16px; z-index: 4; border-left: 16px solid transparent; border-right: 16px solid transparent; }
+  .sfsp-ptr.top { top: 0; border-top: 20px solid #facc15; }
+  .sfsp-ptr.bot { bottom: 0; border-bottom: 20px solid #facc15; }
+  .sfsp-done .sfsp-card:not(.sfsp-win) { filter: brightness(.35) blur(1px); }
+  .sfsp-card.sfsp-win { transform: scale(1.12); animation: sfspPulse .5s ease-in-out infinite alternate; z-index: 5; }
+  @keyframes sfspPulse { from { box-shadow: 0 0 10px 2px rgba(250,204,21,.5); } to { box-shadow: 0 0 34px 10px rgba(250,204,21,.95); } }
+  #sfSpResult { min-height: 76px; margin-top: 16px; opacity: 0; transition: opacity .4s; }
+  #sfSpResult.show { opacity: 1; }
+  #sfSpDone { margin-top: 12px; padding: 10px 28px; border-radius: 12px; font-weight: 800; font-size: 14px; color: #fff; border: 0; cursor: pointer; display: none; }
+  #sfSpConfetti { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 1; }
+  #sfSpConfetti i { position: absolute; top: -20px; width: 9px; height: 15px; border-radius: 2px; animation: sfspFall 2.2s linear forwards; }
+  @keyframes sfspFall { to { transform: translateY(110vh) rotate(720deg); opacity: .9; } }
+  .sf-font-tile { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 84px; height: 62px; border-radius: 12px; border: 2px solid rgba(148,163,184,.35); background: rgba(148,163,184,.1); cursor: pointer; position: relative; padding: 2px; }
+  .sf-font-tile .sf-font-aa { font-size: 22px; line-height: 1.1; font-weight: 700; }
+  .sf-font-tile .sf-font-nm { font-size: 9px; opacity: .75; margin-top: 2px; text-align: center; line-height: 1.1; font-family: sans-serif; }
+  .sf-font-tile.active { border-color: var(--brand-custom, #10b981); box-shadow: 0 0 0 2px var(--brand-custom, #10b981); }
+  .sf-font-tile.locked { opacity: .35; cursor: not-allowed; filter: grayscale(.6); }
+  .sf-font-tile.locked::after { content: "\f023"; font-family: "Font Awesome 6 Free"; font-weight: 900; position: absolute; top: 3px; right: 5px; font-size: 10px; }
+  .sf-theme-sw { width: 44px; height: 44px; border-radius: 12px; border: 2px solid transparent; position: relative; cursor: pointer; flex-shrink: 0; box-shadow: inset 0 0 0 1px rgba(255,255,255,.25); }
+  .sf-theme-sw.active { border-color: #fff; outline: 3px solid var(--brand-custom, #10b981); }
+  .sf-theme-sw.locked { opacity: .3; cursor: not-allowed; filter: grayscale(.6); }
+  .sf-theme-sw.locked::after { content: "\f023"; font-family: "Font Awesome 6 Free"; font-weight: 900; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 14px; text-shadow: 0 1px 3px rgba(0,0,0,.7); }

@@ -1,0 +1,286 @@
+
+/* V3 — visual pass for the dedicated Coding Exam workspace */
+body.sf-code-exam-active {
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  background: #0a1020 !important;
+  color: #e8edf6 !important;
+}
+body.sf-code-exam-active #appContainer {
+  display: none !important;
+}
+body.sf-code-exam-active #autoSaveIndicatorV092,
+body.sf-code-exam-active #fnfSideBanner,
+body.sf-code-exam-active #startupLoader,
+body.sf-code-exam-active #mobileDrawer {
+  display: none !important;
+}
+#codeExamPlayView.sf-code-exam-workspace {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 10050 !important;
+  display: flex !important;
+  width: 100vw !important;
+  max-width: none !important;
+  height: 100vh !important;
+  height: 100dvh !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 12px clamp(12px, 1.15vw, 20px) 10px !important;
+  gap: 11px !important;
+  overflow: hidden !important;
+  color: #e8edf6 !important;
+  background: #0a1020 !important;
+  isolation: isolate !important;
+  box-sizing: border-box !important;
+}
+#codeExamPlayView.sf-code-exam-workspace.hidden {
+  display: none !important;
+}
+/* The header mirrors the three zones in the reference concept: identity, primary status, output controls. */
+#codeExamPlayView .sf-exam-topbar {
+  display: grid !important;
+  grid-template-columns: minmax(250px, 24%) minmax(340px, 1fr) minmax(220px, 23%) !important;
+  flex: 0 0 62px !important;
+  min-height: 62px !important;
+  gap: 11px !important;
+}
+#codeExamPlayView .sf-exam-top-segment {
+  min-width: 0 !important;
+  padding: 8px 12px !important;
+  gap: 11px !important;
+  border: 1.5px solid rgba(235, 242, 252, .92) !important;
+  border-radius: 13px !important;
+  background: #0b1428 !important;
+  box-shadow: 0 5px 18px rgba(0,0,0,.12) !important;
+}
+#codeExamPlayView .sf-exam-icon-btn {
+  width: 40px !important;
+  height: 40px !important;
+  min-width: 40px !important;
+  border: 1.5px solid rgba(235,242,252,.88) !important;
+  border-radius: 10px !important;
+  background: #111d34 !important;
+  color: #f8fafc !important;
+  transition: background .15s ease, border-color .15s ease, transform .15s ease !important;
+}
+#codeExamPlayView .sf-exam-icon-btn:hover {
+  background: #1b2a45 !important;
+  border-color: #10b981 !important;
+}
+#codeExamPlayView .sf-exam-brand-mark {
+  width: 42px !important;
+  height: 42px !important;
+  border-radius: 12px !important;
+  box-shadow: 0 5px 16px rgba(16,185,129,.2) !important;
+}
+#codeExamPlayView .sf-exam-top-center {
+  justify-content: space-between !important;
+  gap: 18px !important;
+}
+#codeExamPlayView #codeExamProgressLabel {
+  font-size: 12px !important;
+  color: #f8fafc !important;
+  letter-spacing: .01em !important;
+}
+#codeExamPlayView #codeExamCompletionLabel {
+  color: #34d399 !important;
+  font-size: 11px !important;
+  letter-spacing: .055em !important;
+}
+#codeExamPlayView .sf-exam-progress-track {
+  height: 6px !important;
+  background: #26344c !important;
+}
+#codeExamPlayView .sf-exam-progress-track > span {
+  background: linear-gradient(90deg,#0ea675,#34d399) !important;
+}
+#codeExamPlayView #codeExamTimerDisplay {
+  font-size: 20px !important;
+  line-height: 1 !important;
+  letter-spacing: -.035em !important;
+}
+/* Balanced 3-column work area: task 22%, editor ~51%, output 25%. */
+#codeExamPlayView .sf-exam-workspace-grid {
+  display: grid !important;
+  grid-template-columns: minmax(250px, 22%) minmax(0, 1fr) 7px minmax(290px, 25%) !important;
+  gap: 11px !important;
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  width: 100% !important;
+}
+#codeExamPlayView .sf-exam-panel {
+  min-width: 0 !important;
+  min-height: 0 !important;
+  border: 1.5px solid rgba(235,242,252,.9) !important;
+  border-radius: 13px !important;
+  background: #0e182c !important;
+  box-shadow: 0 8px 25px rgba(0,0,0,.14) !important;
+}
+#codeExamPlayView .sf-exam-panel-head {
+  min-height: 52px !important;
+  padding: 10px 13px !important;
+  border-bottom: 1px solid rgba(148,163,184,.19) !important;
+  background: rgba(255,255,255,.015) !important;
+}
+#codeExamPlayView .sf-exam-task-scroll {
+  padding: 20px 17px !important;
+  scrollbar-width: thin;
+  scrollbar-color: #34445f transparent;
+}
+#codeExamPlayView .sf-exam-question-title {
+  max-width: 100% !important;
+  font-size: clamp(18px, 1.25vw, 22px) !important;
+  font-weight: 750 !important;
+  line-height: 1.32 !important;
+  letter-spacing: -.025em !important;
+  color: #f7f9fc !important;
+}
+#codeExamPlayView .sf-exam-task-copy {
+  font-size: 13px !important;
+  line-height: 1.75 !important;
+  color: #c4cedd !important;
+}
+#codeExamPlayView #codeExamTaskExpected {
+  color: #dbe4f1 !important;
+  font-size: 11.5px !important;
+  line-height: 1.55 !important;
+}
+#codeExamPlayView .sf-exam-task-scroll section.rounded-xl {
+  border: 1px solid #2b3b55 !important;
+  border-radius: 11px !important;
+  background: #0a1427 !important;
+  padding: 13px !important;
+}
+#codeExamPlayView .sf-exam-nav-grid button {
+  height: 38px !important;
+  border: 1px solid #35445d !important;
+  border-radius: 9px !important;
+  background: #1a2940 !important;
+  color: #dce5f2 !important;
+}
+#codeExamPlayView .sf-exam-nav-grid button:hover {
+  border-color: #10b981 !important;
+  background: #203a45 !important;
+}
+#codeExamPlayView .sf-exam-code-panel {
+  border-color: rgba(235,242,252,.92) !important;
+  border-radius: 13px !important;
+  background: #1e1e1e !important;
+  box-shadow: 0 12px 30px rgba(0,0,0,.2) !important;
+}
+#codeExamPlayView .sf-exam-editor-toolbar {
+  min-height: 52px !important;
+  padding: 7px 12px !important;
+  border-bottom: 1px solid #343b47 !important;
+  background: #111827 !important;
+}
+#codeExamPlayView #codeExamEditorHost {
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  height: auto !important;
+  background: #1e1e1e !important;
+}
+#codeExamPlayView #codeExamEditor,
+#codeExamPlayView #codeExamEditorFallback {
+  height: 100% !important;
+  min-height: 0 !important;
+}
+#codeExamPlayView .sf-exam-code-panel > .border-t {
+  min-height: 34px !important;
+  padding: 7px 12px !important;
+  border-color: #343b47 !important;
+  background: #171717 !important;
+}
+#codeExamPlayView #codeExamSaveStatus {
+  color: #34d399 !important;
+}
+#codeExamPlayView .sf-exam-resize-handle {
+  width: 7px !important;
+  border-radius: 99px !important;
+  background: #2a3850 !important;
+  cursor: col-resize !important;
+}
+#codeExamPlayView .sf-exam-resize-handle:hover,
+#codeExamPlayView .sf-exam-resize-handle.dragging {
+  background: #10b981 !important;
+}
+#codeExamPlayView #codeExamOutputPanel {
+  background: #050c0a !important;
+  border-radius: 3px !important;
+  border: 1.5px solid rgba(235,242,252,.92) !important;
+  box-shadow: 0 12px 30px rgba(0,0,0,.2) !important;
+}
+#codeExamPlayView #codeExamOutputPanel .sf-exam-panel-head {
+  min-height: 45px !important;
+  background: #07130f !important;
+  border-bottom: 1px solid #1c3a2b !important;
+}
+#codeExamPlayView .sf-exam-output-tabs {
+  gap: 3px !important;
+  padding: 7px 9px !important;
+  background: #08110e !important;
+  border-bottom: 1px solid #193326 !important;
+}
+#codeExamPlayView .sf-exam-output-tab {
+  border-radius: 5px !important;
+  padding: 7px 10px !important;
+  color: #8ba99a !important;
+  font-size: 11px !important;
+}
+#codeExamPlayView .sf-exam-output-tab.active {
+  background: #123b2a !important;
+  color: #6ee7b7 !important;
+}
+#codeExamPlayView .sf-exam-output-content {
+  padding: 15px !important;
+  background: #050c0a !important;
+}
+#codeExamPlayView .sf-exam-output-pre {
+  color: #b6e2c6 !important;
+  font-size: 12px !important;
+  line-height: 1.7 !important;
+}
+#codeExamPlayView #codeExamOutputPanel > .border-t {
+  border-color: #193326 !important;
+  background: #07130f !important;
+}
+#codeExamPlayView .sf-exam-action {
+  border-radius: 8px !important;
+  min-height: 38px !important;
+  padding: 9px 13px !important;
+  font-size: 11px !important;
+  letter-spacing: .01em !important;
+  transition: filter .15s ease, transform .15s ease !important;
+}
+#codeExamPlayView .sf-exam-action:hover:not(:disabled) {
+  filter: brightness(1.1) !important;
+}
+#codeExamPlayView .sf-exam-bottombar {
+  min-height: 36px !important;
+  padding: 0 2px !important;
+}
+#codeExamPlayView .sf-exam-bottombar #codeExamWorkspaceFootnote {
+  color: #718096 !important;
+  font-size: 10px !important;
+  letter-spacing: .015em !important;
+}
+@media (max-width: 1100px) and (min-width: 901px) {
+  #codeExamPlayView .sf-exam-workspace-grid {
+    grid-template-columns: minmax(220px, 24%) minmax(0,1fr) 6px minmax(250px, 27%) !important;
+    gap: 8px !important;
+  }
+}
+@media (max-width: 900px) {
+  #codeExamPlayView.sf-code-exam-workspace { padding: 8px !important; gap: 8px !important; }
+  #codeExamPlayView .sf-exam-topbar { grid-template-columns: minmax(190px,.9fr) minmax(0,1.5fr) !important; gap: 8px !important; }
+  #codeExamPlayView .sf-exam-top-segment { border-radius: 10px !important; }
+  #codeExamPlayView .sf-exam-workspace-grid { gap: 8px !important; }
+}
+@media (max-width: 620px) {
+  #codeExamPlayView .sf-exam-topbar { grid-template-columns: minmax(0,1fr) !important; }
+  #codeExamPlayView .sf-exam-top-center { min-height: 48px !important; }
+  #codeExamPlayView .sf-exam-task-scroll { padding: 16px !important; }
+}
+

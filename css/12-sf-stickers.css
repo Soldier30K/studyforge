@@ -1,0 +1,10 @@
+
+  #sfStickerLayer{position:fixed;left:0;top:65px;right:0;bottom:0;pointer-events:none;overflow:hidden;z-index:40;display:flex;align-items:center;justify-content:center}
+  .sf-sticker{position:absolute;width:clamp(110px,22vw,200px);height:auto;opacity:0;will-change:transform,opacity;
+    animation:sfRiseFade .9s ease-out forwards;filter:drop-shadow(0 8px 14px rgba(0,0,0,.35))}
+  .sf-sticker-fallback{font-size:72px;line-height:1}
+  @keyframes sfRiseFade{
+    0%{opacity:0;transform:translateY(40px) scale(.7)}
+    20%{opacity:1;transform:translateY(10px) scale(1.05)}
+    100%{opacity:0;transform:translateY(-110px) scale(1)}
+  }

@@ -1,0 +1,82 @@
+
+        :root {
+            --brand-custom: #10b981;
+            --app-font: 'Inter', sans-serif;
+            /* Unified theme background: solid color OR gradient — used by analytics bars + Activity button */
+            --sf-theme-bg: #10b981;
+            --sf-theme-bar: linear-gradient(0deg, #059669, #10b981);
+        }
+        /* Analytics bars always follow the active theme (solid or gradient) */
+        .sf-analytics-bar{ background: var(--sf-theme-bar, var(--brand-custom, #10b981)); }
+        body {
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            font-family: var(--app-font);
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .dark .glass-panel {
+            background: rgba(15, 23, 42, 0.75);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .perspective-1000 {
+            perspective: 1000px;
+        }
+        .transform-style-3d {
+            transform-style: preserve-3d;
+        }
+        .backface-hidden {
+            backface-visibility: hidden;
+        }
+        .rotate-y-180 {
+            transform: rotateY(180deg);
+        }
+
+        /* FNF Style Vertical Scrolling Text Animation - Seamless 24s Slow Loop */
+        .fnf-scroll-text {
+            animation: fnfScrollUpSlow 24s linear infinite;
+            text-shadow: 0 0 10px #ffffff, 
+                         0 0 20px #ffffff, 
+                         0 0 35px var(--brand-custom, #10b981), 
+                         0 0 50px var(--brand-custom, #10b981), 
+                         0 4px 12px rgba(0, 0, 0, 0.9);
+        }
+
+@keyframes fnfScrollUpSlow {
+    0% {
+        transform: translateY(100vh);
+    }
+    100% {
+        transform: translateY(calc(100vh - 50%));
+    }
+}
+
+        /* Better contrast for small / secondary text */
+        .text-slate-400 {
+            color: #475569;
+        }
+        .dark .text-slate-400 {
+            color: #94a3b8;
+        }
+        .text-slate-500 {
+            color: #334155;
+        }
+        .dark .text-slate-500 {
+            color: #cbd5e1;
+        }
+    
+        .sf-question-scroll { max-height: 180px; overflow-y: auto; padding-right: 6px; scrollbar-width: thin; }
+        .sf-question-scroll::-webkit-scrollbar { width: 6px; }
+        .sf-question-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 999px; }
+        .sf-tip-blur { filter: blur(8px); user-select: none; transition: filter .3s; }
+        .sf-tip-blur.revealed { filter: none; }
+        /* Health Reminder */
+        #healthReminderOverlay { background: #000; }
+        #healthReminderOverlay h2 { color: #ef4444; }
+        #healthReminderOverlay p, #healthReminderOverlay div { color: #fff; }
+        #studyLockOverlay { background: rgba(0,0,0,0.85); }

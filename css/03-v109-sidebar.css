@@ -1,0 +1,111 @@
+
+  /* V1.09 Desktop sidebar slide collapse — hamburger lives INSIDE the sidebar header */
+  @media (min-width: 768px) {
+    aside.sticky {
+      position: sticky;
+      transition: width 0.35s ease, min-width 0.35s ease, padding 0.35s ease, margin 0.35s ease;
+      /* Scroll must stay on so sidebar stays scrollable */
+      overflow-y: auto !important;
+      overflow-x: hidden !important;
+      /* Hide scrollbar but keep scrolling (same as your original scrollbar rules) */
+      scrollbar-width: none !important;
+    }
+    aside.sticky::-webkit-scrollbar { width: 0 !important; height: 0 !important; }
+    /* Header row: plain, transparent, NOT sticky, NOT a box — it never scrolls */
+    aside.sticky {
+      overflow: hidden !important; /* aside itself never scrolls, only .sidebar-scroll does */
+    }
+    aside.sticky .menu-header-row {
+      position: static !important;
+      top: auto !important;
+      z-index: auto !important;
+      background: transparent !important;
+      box-shadow: none !important;
+      border: none !important;
+      flex-shrink: 0;
+      padding-top: 0;
+      padding-bottom: 0;
+    }
+    /* The ONLY scrolling part of the sidebar */
+    aside.sticky .sidebar-scroll {
+      flex: 1 1 auto !important;
+      min-height: 0 !important;
+      overflow-y: auto !important;
+      overflow-x: hidden !important;
+      scrollbar-width: none !important;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem; /* replaces space-y-2 inside the scroll area */
+    }
+    aside.sticky .sidebar-scroll::-webkit-scrollbar { width: 0 !important; height: 0 !important; }
+    /* Hamburger: normal in-flow button inside the Menu row, NOT fixed / floating */
+    #sidebarReopenBtn {
+      position: static !important;
+      top: auto !important;
+      left: auto !important;
+      z-index: auto !important;
+      width: 32px;
+      height: 32px;
+      flex-shrink: 0;
+      border-radius: 8px;
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+      color: #64748b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: color 0.2s ease, background 0.2s ease;
+    }
+    #sidebarReopenBtn:hover {
+      color: #10b981;
+    }
+    .dark #sidebarReopenBtn {
+      color: #94a3b8;
+    }
+    /* Collapsed: slim icon rail — hamburger on top, every nav button stays as icon only */
+    aside.sticky.sidebar-collapsed {
+      width: 64px !important;
+      min-width: 64px !important;
+      padding: 16px 10px !important;
+      margin: 0 !important;
+      overflow: hidden !important;
+    }
+    aside.sticky.sidebar-collapsed .sidebar-scroll {
+      display: flex !important;
+      align-items: stretch;
+    }
+    /* Hide text labels, section headings and the Menu label; keep icons */
+    aside.sticky.sidebar-collapsed .sidebar-scroll button > span:not(#questBadge),
+    aside.sticky.sidebar-collapsed .sidebar-scroll > div.text-\[10px\] {
+      display: none !important;
+    }
+    aside.sticky.sidebar-collapsed .sidebar-scroll button {
+      justify-content: center !important;
+      padding-left: 0 !important;
+      padding-right: 0 !important;
+      height: 40px;
+      flex-shrink: 0;
+      overflow: visible;
+    }
+    aside.sticky.sidebar-collapsed .sidebar-scroll button > i {
+      margin: 0 !important;
+      width: auto !important;
+    }
+    aside.sticky.sidebar-collapsed .sidebar-scroll button #questBadge {
+      right: 6px !important;
+      top: 6px !important;
+    }
+    aside.sticky.sidebar-collapsed .sidebar-scroll > div.border-t {
+      margin: 4px 0 !important;
+    }
+    aside.sticky.sidebar-collapsed .menu-header-row {
+      justify-content: center !important;
+      padding-left: 0 !important;
+      padding-right: 0 !important;
+      margin-bottom: 8px !important;
+    }
+    aside.sticky.sidebar-collapsed .menu-header-row > div {
+      display: none !important;
+    }
+  }

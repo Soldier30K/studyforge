@@ -1,0 +1,64 @@
+
+  /* V0.92: sidebar sticky like V0.79, no gap between sidebar and content + mobile overflow fix (sticky preserved) */
+  html, body {
+    box-sizing: border-box;
+  }
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+  #appContainer {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-height: 100vh;
+  }
+  /* Mobile-only overflow guard — does NOT touch desktop sticky */
+  @media (max-width: 767px) {
+    html, body {
+      overflow-x: hidden !important;
+      max-width: 100vw;
+      width: 100%;
+    }
+    #appContainer,
+    header,
+    nav,
+    main,
+    .glass-panel {
+      max-width: 100vw;
+      overflow-x: hidden;
+    }
+    .flex, .grid {
+      max-width: 100%;
+    }
+  }
+  /* V1.17.13: compact top bar on phones so Logout always fits (minimum-scale=1 in the viewport meta stops the zoomed-out, off-center layout) */
+  @media (max-width: 639px) {
+    #appContainer > header { padding-left: 10px !important; padding-right: 10px !important; gap: 6px; }
+    #appContainer > header > div:first-child { flex: 0 0 auto; min-width: 0; gap: 6px; }
+    #appContainer > header > div:first-child > * { margin-left: 0 !important; }
+    #appContainer > header > div:last-child { flex: 1 1 auto; min-width: 0; justify-content: flex-end; flex-wrap: wrap; gap: 4px; row-gap: 4px; }
+    #appContainer > header > div:last-child > * { margin-left: 0 !important; margin-right: 0 !important; flex-shrink: 0; }
+    #appContainer > header > div:last-child > button { width: 32px !important; height: 32px !important; }
+    #appContainer > header > div:last-child > div { padding: 5px 7px !important; font-size: 10px !important; gap: 4px; white-space: nowrap; }
+  }
+  @media (max-width: 399px) {
+    #appContainer > header > div:first-child > div.bg-brand-500 { display: none; }
+  }
+  @media (min-width: 768px) {
+    /* Keep layout as flex row; sidebar sticky and full height, flush with content */
+    #appContainer > .flex {
+      align-items: flex-start;
+    }
+    aside.sticky {
+      position: sticky !important;
+      top: 65px !important;
+      height: calc(100vh - 65px) !important;
+      align-self: flex-start;
+      flex-shrink: 0;
+      z-index: 20;
+    }
+    /* Hide sidebar scrollbar visually so no white strip appears */
+    aside.sticky::-webkit-scrollbar { width: 0; height: 0; }
+    aside.sticky { scrollbar-width: none; }
+  }
+  .glass-panel { max-width: 100%; }

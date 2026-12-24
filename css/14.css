@@ -1,0 +1,25 @@
+
+.sf-tour-dim{position:fixed;z-index:45;background:rgba(2,6,23,.72);pointer-events:none;transition:all .15s ease}
+.sf-tour-ring{position:fixed;z-index:46;border:2px solid var(--brand-custom,#13c42e);border-radius:14px;pointer-events:none;box-shadow:0 0 0 4px color-mix(in srgb, var(--brand-custom,#13c42e) 25%, transparent);transition:all .15s ease}
+.sf-tour-box{position:fixed;z-index:48;left:50%;transform:translateX(-50%);width:min(94vw,420px);background:#fff;color:#0f172a;border-radius:18px;padding:16px;box-shadow:0 20px 50px -10px rgba(0,0,0,.5);font-size:13px;line-height:1.5}
+.dark .sf-tour-box{background:#0f172a;color:#e2e8f0;border:1px solid #1e293b}
+.sf-tour-title{font-weight:800;font-size:15px;margin-bottom:4px}
+.sf-tour-title:empty{display:none}
+.sf-tour-box.hero{background:#0f172a;color:#e2e8f0;border:1px solid #1e293b;text-align:center}
+.sf-tour-box.hero .sf-tour-row{text-align:left}
+.sf-tour-hero{display:flex;flex-direction:column;align-items:center;gap:8px;margin:4px 0 12px}
+.sf-tour-welcome{font-size:14px;font-weight:600;color:#94a3b8;letter-spacing:.3px}
+.sf-tour-hero img{width:72px;height:72px;object-fit:contain;filter:drop-shadow(0 4px 14px rgba(0,217,23,.35))}
+.sf-tour-brand{font-size:30px;font-weight:800;letter-spacing:-.5px;line-height:1;color:#fff}
+.sf-tour-brand span{color:#13c42e}
+.sf-tour-info{font-size:11px;color:#d97706;margin-top:6px;min-height:0}
+.sf-tour-choices{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.sf-tour-row{display:flex;align-items:center;gap:8px;margin-top:12px}
+.sf-tour-btn{padding:8px 14px;border-radius:12px;background:var(--brand-custom,#13c42e);color:#fff;font-weight:700;font-size:12px}
+.sf-tour-btn:disabled{opacity:.45;cursor:not-allowed}
+.sf-tour-btn.ghost{background:transparent;color:inherit;border:1px solid rgba(100,116,139,.5)}
+.sf-tour-link{background:none;font-size:11px;color:#64748b;text-decoration:underline}
+.sf-tour-box.compact{padding:10px 14px}.sf-tour-box.compact .sf-tour-text{display:none}.sf-tour-box.compact .sf-tour-title{font-size:13px;margin:0}.sf-tour-box.compact .sf-tour-info{margin-top:2px}.sf-tour-box.compact .sf-tour-row{margin-top:6px}
+.sf-tour-pulse{animation:sfTourPulse 1.2s ease-in-out infinite}@keyframes sfTourPulse{0%,100%{box-shadow:0 0 0 0 rgba(255,255,255,.0)}50%{box-shadow:0 0 0 6px rgba(255,255,255,.35)}}
+.sf-tour-dim.above{z-index:61}.sf-tour-ring.above{z-index:62}.sf-tour-box.above{z-index:65}
+@media (prefers-reduced-motion:reduce){.sf-tour-dim,.sf-tour-ring{transition:none}.sf-tour-pulse{animation:none}}

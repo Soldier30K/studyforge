@@ -1,0 +1,26 @@
+
+  /* Solid backing box behind the whole exam UI, so wallpaper can't wash it out */
+  #examPlayView {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 1.5rem;
+    box-shadow: 0 20px 50px rgba(0,0,0,.35);
+    padding: 1.25rem;
+  }
+  .dark #examPlayView {
+    background: rgba(15,23,42,.97);
+    border-color: rgba(255,255,255,.12);
+  }
+  /* Inner cards were translucent glass too — make them solid so text stays readable */
+  #examPlayView #examNavPanel,
+  #examPlayView #examQuestionContainer {
+    background: #f8fafc;
+    backdrop-filter: none;
+    border: 1px solid #e2e8f0;
+  }
+  .dark #examPlayView #examNavPanel,
+  .dark #examPlayView #examQuestionContainer {
+    background: #1e293b;
+    backdrop-filter: none;
+    border-color: rgba(255,255,255,.10);
+  }
