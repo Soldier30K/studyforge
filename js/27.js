@@ -151,7 +151,7 @@
     document.head.appendChild(st);
     menu=document.createElement('div'); menu.id='sfHubMenu';
     var t=document.createElement('div'); t.className='sfh-title'; t.textContent='Activity'; menu.appendChild(t);
-    [['quests','🎯','Quest & Mission'],['wordgame','🧩','Word Puzzle'],['code','💻','Code Practice'],['chat','💬','AI Chat']].forEach(function(it){
+    [['quests','🎯','Quest & Mission'],['wordgame','🧩','Word Puzzle'],['code','💻','Code Practice'],['chat','💬','AI Chat'],['leaderboard','🏆','Leaderboard']].forEach(function(it){
       if(it[0]==='sep'){ var s=document.createElement('div'); s.className='sfh-sep'; menu.appendChild(s); return; }
       var b=document.createElement('button'); b.type='button'; b.setAttribute('data-act',it[0]);
       b.innerHTML='<span>'+it[1]+'</span><span>'+it[2]+'</span>';
@@ -176,13 +176,40 @@
     menu.style.left=left+'px'; menu.style.right='auto';
     menu.style.top=top+'px'; menu.style.bottom='auto';
   }
-  function openMenu(){ menuOpen=true; menu.classList.add('open'); positionMenu(); }
+  function openMenu(){ if(popupOpen()) return; menuOpen=true; menu.classList.add('open'); positionMenu(); }
   function closeMenu(){ menuOpen=false; if(menu) menu.classList.remove('open'); }
 
   function runAct(act){
     if(act==='chat'){ try{ openGeminiChatV092(); }catch(e){ console.warn(e); } return; }
     if(act==='refresh'){ refreshData(); return; }
-    try{ if(typeof switchTab==='function') switchTab(act); }catch(e){ console.warn(e); }
+    try{ if(typeof switchTab==='function') switchTab(act); if(act==='leaderboard') renderLeaderboardV092(); }catch(e){ console.warn(e); }
+  }
+
+  /* ---------- lock the button while a popup covers the whole screen ---------- */
+  function popupOpen(){
+    var vw=document.documentElement.clientWidth, vh=window.innerHeight;
+    var stack=document.elementsFromPoint(vw/2, vh/2);
+    for(var i=0;i<stack.length;i++){
+      var el=stack[i];
+      if(el===fab || el===label || (menu && menu.contains(el))) continue;
+      // only the topmost other element matters: is it (or is it inside) a full-screen fixed layer?
+      while(el && el!==document.body && el!==document.documentElement){
+        var r=el.getBoundingClientRect();
+        if(getComputedStyle(el).position==='fixed' && r.width>=vw*0.95 && r.height>=vh*0.9) return true;
+        el=el.parentElement;
+      }
+      return false;
+    }
+    return false;
+  }
+  function syncLock(){
+    var locked=popupOpen();
+    [fab,label].forEach(function(el){
+      el.style.filter=locked?'brightness(.35)':'';
+      if(el===fab) el.style.pointerEvents=locked?'none':'';
+    });
+    fab.tabIndex=locked?-1:0;
+    if(locked) closeMenu();
   }
 
   function initHub(){
@@ -198,6 +225,7 @@
     buildMenu();
     side=savedSide(); var y0=savedY(); place(targetX(), clampY(y0===null?minTop():y0), false);
     syncLabel();
+    setInterval(syncLock,200);
     try{ new MutationObserver(syncLabel).observe(fab,{attributes:true,attributeFilter:['style']}); }catch(e){}
 
     var sx=0, sy=0, ox=0, oy=0, moved=false, pid=null;
