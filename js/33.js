@@ -18,9 +18,30 @@
     grade: getGradeLevelV092(), avg: Math.round(getAvgScoreV092()) || 0, createdAt: Date.now()
   });
   const put = async (path, value) => { const m = await fb(); await m.set(m.ref(window._sfDB, path), value); };
+  // small copy of the picture, so it fits inside a notification
+  const thumb = src => new Promise(done => {
+    if (!src) return done('');
+    const img = new Image();
+    img.onload = () => {
+      const c = document.createElement('canvas'), s = Math.min(img.width, img.height);
+      c.width = c.height = 128;
+      c.getContext('2d').drawImage(img, (img.width - s) / 2, (img.height - s) / 2, s, s, 0, 0, 128, 128);
+      try { done(c.toDataURL('image/jpeg', 0.8)); } catch (e) { done(''); }
+    };
+    img.onerror = () => done('');
+    img.src = src;
+  });
+  // the sender's theme colors, used for the ring on their profile (two colors for gradient themes)
+  const themeColor = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  // if the database rules reject the profile fields, still deliver the request
+  async function send(path, type, message) {
+    const base = record(type, message), p = (typeof userProfile !== 'undefined' && userProfile) || {};
+    const extra = { pfp: await thumb(p.pfp), about: String(p.about || '').slice(0, 300), website: String(p.website || '').slice(0, 200), ringA: themeColor('--brand-custom'), ringB: themeColor('--sf-logo-b'), dark: document.documentElement.classList.contains('dark') };
+    try { await put(path, { ...base, ...extra }); } catch (e) { await put(path, base); }
+  }
   const addFriend = n => {
     if (!read(FR).some(f => same(f.username, n.fromName)))
-      write(FR, [...read(FR), { username: n.fromName, grade: n.grade || 1, avg: n.avg || 0, firstLearned: Date.now() }]);
+      write(FR, [...read(FR), { username: n.fromName, grade: n.grade || 1, avg: n.avg || 0, firstLearned: Date.now(), pfp: n.pfp || '', about: n.about || '', website: n.website || '', ringA: n.ringA || '', ringB: n.ringB || '', dark: n.dark ?? null }]);
   };
 
   window.sendFriendRequestV092 = window.addFriendV092 = async function () {
@@ -34,7 +55,8 @@
       if (!claim.ok) return say(sfNameClaimMessageV118(currentUser, claim));
       const to = await uidOf(name);
       if (!to) return say('User not found.');
-      await put(`notifications/${to}/friend_${me().uid}`, record('friend_request', ' wants to be friends'));
+      await send(`notifications/${to}/friend_${me().uid}`, 'friend_request', ' wants to be friends');
+      write(queue(), read(queue()).filter(x => !same(x.username, name)));
       without(OUT, name);
       write(OUT, [...read(OUT), { username: name, at: Date.now(), status: 'pending' }]);
       inp.value = ''; say('Request sent to ' + name); redraw();
@@ -46,7 +68,7 @@
     if (!r || !me()) return;
     try {
       if (accept) {
-        await put(`notifications/${r.uid}/accept_${me().uid}`, record('friend_accept', ' accepted your request'));
+        await send(`notifications/${r.uid}/accept_${me().uid}`, 'friend_accept', ' accepted your request');
         addFriend(r.data);
       }
       await put(`notifications/${me().uid}/friend_${r.uid}`, null);
@@ -58,14 +80,26 @@
   window.acceptFriendV092 = name => answer(name, true);
   window.ignoreFriendV092 = name => answer(name, false);
 
-  window.cancelFriendRequestV092 = async function (i) {
+  // Cancel: remove it here at once, then take it back from the other person (retried until it works)
+  const queue = () => 'sf_friend_cancel_' + sfNameKeyV118(currentUser);
+  async function flushCancels() {
+    if (!me()) return;
+    for (const r of read(queue())) {
+      try {
+        const to = await uidOf(r.username);
+        if (to) await put(`notifications/${to}/friend_${me().uid}`, null);
+        write(queue(), read(queue()).filter(x => !same(x.username, r.username)));
+      } catch (e) { console.warn('friends: cancel will retry', e); }
+    }
+  }
+  window.cancelFriendRequestV092 = function (i) {
     const r = read(OUT)[i];
-    if (!r || !me()) return;
-    try {
-      const to = await uidOf(r.username);
-      if (to) await put(`notifications/${to}/friend_${me().uid}`, null);
-    } catch (e) {} // already answered or gone
-    without(OUT, r.username); redraw();
+    if (!r) return;
+    without(OUT, r.username);
+    write(queue(), [...read(queue()), { username: r.username }]);
+    say('Request to ' + r.username + ' cancelled');
+    redraw();
+    flushCancels().then(() => { try { saveUserToServerV092(); } catch (e) {} });
   };
 
   function drop(id) {
@@ -84,7 +118,7 @@
       if (!card) continue;
       const row = document.createElement('div');
       row.className = 'flex gap-2 mt-2';
-      for (const [text, yes, cls] of [['Accept', true, 'bg-brand-500 text-white'], ['Decline', false, 'border']]) {
+      for (const [text, yes, cls] of [['Accept', true, 'bg-brand-500 text-white'], ['Ignore', false, 'border']]) {
         const b = document.createElement('button');
         b.type = 'button'; b.textContent = text;
         b.className = 'px-3 py-1 rounded-lg text-[11px] font-bold ' + cls;
@@ -102,7 +136,7 @@
     seen[id] = n.createdAt; write(key, seen);
     notifications = notifications.filter(x => x.id !== id);
     addNotification({ id, category: 'System', emoji: '🤝', title: n.message,
-      description: n.type === 'friend_request' ? 'Accept or decline this request' : 'You are now friends',
+      description: n.type === 'friend_request' ? 'Accept or ignore this request' : 'You are now friends',
       date: new Date(n.createdAt).toLocaleDateString() });
     renderNotifications();
   }
@@ -137,6 +171,7 @@
     window._sfAuth.onAuthStateChanged(user => {
       if (stop) { stop(); stop = null; }
       if (!user) return;
+      flushCancels();
       stop = m.onValue(m.ref(window._sfDB, 'notifications/' + user.uid),
         snap => handle(snap.val() || {}).catch(e => console.warn('friends', e)),
         e => console.warn('friends: check database rules', e));

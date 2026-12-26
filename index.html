@@ -7,14 +7,7 @@
      shared Python+JS runner over JS-only runner. Monaco loader auto-detects root/beta and 0.52.2/0.58.0. -->
 <html lang="en" id="htmlRoot" class="dark">
 <head>
-<!-- VERSIONING (for people and AI assistants editing this project)
-     The app version lives in version.json. The label under the StudyForge title reads it, so do not type versions here.
-     AI assistants: after each reply that changes files, ask "Is this the end of the update?"
-     If yes, ask "Major, minor or patch?" and then bump using ONE of these:
-       1. Commit message (needs .git/hooks/post-commit): "major: ..." = 2.0.0, "feat: ..." = minor, anything else = patch
-       2. Without the hook: edit version.json by hand and commit it with the changes
-     major = big redesign or breaks old data, minor = new feature, patch = bug fix or small tweak.
-     Every pushed version change makes open apps save and refresh. -->
+<!-- VERSIONING: type the number in the sfVersionLabel line below. Open apps see the change, save and reload. -->
     <meta charset="UTF-8">
 
 <!-- V1.17 CSP: if a feature breaks, the browser console shows "Refused to ... Content Security Policy" with the blocked host. Delete this one tag to turn the policy off. -->
@@ -330,8 +323,8 @@ body.sf-code-exam-active #sfQuestClockV159 { display: none !important; }
                 <svg class="sf-logo w-9 h-9" viewBox="0 0 796 796" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="StudyForge"><path fill="url(#sfLogoFill)" d="M382.56 641.60C380.21 661.22 382.00 681.96 382.00 701.71C382.00 718.18 380.04 736.07 382.77 752.33C393.85 748.96 403.28 740.65 415.35 745.32C420.31 747.24 424.72 750.27 429.69 752.14C433.46 736.97 430.83 719.40 430.83 703.87C430.83 685.13 432.37 665.67 430.78 647.01C430.58 644.70 429.94 643.07 428.94 641.00C415.24 640.20 395.93 639.41 382.56 641.60ZM441.41 636.59C438.99 644.68 440.27 732.26 442.83 740.50C499.84 746.68 556.60 755.08 613.63 761.14C631.83 763.08 649.83 766.73 668.19 767.15C698.16 735.22 702.27 638.49 666.93 609.17C649.61 612.44 631.80 613.29 614.32 615.41C576.83 619.95 539.33 624.42 501.82 628.70C485.38 630.58 456.01 631.63 441.41 636.59ZM144.76 609.24C107.78 641.14 116.28 729.32 142.05 766.22C155.04 768.28 168.82 764.88 181.72 763.24C197.99 761.17 214.31 759.33 230.59 757.26C258.61 753.70 286.72 750.40 314.80 747.23C332.92 745.18 351.32 743.62 369.26 740.24C372.01 725.10 370.51 709.55 370.89 694.24C371.29 678.02 374.71 651.24 370.50 636.16C351.05 631.37 329.79 630.96 309.91 628.67C271.96 624.29 234.00 619.83 196.06 615.35C180.14 613.47 161.22 613.46 146.00 609.00C145.59 609.08 145.18 609.16 144.76 609.24ZM182.83 319.17C179.44 321.38 177.09 323.85 175.58 327.69C172.30 336.04 172.67 345.27 171.60 354.02C169.49 371.31 167.35 388.58 165.75 405.93C164.29 421.96 151.25 513.59 155.27 521.25C159.23 528.83 190.97 544.78 199.83 549.62C213.58 557.13 227.67 564.58 242.34 570.13C261.10 577.22 281.11 581.23 300.66 585.45C315.73 588.70 331.02 592.34 346.30 594.36C364.63 596.79 384.06 594.55 402.54 594.98C458.11 596.30 524.56 596.61 577.90 579.29C601.95 571.48 624.83 559.36 645.91 545.52C657.40 537.98 670.15 531.03 679.67 520.97C673.82 477.14 669.22 433.10 664.21 389.17C661.96 369.46 661.72 347.32 657.12 328.11C656.36 324.95 654.72 322.09 652.16 320.04C648.15 316.84 643.10 316.34 638.23 317.44C631.76 318.90 625.62 321.97 619.45 324.34C606.13 329.45 592.89 334.79 579.57 339.90C536.22 356.54 492.33 373.15 447.00 383.60C435.18 386.33 422.12 388.89 409.95 388.60C387.03 388.06 364.14 381.58 342.27 375.24C288.02 359.53 236.54 336.30 182.83 319.17ZM101.83 238.44C96.79 252.14 89.63 264.56 85.65 278.74C80.86 295.79 78.59 313.45 75.39 330.83C66.53 378.93 59.90 427.87 48.89 475.53C43.98 496.83 32.66 517.99 25.76 538.95C15.46 570.22 9.39 603.42 3.59 635.78C-0.04 656.06 0.29 660.47 18.21 671.23C32.87 680.03 84.07 718.99 99.46 711.99C102.20 710.75 104.14 708.40 104.99 705.53C106.95 698.88 105.83 690.78 105.83 683.91C105.83 669.47 105.83 655.02 105.83 640.58C105.83 617.16 110.15 602.09 117.84 580.21C120.88 571.54 126.73 561.32 126.88 552.02C127.13 535.97 117.47 511.42 115.86 493.99C115.05 485.21 115.83 476.29 115.83 467.48C115.83 450.07 115.32 432.57 115.92 415.18C116.20 407.08 117.54 399.04 117.77 390.94C118.31 371.32 118.35 351.96 119.60 332.36C120.02 325.74 119.61 319.13 120.96 312.59C125.46 290.82 134.79 268.48 147.87 250.43C151.01 246.10 154.57 241.52 159.12 238.60C170.62 231.21 185.13 226.97 197.54 221.18C222.80 209.39 247.65 196.72 272.58 184.25C294.67 173.20 316.86 162.39 339.03 151.51C356.84 142.77 375.75 132.34 395.21 127.83C399.45 126.84 403.59 126.92 407.86 127.52C410.02 132.84 409.90 137.98 406.07 142.59C397.59 152.79 378.51 160.51 366.70 166.71C332.55 184.64 297.73 201.38 263.00 218.15C245.24 226.73 225.94 234.07 209.38 244.83C200.99 250.29 192.25 257.64 186.67 266.01C196.11 272.25 208.58 275.02 219.20 278.77C239.84 286.05 260.51 293.30 281.04 300.88C303.80 309.28 326.74 317.22 349.61 325.28C367.01 331.40 384.26 339.44 402.91 340.65C433.85 342.66 485.34 319.87 515.25 308.81C575.64 286.48 635.33 262.32 695.38 239.07C715.48 231.29 735.56 223.35 755.88 216.13C765.21 212.82 776.51 211.21 784.95 205.93C789.02 203.39 791.80 199.36 792.95 194.72C794.92 186.77 793.71 171.57 786.71 166.12C778.35 159.62 762.56 155.84 752.50 151.99C728.43 142.78 704.50 133.18 680.44 123.97C624.53 102.55 568.99 80.20 513.03 58.92C491.71 50.81 470.68 41.10 448.92 34.23C436.66 30.36 423.93 28.72 411.11 28.26C389.97 27.51 370.51 36.87 351.05 43.82C333.53 50.08 315.94 56.21 298.35 62.26C240.03 82.34 181.84 102.76 124.10 124.46C95.24 135.31 54.39 149.41 28.66 165.23C22.29 169.14 16.57 175.58 16.84 183.53C17.03 189.38 20.46 195.49 24.79 199.29C29.48 203.41 36.00 205.63 41.54 208.39C55.34 215.29 69.31 221.83 83.13 228.69C89.43 231.81 96.16 234.23 101.83 238.44Z"/></svg>
                 <div class="hidden sm:flex flex-col">
                     <span class="font-extrabold text-base tracking-wide"><span class="text-slate-900 dark:text-white">Study</span><span class="text-brand-500">Forge</span></span>
-                    <!-- Number comes from version.json: see VERSIONING note in <head> -->
-                    <span class="text-[10px] font-semibold text-slate-400 -mt-0.5" id="sfVersionLabel">V. 1.0.2</span>
+                    <!-- Edit this number to release an update. Keep the "V. 1.2.0" format. -->
+                    <span class="text-[10px] font-semibold text-slate-400 -mt-0.5" id="sfVersionLabel">V. 1.2.0</span>
                 </div>
             </div>
             <div class="flex items-center space-x-2 sm:space-x-3">
@@ -1540,7 +1533,7 @@ body.sf-code-exam-active #sfQuestClockV159 { display: none !important; }
                             <a href="https://rewards.bing.com/welcome?rh=7rPckSSimXA&ref=rafsrchae" target="_blank" rel="noopener" class="w-full py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl text-sm flex items-center justify-center space-x-2 shadow-lg transition-all">
                                 <i class="fa-solid fa-medal"></i><span>Microsoft Rewards</span>
                             </a>
-                            <a href="https://discord.gg/M4YAmjVSEb" target="_blank" rel="noopener" class="w-full py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl text-sm flex items-center justify-center space-x-2 shadow-lg transition-all">
+                            <a href="https://discord.gg/SE7WzuneKD" target="_blank" rel="noopener" class="w-full py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl text-sm flex items-center justify-center space-x-2 shadow-lg transition-all">
                                 <i class="fa-brands fa-discord"></i><span>Discord</span>
                             </a>
                             <a href="https://www.roblox.com/users/3646708065/profile" target="_blank" rel="noopener" class="w-full py-3 bg-[#315dfe] hover:bg-[#2748d6] text-white font-bold rounded-xl text-sm flex items-center justify-center space-x-2 shadow-lg transition-all">
@@ -1588,7 +1581,7 @@ body.sf-code-exam-active #sfQuestClockV159 { display: none !important; }
                             <h3 class="text-xl font-bold">Report</h3>
                             <p class="text-xs text-slate-400 mt-1">Tell me your feedbacks or bug reports here.</p>
                         </div>
-                        <a href="https://discord.gg/M4YAmjVSEb" target="_blank" rel="noopener" class="w-full py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl text-sm flex items-center justify-center space-x-2 shadow-lg transition-all">
+                        <a href="https://discord.gg/SE7WzuneKD" target="_blank" rel="noopener" class="w-full py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl text-sm flex items-center justify-center space-x-2 shadow-lg transition-all">
                             <i class="fa-brands fa-discord"></i><span>Join Discord Server</span>
                         </a>
                     </div>
@@ -1967,7 +1960,7 @@ body.sf-code-exam-active #sfQuestClockV159 { display: none !important; }
             <div class="space-y-3">
                 <a href="https://www.youtube.com/@Soldier_30K" rel="noopener" target="_blank" class="w-full py-3 bg-red-600 hover:bg-red-700 text-white font-bold rounded-xl text-xs flex items-center justify-center space-x-2 shadow-lg shadow-red-600/20 transition-all"><i class="fa-brands fa-youtube text-sm"></i><span>YouTube</span></a>
                 <a href="https://www.tiktok.com/@soldier_30k" rel="noopener" target="_blank" class="w-full py-3 bg-slate-900 hover:bg-black text-white font-bold rounded-xl text-xs flex items-center justify-center space-x-2 shadow-lg transition-all border border-slate-700"><i class="fa-brands fa-tiktok text-sm"></i><span>TikTok</span></a>
-                <a href="https://discord.gg/M4YAmjVSEb" target="_blank" rel="noopener" class="w-full py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl text-xs flex items-center justify-center space-x-2 shadow-lg transition-all"><i class="fa-brands fa-discord text-sm"></i><span>Discord</span></a>
+                <a href="https://discord.gg/SE7WzuneKD" target="_blank" rel="noopener" class="w-full py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl text-xs flex items-center justify-center space-x-2 shadow-lg transition-all"><i class="fa-brands fa-discord text-sm"></i><span>Discord</span></a>
                 <a href="https://www.roblox.com/users/3646708065/profile" target="_blank" rel="noopener" class="w-full py-3 bg-[#315dfe] hover:bg-[#2748d6] text-white font-bold rounded-xl text-xs flex items-center justify-center space-x-2 shadow-lg transition-all"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M4.4 1.2 22.8 4.4 19.6 22.8 1.2 19.6ZM10.1 9.9 9.3 14.5 13.9 15.3 14.7 10.7Z"/></svg><span>Roblox</span></a>
             </div>
         </div>
@@ -2642,6 +2635,7 @@ body.sf-code-exam-active #sfQuestClockV159 { display: none !important; }
 <script src="js/32.js"></script>
 <script src="js/33.js"></script>
 <script src="js/34.js"></script>
+<script src="js/35.js"></script>
 <script>
 (function(){
   const apply = applyCloudDataV092;

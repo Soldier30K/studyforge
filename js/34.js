@@ -1,4 +1,4 @@
-/* Forced update: change "version" in version.json and every open app saves, then reloads. */
+/* Forced update: change the number in the sfVersionLabel line of index.html and every open app saves, then reloads. */
 (function () {
   const TAB = 'sf_after_update_tab';
   let base = null, updating = false;
@@ -60,10 +60,16 @@
   async function check() {
     if (updating) return;
     try {
-      const r = await fetch('version.json?t=' + Date.now(), { cache: 'no-store' });
+      // 'no-cache' asks the server each time, but only downloads the page again if it changed
+      const r = await fetch(location.pathname, { cache: 'no-cache' });
       if (!r.ok) return;
-      const v = String((await r.json()).version);
-      if (base === null) base = v;
+      const v = (await r.text()).match(/id="sfVersionLabel">V\. ([\d.]+)</)?.[1];
+      if (!v) return;
+      if (base === null) {
+        base = v;
+        const label = document.getElementById('sfVersionLabel');
+        if (label) label.textContent = 'V. ' + v;
+      }
       else if (v !== base) update();
     } catch (e) {} // offline: try again later
   }
