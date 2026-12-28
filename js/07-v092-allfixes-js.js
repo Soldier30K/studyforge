@@ -334,6 +334,7 @@ function ignoreFriendV092(name){
   }catch(e){}
 }
 window._sfLeaderboardPageV092=1;
+function sfHasGmailLb(){ var u=window._sfAuth&&window._sfAuth.currentUser; return !!(u&&u.providerData.some(function(p){ return p.providerId==='google.com'&&/@gmail\.com$/i.test(p.email||''); })); }
 function renderLeaderboardV092(){   try{
     var box=document.getElementById('leaderboardList'); if(!box) return;
     var myName=document.getElementById('profileUsernameDisplay')?.textContent||'You';
@@ -353,12 +354,13 @@ function renderLeaderboardV092(){   try{
     }
     var me={username:myName, grade:(typeof getGradeLevelV092==='function'?getGradeLevelV092():1), avg:getAvgScoreAllGamesV092(), firstLearned:parseInt(localStorage.getItem('studyforge_first_learned')||'0',10)||0, winRate:w.rate, isMe:true};
     var friends=friendsRaw.map(function(f){ return {username:f.username, grade:f.grade||1, avg:(f.avg!=null?f.avg:70), firstLearned:f.firstLearned||Date.now(), winRate:f.winRate!=null?f.winRate:0}; });
-    var all=sortLeaderboardAllGamesV092([me, ...friends]);
+    var linked=friends.filter(function(f,i){ return friendsRaw[i].gmail===true; });
+    var all=sortLeaderboardAllGamesV092(sfHasGmailLb()?[me, ...linked]:linked);
     var perPage=6; var totalPages=Math.max(1, Math.ceil(all.length/perPage));
     if(window._sfLeaderboardPageV092>totalPages) window._sfLeaderboardPageV092=totalPages;
     if(window._sfLeaderboardPageV092<1) window._sfLeaderboardPageV092=1;
     var page=window._sfLeaderboardPageV092; var start=(page-1)*perPage; var pageItems=all.slice(start, start+perPage);
-    var html='<div class="space-y-2"><h4 class="font-bold text-xs">Leaderboard - Page '+page+' / '+totalPages+'</h4><p class="text-[11px] text-slate-400">Sorting: Grade Level - Average Score - Older Learner. Exception: If lower grade avg is &gt;70 more than higher grade avg, lower grade wins.</p>';
+    var html='<div class="space-y-2"><h4 class="font-bold text-xs">Leaderboard - Page '+page+' / '+totalPages+'</h4><p class="text-[11px] text-slate-400">Sorting: Grade Level - Average Score - Older Learner. Exception: If lower grade avg is &gt;70 more than higher grade avg, lower grade wins.</p><p class="text-[11px] text-amber-500">Only accounts connected with Gmail are ranked.'+(sfHasGmailLb()?'':' Connect yours to appear.')+'</p>';
     pageItems.forEach(function(u, idx){
       var globalRank=start+idx+1; var icon='';
       if(globalRank===1) icon='💎';
@@ -377,7 +379,7 @@ function renderLeaderboardV092(){   try{
       html+='</div>';
     }
     box.innerHTML=html;
-    var mr2=document.getElementById('myLeaderboardRank'); if(mr2) mr2.textContent='#'+(all.findIndex(function(u){ return u.username===myName; })+1);
+    var mr2=document.getElementById('myLeaderboardRank'); if(mr2) mr2.textContent=sfHasGmailLb()?'#'+(all.findIndex(function(u){ return u.isMe; })+1):'-';
     var fl2=document.getElementById('friendsListV092'); if(fl2) fl2.innerHTML=friends.length?friends.map(function(f){ return '<div class="flex justify-between p-2 rounded-xl bg-white dark:bg-slate-900 border"><span class="text-xs">'+sfEscV117(f.username)+'</span><span class="text-[11px]">Grade '+sfEscV117(f.grade)+' - '+Math.round(f.avg)+'%</span></div>'; }).join(''):'<p class="text-[11px] text-slate-400">nothing to see here...</p>';
     try{ renderFriendRequestsV092(); }catch(e){}
     // Your Card - also show nothing to see here if no data (already handled above, this is for hasData case)

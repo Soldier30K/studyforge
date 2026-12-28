@@ -36,12 +36,12 @@
   // if the database rules reject the profile fields, still deliver the request
   async function send(path, type, message) {
     const base = record(type, message), p = (typeof userProfile !== 'undefined' && userProfile) || {};
-    const extra = { pfp: await thumb(p.pfp), about: String(p.about || '').slice(0, 300), website: String(p.website || '').slice(0, 200), ringA: themeColor('--brand-custom'), ringB: themeColor('--sf-logo-b'), dark: document.documentElement.classList.contains('dark') };
+    const extra = { gmail: sfHasGmailLb(), pfp: await thumb(p.pfp), about: String(p.about || '').slice(0, 300), website: String(p.website || '').slice(0, 200), ringA: themeColor('--brand-custom'), ringB: themeColor('--sf-logo-b'), dark: document.documentElement.classList.contains('dark') };
     try { await put(path, { ...base, ...extra }); } catch (e) { await put(path, base); }
   }
   const addFriend = n => {
-    if (!read(FR).some(f => same(f.username, n.fromName)))
-      write(FR, [...read(FR), { username: n.fromName, grade: n.grade || 1, avg: n.avg || 0, firstLearned: Date.now(), pfp: n.pfp || '', about: n.about || '', website: n.website || '', ringA: n.ringA || '', ringB: n.ringB || '', dark: n.dark ?? null }]);
+          const old = read(FR).find(f => same(f.username, n.fromName));
+    write(FR, [...read(FR).filter(f => f !== old && !same(f.username, n.fromName)), { gmail: n.gmail === true, username: n.fromName, grade: n.grade || 1, avg: n.avg || 0, firstLearned: old?.firstLearned || Date.now(), pfp: n.pfp || '', about: n.about || '', website: n.website || '', ringA: n.ringA || '', ringB: n.ringB || '', dark: n.dark ?? null }]);
   };
 
   window.sendFriendRequestV092 = window.addFriendV092 = async function () {
@@ -49,7 +49,7 @@
     if (!name) return say('Type a username to search.');
     if (!me()) return say('Sign in with Google first.');
     if (same(name, currentUser)) return say("That's you.");
-    if (read(FR).some(f => same(f.username, name))) return say('Already friends with ' + name);
+    if (read(FR).some(f => same(f.username, name) && f.gmail)) return say('Already friends with ' + name);
     try {
       const claim = await sfUsernameClaimV118(currentUser);
       if (!claim.ok) return say(sfNameClaimMessageV118(currentUser, claim));
